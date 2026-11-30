@@ -12,11 +12,11 @@ import { Icon } from '../shared/ui/icon';
   selector: 'bs-header',
   imports: [RouterLink, RouterLinkActive, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'sticky top-0 z-40 block border-b border-steel/70 bg-ink/85 backdrop-blur-lg pt-[env(safe-area-inset-top)]' },
+  host: { class: 'sticky top-0 z-40 block border-b border-bone/10 bg-ink/80 backdrop-blur-lg pt-[env(safe-area-inset-top)]' },
   template: `
     <!-- Offer bar: the gym's main promise, shown to visitors only -->
     @if (cfg.barraOferta.activo && !auth.loggedIn() && auth.ready()) {
-      <a [routerLink]="cfg.reservas.activo ? '/reservar' : '/'" [queryParams]="cfg.reservas.activo ? { d: 'evaluacion' } : null" class="block bg-blood-fill px-4 py-1.5 text-center text-sm font-semibold text-sand hover:bg-blood-hover">
+      <a [routerLink]="cfg.reservas.activo ? '/reservar' : '/'" [queryParams]="cfg.reservas.activo ? { d: 'personalizado' } : null" class="block bg-blood-fill px-4 py-1.5 text-center text-sm font-semibold text-sand hover:bg-blood-hover">
         {{ cfg.barraOferta.texto }}
       </a>
     }
@@ -72,6 +72,8 @@ import { Icon } from '../shared/ui/icon';
         }
       </div>
     </div>
+    <!-- Reading progress: fills as the page scrolls (scroll-driven CSS, hidden where unsupported) -->
+    <div class="scroll-bar h-0.5 bg-lime" aria-hidden="true"></div>
   `,
 })
 export class Header {

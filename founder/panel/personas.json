@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P001",
+  "name": "Gabriel",
+  "age": 51,
+  "segment": "Gimnasio mediano (200-500 alumnos), con administrador",
+  "income": 78941000,
+  "behaviour": "Usa Boxmagic/AgendaPro y le molesta pagar mensualidad",
+  "behaviour_how": "Paga ~$40.000-55.000 + IVA al mes más comisión por pago online y siente que arrienda algo que nunca será suyo.",
+  "objection": "¿Quién lo mantiene si el desarrollador se va?",
+  "habit": "revisas cuánto entró por transferencia cada lunes"
+ },
+ {
+  "id": "P002",
+  "name": "Emil",
+  "age": 36,
+  "segment": "Gimnasio mediano (200-500 alumnos), con administrador",
+  "income": 51556000,
+  "behaviour": "Todo por WhatsApp y transferencia",
+  "behaviour_how": "Agenda clases por grupos de WhatsApp y planilla Excel; cobra por transferencia.",
+  "objection": "¿Qué pasa si falla Webpay un viernes en la noche?",
+  "habit": "revisas cuánto entró por transferencia cada lunes"
+ },
+ {
+  "id": "P003",
+  "name": "Ethan",
+  "age": 28,
+  "segment": "Cadena chica o gimnasio con 2+ sedes",
+  "income": 205234000,
+  "behaviour": "Piensa en crecer",
+  "behaviour_how": "Quiere abrir otra sede y busca algo que escale sin pagar por alumno.",
+  "objection": "¿Qué pasa si falla Webpay un viernes en la noche?",
+  "habit": "sigues a otros boxes en Instagram para ver qué hacen"
+ },
+ {
+  "id": "P004",
+  "name": "Iris",
+  "age": 38,
+  "segment": "Gimnasio mediano (200-500 alumnos), con administrador",
+  "income": 75231000,
+  "behaviour": "Ya lo quemó un desarrollador",
+  "behaviour_how": "Pagó una web que quedó a medias o el programador desapareció.",
+  "objection": "No tengo esa plata de una vez, necesito cuotas",
+  "habit": "respondes WhatsApp de alumnos hasta las 11 de la noche"
+ },
+ {
+  "id": "P005",
+  "name": "Sofia",
+  "age": 40,
+  "segment": "Box o estudio chico (80-200 alumnos), dueño-coach",
+  "income": 34448000,
+  "behaviour": "Todo por WhatsApp y transferencia",
+  "behaviour_how": "Agenda clases por grupos de WhatsApp y planilla Excel; cobra por transferencia.",
+  "objection": "¿Qué pasa si falla Webpay un viernes en la noche?",
+  "habit": "das clases en la mañana y administras en la tarde"
+ },
+ {
+  "id": "P006",
+  "name": "Amara",
+  "age": 46,
+  "segment": "Gimnasio mediano (200-500 alumnos), con administrador",
+  "income": 61552000,
+  "behaviour": "Usa Boxmagic/AgendaPro y le molesta pagar mensualidad",
+  "behaviour_how": "Paga ~$40.000-55.000 + IVA al mes más comisión por pago online y siente que arrienda algo que nunca será suyo.",
+  "objection": "¿Qué pasa si falla Webpay un viernes en la noche?",
+  "habit": "respondes WhatsApp de alumnos hasta las 11 de la noche"
+ },
+ {
+  "id": "P007",
+  "name": "Owen",
+  "age": 45,
+  "segment": "Gimnasio mediano (200-500 alumnos), con administrador",
+  "income": 66775000,
+  "behaviour": "Piensa en crecer",
+  "behaviour_how": "Quiere abrir otra sede y busca algo que escale sin pagar por alumno.",
+  "objection": "¿Cuánto me cuesta el servidor y el dominio cada mes?",
+  "habit": "respondes WhatsApp de alumnos hasta las 11 de la noche"
+ },
+ {
+  "id": "P008",
+  "name": "Sana",
+  "age": 29,
+  "segment": "Box o estudio chico (80-200 alumnos), dueño-coach",
+  "income": 19867000,
+  "behaviour": "Cuida la marca",
+  "behaviour_how": "Invierte en fotos, Instagram y diseño; quiere que todo se vea propio, no genérico.",
+  "objection": "No tengo esa plata de una vez, necesito cuotas",
+  "habit": "sigues a otros boxes en Instagram para ver qué hacen"
+ },
+ {
+  "id": "P009",
+  "name": "Adrian",
+  "age": 51,
+  "segment": "Gimnasio mediano (200-500 alumnos), con administrador",
+  "income": 81525000,
+  "behaviour": "Usa Boxmagic/AgendaPro y le molesta pagar mensualidad",
+  "behaviour_how": "Paga ~$40.000-55.000 + IVA al mes más comisión por pago online y siente que arrienda algo que nunca será suyo.",
+  "objection": "¿Cuánto me cuesta el servidor y el dominio cada mes?",
+  "habit": "das clases en la mañana y administras en la tarde"
+ },
+ {
+  "id": "P010",
+  "name": "Harper",
+  "age": 30,
+  "segment": "Gimnasio mediano (200-500 alumnos), con administrador",
+  "income": 86098000,
+  "behaviour": "Cauteloso con la plata",
+  "behaviour_how": "Compara tres cotizaciones, pide cuotas y desconfía de proyectos de software caros.",
+  "objection": "¿Quién lo mantiene si el desarrollador se va?",
+  "habit": "respondes WhatsApp de alumnos hasta las 11 de la noche"
+ },
+ {
+  "id": "P011",
+  "name": "Eli",
+  "age": 30,
+  "segment": "Box o estudio chico (80-200 alumnos), dueño-coach",
+  "income": 40826000,
+  "behaviour": "Cuida la marca",
+  "behaviour_how": "Invierte en fotos, Instagram y diseño; quiere que todo se vea propio, no genérico.",
+  "objection": "¿Cuánto me cuesta el servidor y el dominio cada mes?",
+  "habit": "respondes WhatsApp de alumnos hasta las 11 de la noche"
+ },
+ {
+  "id": "P012",
+  "name": "Ava",
+  "age": 50,
+  "segment": "Cadena chica o gimnasio con 2+ sedes",
+  "income": 153456000,
+  "behaviour": "Todo por WhatsApp y transferencia",
+  "behaviour_how": "Agenda clases por grupos de WhatsApp y planilla Excel; cobra por transferencia.",
+  "objection": "Boxmagic me cuesta $40.000 al mes, ¿para qué pagar millones?",
+  "habit": "das clases en la mañana y administras en la tarde"
+ },
+ {
+  "id": "P013",
+  "name": "Fatima",
+  "age": 49,
+  "segment": "Box o estudio chico (80-200 alumnos), dueño-coach",
+  "income": 30484000,
+  "behaviour": "Cuida la marca",
+  "behaviour_how": "Invierte en fotos, Instagram y diseño; quiere que todo se vea propio, no genérico.",
+  "objection": "¿Mis alumnos van a instalar una app web? No está en la App Store",
+  "habit": "revisas cuánto entró por transferencia cada lunes"
+ },
+ {
+  "id": "P014",
+  "name": "Rohan",
+  "age": 52,
+  "segment": "Box o estudio chico (80-200 alumnos), dueño-coach",
+  "income": 24547000,
+  "behaviour": "Todo por WhatsApp y transferencia",
+  "behaviour_how": "Agenda clases por grupos de WhatsApp y planilla Excel; cobra por transferencia.",
+  "objection": "Boxmagic me cuesta $40.000 al mes, ¿para qué pagar millones?",
+  "habit": "sigues a otros boxes en Instagram para ver qué hacen"
+ },
+ {
+  "id": "P015",
+  "name": "Ezra",
+  "age": 40,
+  "segment": "Box o estudio chico (80-200 alumnos), dueño-coach",
+  "income": 20158000,
+  "behaviour": "Usa Boxmagic/AgendaPro y le molesta pagar mensualidad",
+  "behaviour_how": "Paga ~$40.000-55.000 + IVA al mes más comisión por pago online y siente que arrienda algo que nunca será suyo.",
+  "objection": "¿Mis alumnos van a instalar una app web? No está en la App Store",
+  "habit": "respondes WhatsApp de alumnos hasta las 11 de la noche"
+ },
+ {
+  "id": "P016",
+  "name": "Yusuf",
+  "age": 28,
+  "segment": "Box o estudio chico (80-200 alumnos), dueño-coach",
+  "income": 20653000,
+  "behaviour": "Usa Boxmagic/AgendaPro y le molesta pagar mensualidad",
+  "behaviour_how": "Paga ~$40.000-55.000 + IVA al mes más comisión por pago online y siente que arrienda algo que nunca será suyo.",
+  "objection": "No tengo esa plata de una vez, necesito cuotas",
+  "habit": "revisas cuánto entró por transferencia cada lunes"
+ },
+ {
+  "id": "P017",
+  "name": "Jonah",
+  "age": 51,
+  "segment": "Gimnasio mediano (200-500 alumnos), con administrador",
+  "income": 71259000,
+  "behaviour": "Cauteloso con la plata",
+  "behaviour_how": "Compara tres cotizaciones, pide cuotas y desconfía de proyectos de software caros.",
+  "objection": "No tengo esa plata de una vez, necesito cuotas",
+  "habit": "respondes WhatsApp de alumnos hasta las 11 de la noche"
+ },
+ {
+  "id": "P018",
+  "name": "Luis",
+  "age": 55,
+  "segment": "Box o estudio chico (80-200 alumnos), dueño-coach",
+  "income": 33349000,
+  "behaviour": "Ya lo quemó un desarrollador",
+  "behaviour_how": "Pagó una web que quedó a medias o el programador desapareció.",
+  "objection": "No tengo esa plata de una vez, necesito cuotas",
+  "habit": "sigues a otros boxes en Instagram para ver qué hacen"
+ },
+ {
+  "id": "P019",
+  "name": "Selin",
+  "age": 45,
+  "segment": "Cadena chica o gimnasio con 2+ sedes",
+  "income": 110699000,
+  "behaviour": "Cauteloso con la plata",
+  "behaviour_how": "Compara tres cotizaciones, pide cuotas y desconfía de proyectos de software caros.",
+  "objection": "¿Mis alumnos van a instalar una app web? No está en la App Store",
+  "habit": "respondes WhatsApp de alumnos hasta las 11 de la noche"
+ },
+ {
+  "id": "P020",
+  "name": "Emma",
+  "age": 34,
+  "segment": "Box o estudio chico (80-200 alumnos), dueño-coach",
+  "income": 37682000,
+  "behaviour": "Cauteloso con la plata",
+  "behaviour_how": "Compara tres cotizaciones, pide cuotas y desconfía de proyectos de software caros.",
+  "objection": "¿Quién lo mantiene si el desarrollador se va?",
+  "habit": "sigues a otros boxes en Instagram para ver qué hacen"
+ }
+]

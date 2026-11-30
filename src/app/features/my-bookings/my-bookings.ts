@@ -75,7 +75,7 @@ import { ConfigService } from '../../core/config/app-config';
               @if (confirming() === b.id) {
                 <p class="col-span-full border-t border-steel px-4 py-2 text-sm text-bone/75">
                   @if (b.payment === 'plan') {
-                    {{ b.refundsCredit ? 'Faltan más de 3 horas: liberas tu cupo y recuperas la clase del plan.' : 'Faltan menos de 3 horas: liberas el cupo pero no recuperas la clase.' }}
+                    {{ b.refundsCredit ? 'Faltan más de 3 horas: liberas tu cupo y recuperas la clase del plan.' : 'Liberas el cupo pero no recuperas la clase (faltan menos de 3 horas o tu plan no recupera clases).' }}
                   } @else if (b.payment === 'paid') {
                     Liberas tu cupo. Para devolver el pago, escríbenos indicando el código {{ b.code }}.
                   } @else {
@@ -99,7 +99,7 @@ import { ConfigService } from '../../core/config/app-config';
           <summary class="flex cursor-pointer list-none items-center gap-2 font-punch text-2xl font-extrabold italic">
             <bs-icon name="chevron-right" class="transition-transform group-open:rotate-90" /> Historial ({{ store.history().length }})
           </summary>
-          <ul class="mt-4 divide-y divide-steel border-y border-steel text-sm">
+          <ul class="mt-4 panel divide-y divide-steel text-sm">
             @for (b of store.history(); track b.id) {
               <li class="flex items-center justify-between gap-4 py-3">
                 <span [class.text-ash]="b.status === 'cancelled'">{{ b.discipline }} · {{ longDate(b.date) }} {{ b.start }}</span>

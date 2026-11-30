@@ -1,0 +1,22 @@
+{
+  "business": "App de reservas y pagos para gimnasios (implementación por gimnasio, reutilizando la base de Blood & Sand)",
+  "unit": "implementación (gimnasio)",
+  "price": 1800000,
+  "variable": [
+    {"label": "Adaptación y marca: 40 h x $15.000 (costo de oportunidad propio, estimado)", "cost": 600000},
+    {"label": "Puesta en marcha: dominio, VPS primer mes, certificación Webpay asistida (estimado)", "cost": 60000},
+    {"label": "Migración de alumnos y capacitación: 8 h x $15.000 (estimado)", "cost": 120000}
+  ],
+  "fixed_monthly": [
+    {"label": "Herramientas de desarrollo con IA (estimado ~USD 100)", "cost": 95000},
+    {"label": "Servidor demo + repositorio + correo (estimado)", "cost": 20000},
+    {"label": "Contador / boletas (estimado)", "cost": 40000}
+  ],
+  "startup": [
+    {"label": "Demo pública + landing + dominio (estimado)", "cost": 150000},
+    {"label": "Documentación técnica y runbook de soporte: 15 h x $15.000", "cost": 225000}
+  ],
+  "days_per_month": 1,
+  "plan_per_day": 1,
+  "ramp_per_day": [1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1]
+}

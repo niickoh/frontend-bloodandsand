@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Dos millones cuatrocientos más IVA por un software hecho a medida es justo el tipo de proyecto que me ha salido caro antes; con dos sedes no me voy a jugar el sistema de pagos por algo que hasta ahora funciona en un solo gimnasio. Primero pido otras dos cotizaciones y sigo con lo que tengo.",
+  "objection": "¿Mis alumnos van a instalar una app web que no está en la App Store? Y no dice en ninguna parte si maneja varias sedes; si el que la hizo desaparece, me quedo con un código que no sé quién me va a mantener.",
+  "would_change_my_mind": "Hablar con el dueño de Blood & Sand y ver con mis propios ojos que sus alumnos la usan y pagan sin problemas, más una confirmación por escrito de que funciona con mis dos sedes.",
+  "price_too_cheap": 400000,
+  "price_cheap": 1000000,
+  "price_expensive": 1800000,
+  "price_too_expensive": 3000000
+}

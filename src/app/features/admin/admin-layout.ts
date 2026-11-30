@@ -18,7 +18,7 @@ import { ADMIN_SECTIONS } from '../../core/config/guards';
             [routerLink]="l.to"
             routerLinkActive="!bg-lime !text-ink"
             [routerLinkActiveOptions]="{ exact: l.to === '/admin' }"
-            class="flex min-h-10 shrink-0 items-center gap-2.5 rounded-full px-3.5 text-sm font-semibold text-bone/75 hover:bg-iron hover:text-bone md:rounded-[var(--radius-field)]"
+            class="flex min-h-10 shrink-0 items-center gap-2.5 rounded-full px-3.5 text-sm font-semibold text-bone/75 hover:bg-iron-2 hover:text-bone"
           >
             <bs-icon [name]="l.icon" [size]="18" /> {{ l.label }}
           </a>

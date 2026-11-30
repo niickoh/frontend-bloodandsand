@@ -42,15 +42,15 @@ const PAGE = 50;
     </div>
 
     <p class="mt-4 text-sm text-ash">{{ total() }} {{ total() === 1 ? 'reserva' : 'reservas' }}</p>
-    <div class="mt-2 overflow-x-auto border-y border-steel">
+    <div class="mt-2 panel overflow-x-auto">
       <table class="w-full min-w-[760px] text-left text-sm">
         <thead class="text-ash">
-          <tr><th class="py-2 pl-2 font-normal">Clase</th><th class="font-normal">Persona</th><th class="font-normal">Pago</th><th class="font-normal">Código</th><th class="pr-2 font-normal">Estado</th></tr>
+          <tr><th class="py-2 pl-4 font-normal">Clase</th><th class="font-normal">Persona</th><th class="font-normal">Pago</th><th class="font-normal">Código</th><th class="pr-4 font-normal">Estado</th></tr>
         </thead>
         <tbody class="divide-y divide-steel">
           @for (b of items(); track b.id) {
-            <tr class="hover:bg-iron">
-              <td class="py-2.5 pl-2">
+            <tr class="hover:bg-iron-2">
+              <td class="py-2.5 pl-4">
                 <a [routerLink]="['/admin/clases', b.sessionId]" class="hover:text-lime"><span class="font-semibold">{{ b.discipline }} {{ b.start }}</span><br /><span class="text-ash">{{ longDate(b.date) }}</span></a>
               </td>
               <td>
@@ -59,8 +59,8 @@ const PAGE = 50;
               </td>
               <td>{{ payLabel(b) }}</td>
               <td class="font-punch text-base font-bold italic">{{ b.code }}</td>
-              <td class="pr-2">
-                <select class="border border-steel bg-iron px-2 py-1 text-sm" [ngModel]="b.status" (ngModelChange)="setStatus(b, $event)" [attr.aria-label]="'Estado de la reserva ' + b.code" [disabled]="b.status === 'pending_payment'">
+              <td class="pr-4">
+                <select class="rounded-full border border-steel bg-iron px-3 py-1 text-sm" [ngModel]="b.status" (ngModelChange)="setStatus(b, $event)" [attr.aria-label]="'Estado de la reserva ' + b.code" [disabled]="b.status === 'pending_payment'">
                   @if (b.status === 'pending_payment') { <option value="pending_payment">Esperando pago</option> }
                   <option value="confirmed">Confirmada</option>
                   <option value="attended">Asistió</option>
@@ -70,7 +70,7 @@ const PAGE = 50;
               </td>
             </tr>
           } @empty {
-            <tr><td colspan="5" class="py-6 pl-2 text-bone/70">{{ loading() ? 'Cargando…' : 'No hay reservas con estos filtros.' }}</td></tr>
+            <tr><td colspan="5" class="py-6 pl-4 text-bone/70">{{ loading() ? 'Cargando…' : 'No hay reservas con estos filtros.' }}</td></tr>
           }
         </tbody>
       </table>

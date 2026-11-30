@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Con 120 alumnos y cobrando por transferencia, $2.400.000 más $45.000 al mes es más de lo que gano en un mes entero; con WhatsApp y la planilla me las arreglo y Boxmagic me sale $40.000 si quiero algo más ordenado.",
+  "objection": "¿Para qué pagar millones por una app propia si el Plan Cuidado ya cuesta lo mismo que Boxmagic al mes? Y lo del código y el manual no me sirve de nada, yo no tengo desarrollador.",
+  "would_change_my_mind": "Que fuera una mensualidad baja sin pago grande, tipo $60.000-$80.000 al mes todo incluido, y ver que a un box de mi tamaño le subió la venta de planes.",
+  "price_too_cheap": 200000,
+  "price_cheap": 500000,
+  "price_expensive": 1000000,
+  "price_too_expensive": 1500000
+}

@@ -2,8 +2,8 @@
 
 export const GYM = {
   name: 'Blood & Sand',
-  address: 'Av. Ejemplo 1234, Santiago',
-  mapsUrl: 'https://maps.google.com/?q=Santiago,+Chile',
+  address: 'El Bosque Central 115, Las Condes, Región Metropolitana, Chile',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=El+Bosque+Central+115,+Las+Condes,+Chile',
   email: 'hola@bloodandsand.cl',
   phone: '+56 9 1234 5678',
   instagram: 'https://www.instagram.com/',

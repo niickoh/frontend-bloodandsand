@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Son $4.500.000 más IVA, casi un quinto de lo que gano en un año, para un box chico que funciona bien con WhatsApp, Excel y transferencias. Si algún día necesito algo, Boxmagic me sale $40.000 al mes y no tengo que pagar mantención aparte.",
+  "objection": "Pagar millones por adelantado más $90.000 al mes de mantención por algo que no me trae alumnos nuevos; mis alumnos ya reservan por el grupo de WhatsApp sin problema.",
+  "would_change_my_mind": "Que costara algo parecido a Boxmagic al mes, sin pago inicial grande, y ver un box de mi tamaño que lo use y diga que le subió las ventas.",
+  "price_too_cheap": 150000,
+  "price_cheap": 500000,
+  "price_expensive": 1200000,
+  "price_too_expensive": 2000000
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Me venden que la app es mía y que dejo de arrendar, pero después del pago de $2.400.000 + IVA igual tengo que pagar $45.000 + IVA al mes, que es lo mismo que pago hoy a Boxmagic. Pago más de entrada y la mensualidad me queda igual.",
+  "objection": "¿Cuánto cuesta realmente el servidor y el dominio cada mes si no tomo el Plan Cuidado? Si el hosting viene amarrado a esos $45.000, no me estoy liberando de nada, solo cambio de proveedor y además pongo 2,4 millones.",
+  "would_change_my_mind": "Que el Plan Cuidado sea opcional y me digan por escrito que el hosting y dominio solos me cuestan menos de $15.000 al mes, o que la mensualidad quede incluida en las 12 cuotas y después baje fuerte.",
+  "price_too_cheap": 500000,
+  "price_cheap": 1200000,
+  "price_expensive": 2000000,
+  "price_too_expensive": 3000000
+}

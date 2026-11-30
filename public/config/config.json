@@ -1,7 +1,7 @@
 {
   "version": "1",
   "api": {
-    "url": "https://api-bloodandsand.sportspherecenter.com/api/"
+    "url": "http://localhost:8088/api/"
   },
   "mantenimiento": {
     "activo": false,
@@ -16,15 +16,15 @@
     "texto": "Tu primera clase es gratis. Reserva en 30 segundos, sin crear cuenta."
   },
   "cuentas": {
-    "registro": false,
+    "registro": true,
     "reservaSinCuenta": true
   },
   "reservas": {
     "activo": true,
     "cancelar": true,
-    "agregarCalendario": false
+    "agregarCalendario": true
   },
-  "horario": true,
+  "horario": false,
   "planes": {
     "activo": true,
     "comprar": true
@@ -38,7 +38,7 @@
   "instalarApp": true,
   "inicio": {
     "garantias": true,
-    "proximasClases": true,
+    "proximasClases": false,
     "disciplinas": true,
     "comoFunciona": true,
     "planes": true,

@@ -27,10 +27,10 @@ type PlanDraft = Omit<Plan, 'id' | 'perks'> & { id?: number; perksText: string; 
         <h2 class="font-punch text-2xl font-extrabold italic">Disciplinas</h2>
         <button type="button" class="tape tape-sm" (click)="editDiscipline()"><bs-icon name="plus" [size]="18" /> Nueva</button>
       </div>
-      <ul class="mt-3 divide-y divide-steel border-y border-steel">
+      <ul class="mt-3 panel divide-y divide-steel">
         @for (d of disciplines(); track d.id) {
           <li>
-            <button type="button" class="grid w-full grid-cols-[1fr_auto] items-center gap-3 px-2 py-3 text-left hover:bg-iron sm:grid-cols-[1fr_8rem_6rem_6rem]" (click)="editDiscipline(d)">
+            <button type="button" class="grid w-full grid-cols-[1fr_auto] items-center gap-3 px-2 py-3 text-left hover:bg-iron-2 sm:grid-cols-[1fr_8rem_6rem_6rem]" (click)="editDiscipline(d)">
               <span><span class="font-semibold">{{ d.name }}</span> <span class="text-sm text-ash">· {{ d.tagline }}</span></span>
               <span class="text-sm">{{ d.durationMin }} min</span>
               <span class="hidden text-sm sm:block">{{ money(d.price) }}</span>
@@ -46,10 +46,10 @@ type PlanDraft = Omit<Plan, 'id' | 'perks'> & { id?: number; perksText: string; 
         <h2 class="font-punch text-2xl font-extrabold italic">Planes</h2>
         <button type="button" class="tape tape-sm" (click)="editPlan()"><bs-icon name="plus" [size]="18" /> Nuevo</button>
       </div>
-      <ul class="mt-3 divide-y divide-steel border-y border-steel">
+      <ul class="mt-3 panel divide-y divide-steel">
         @for (p of plans(); track p.id) {
           <li>
-            <button type="button" class="grid w-full grid-cols-[1fr_auto] items-center gap-3 px-2 py-3 text-left hover:bg-iron sm:grid-cols-[1fr_9rem_7rem_6rem]" (click)="editPlan(p)">
+            <button type="button" class="grid w-full grid-cols-[1fr_auto] items-center gap-3 px-2 py-3 text-left hover:bg-iron-2 sm:grid-cols-[1fr_9rem_7rem_6rem]" (click)="editPlan(p)">
               <span><span class="font-semibold">{{ p.name }}</span> @if (p.featured) { <span class="text-xs text-lime">· destacado</span> } @if (!p.sellable) { <span class="text-xs text-ash">· solo informativo</span> }</span>
               <span class="text-sm">{{ p.credits === null ? 'Ilimitado' : p.credits + ' clases' }} · {{ p.periodDays }} d</span>
               <span class="hidden text-sm sm:block">{{ money(p.price) }}</span>
@@ -97,6 +97,14 @@ type PlanDraft = Omit<Plan, 'id' | 'perks'> & { id?: number; perksText: string; 
           <label><span class="field-label">Clases incluidas</span><input class="field" type="number" name="credits" [(ngModel)]="pDraft.credits" /><bs-field-error [error]="form.error('credits')" /></label>
         }
         <label><span class="field-label">Reserva hasta (días antes)</span><input class="field" type="number" name="window" [(ngModel)]="pDraft.bookingWindowDays" /><bs-field-error [error]="form.error('bookingWindowDays')" /></label>
+        <label>
+          <span class="field-label">Sirve para</span>
+          <select class="field" name="disc" [(ngModel)]="pDraft.disciplineId">
+            <option [ngValue]="null">Cualquier clase</option>
+            @for (d of disciplines(); track d.id) { <option [ngValue]="d.id">{{ d.name }}</option> }
+          </select>
+        </label>
+        <label class="col-span-2 flex items-center gap-2 text-sm"><input type="checkbox" name="recover" [(ngModel)]="pDraft.recoverCredit" class="size-4 accent-lime" /> Recupera la clase si cancela con más de 3 horas</label>
         <label class="col-span-2"><span class="field-label">Beneficios (uno por línea)</span><textarea class="field min-h-24" name="perks" [(ngModel)]="pDraft.perksText"></textarea></label>
         <label><span class="field-label">Orden</span><input class="field" type="number" name="sort" [(ngModel)]="pDraft.sort" /></label>
         <div class="grid content-end gap-2">
@@ -141,7 +149,7 @@ export default class AdminCatalog implements OnInit {
   }
 
   private emptyPlan(): PlanDraft {
-    return { slug: '', name: '', price: 39990, periodDays: 30, credits: 8, bookingWindowDays: 14, perksText: '', featured: false, sellable: true, active: true, sort: 10, unlimited: false };
+    return { slug: '', name: '', price: 39990, periodDays: 30, credits: 8, bookingWindowDays: 14, perksText: '', featured: false, sellable: true, active: true, sort: 10, unlimited: false, disciplineId: null, recoverCredit: true };
   }
 
   protected editDiscipline(d?: Discipline) {

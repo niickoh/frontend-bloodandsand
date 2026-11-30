@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Me gusta que no cobren por alumno y que las cuotas partan cuando funcione, pero con un solo gimnasio de referencia no voy a amarrar mi operacion y mis pagos esta semana. Ademas no dice nada de varias sedes, y eso es lo que yo necesito para el proximo año.",
+  "objection": "¿Esto aguanta dos sedes con un solo panel y los mismos alumnos, o voy a tener que pagar otra app completa cuando abra la segunda? Y si el proveedor desaparece, ¿quien me responde un viernes en la noche cuando falle Webpay?",
+  "would_change_my_mind": "Que me confirmen por escrito que soporta multiples sedes sin costo extra por sede, y hablar con el dueño de Blood & Sand y ver sus numeros de pagos y reservas de los ultimos meses.",
+  "price_too_cheap": 600000,
+  "price_cheap": 1500000,
+  "price_expensive": 2800000,
+  "price_too_expensive": 4500000
+}

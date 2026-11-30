@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Me carga pagar mensualidad, pero hoy pago como 50 lucas al mes y esto en cuotas son 420 mil más IVA, ocho veces más, y después igual me cobran 90 mil de mantención. Para un box de mi tamaño no cuadra.",
+  "objection": "Ni siquiera en cuotas me da la caja: 420 lucas al mes durante un año es más de lo que me queda limpio algunos meses, y al final sigo pagando mensualidad por el hosting.",
+  "would_change_my_mind": "Un precio pensado para boxes chicos, algo como 1,5 a 2 millones en 12 a 18 cuotas de menos de 150 mil, con el hosting incluido el primer año.",
+  "price_too_cheap": 500000,
+  "price_cheap": 1200000,
+  "price_expensive": 2500000,
+  "price_too_expensive": 3500000
+}

@@ -13,7 +13,7 @@
       <div class="bg-iron p-4"><dt class="text-ash">Código</dt><dd class="mt-1 font-punch text-2xl font-extrabold text-lime italic">{{ b.code }}</dd></div>
     </dl>
     <p class="mt-6 max-w-[56ch] text-bone/75">
-      Llega 10 minutos antes. Si no puedes venir, cancela desde Mis reservas hasta 3 horas antes y, si usaste tu plan, no pierdes la clase.
+      Llega 10 minutos antes. Si no puedes venir, cancela desde Mis reservas con más de 3 horas de anticipación y, si usaste tu plan, recuperas la clase (salvo en la promo 20 sesiones).
     </p>
     <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
       @if (cfg.reservas.agregarCalendario) {
@@ -85,7 +85,8 @@
                 @for (x of sessions(); track x.id) {
                   @let full = x.taken >= x.capacity;
                   @let past = isPast(x.startsAt);
-                  @let off = past || full || x.bookedByMe;
+                  @let soon = tooSoon(x.startsAt);
+                  @let off = soon || full || x.bookedByMe;
                   <li>
                     <button
                       type="button"
@@ -106,6 +107,8 @@
                           <span class="font-punch text-base font-bold text-lime italic">Ya reservaste</span>
                         } @else if (past) {
                           <span class="text-sm text-ash">Ya comenzó</span>
+                        } @else if (soon) {
+                          <span class="text-sm text-ash">Se reserva con 24 h</span>
                         } @else {
                           <bs-plate-meter [taken]="x.taken" [capacity]="x.capacity" />
                         }

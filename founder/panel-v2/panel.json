@@ -1,0 +1,86 @@
+{
+ "n": 20,
+ "seed": 971026,
+ "customer": {
+  "business": "Desarrollo a medida de una app web (PWA) de reservas y pagos para gimnasios, entregada con código y despliegue",
+  "target": "Dueños o socios de gimnasios, boxes y estudios de combate/fuerza/funcional en Santiago de Chile con 80 a 600 alumnos activos",
+  "where": "Santiago, Chile (precios en CLP, +IVA)",
+  "age": [
+   26,
+   55
+  ],
+  "segments": [
+   {
+    "name": "Box o estudio chico (80-200 alumnos), dueño-coach",
+    "share": 0.45,
+    "income": [
+     14400000,
+     42000000
+    ]
+   },
+   {
+    "name": "Gimnasio mediano (200-500 alumnos), con administrador",
+    "share": 0.4,
+    "income": [
+     36000000,
+     96000000
+    ]
+   },
+   {
+    "name": "Cadena chica o gimnasio con 2+ sedes",
+    "share": 0.15,
+    "income": [
+     96000000,
+     240000000
+    ]
+   }
+  ],
+  "behaviours": [
+   {
+    "name": "Usa Boxmagic/AgendaPro y le molesta pagar mensualidad",
+    "share": 0.25,
+    "how": "Paga ~$40.000-55.000 + IVA al mes más comisión por pago online y siente que arrienda algo que nunca será suyo."
+   },
+   {
+    "name": "Todo por WhatsApp y transferencia",
+    "share": 0.2,
+    "how": "Agenda clases por grupos de WhatsApp y planilla Excel; cobra por transferencia."
+   },
+   {
+    "name": "Cuida la marca",
+    "share": 0.15,
+    "how": "Invierte en fotos, Instagram y diseño; quiere que todo se vea propio, no genérico."
+   },
+   {
+    "name": "Cauteloso con la plata",
+    "share": 0.2,
+    "how": "Compara tres cotizaciones, pide cuotas y desconfía de proyectos de software caros."
+   },
+   {
+    "name": "Ya lo quemó un desarrollador",
+    "share": 0.1,
+    "how": "Pagó una web que quedó a medias o el programador desapareció."
+   },
+   {
+    "name": "Piensa en crecer",
+    "share": 0.1,
+    "how": "Quiere abrir otra sede y busca algo que escale sin pagar por alumno."
+   }
+  ],
+  "objections": [
+   "Boxmagic me cuesta $40.000 al mes, ¿para qué pagar millones?",
+   "¿Quién lo mantiene si el desarrollador se va?",
+   "¿Cuánto me cuesta el servidor y el dominio cada mes?",
+   "No tengo esa plata de una vez, necesito cuotas",
+   "¿Mis alumnos van a instalar una app web? No está en la App Store",
+   "¿Qué pasa si falla Webpay un viernes en la noche?"
+  ],
+  "habits": [
+   "respondes WhatsApp de alumnos hasta las 11 de la noche",
+   "revisas cuánto entró por transferencia cada lunes",
+   "das clases en la mañana y administras en la tarde",
+   "sigues a otros boxes en Instagram para ver qué hacen"
+  ]
+ },
+ "pitch": "Tu propia app de reservas y pagos para tu gimnasio, con tu marca (se instala en el celular como app, sin App Store). Ya funciona en Blood & Sand (Santiago): puedes verla en vivo y hablar con el dueño.\nIncluye: horario y reservas (invitados sin cuenta, primera clase gratis), compra de planes con Webpay y Mercado Pago, cuentas de alumnos, agenda de coaches con asistencia, panel de administración (ventas, ocupación, usuarios, pagos y reembolsos) y avisos push. Migración de tus alumnos y kit de lanzamiento (afiche QR + push de bienvenida) incluidos.\nSin cobro por alumno ni comisión de nuestra parte (solo la de Transbank/Mercado Pago). Recibes el código, la documentación y un manual para que cualquier desarrollador pueda mantenerla.\nPrecio: $2.400.000 + IVA, o 12 cuotas de $200.000 + IVA sin interés que empiezan recién cuando la app está funcionando en tu gimnasio.\nPlan Cuidado: $45.000 + IVA al mes (hosting, respaldos, monitoreo de pagos y soporte por WhatsApp; incidentes de pago atendidos también el fin de semana). Garantía: 3 meses de corrección de errores sin costo.\nCliente Fundador: los primeros 3 gimnasios hasta el 31-03-2027 reciben 6 meses de Plan Cuidado incluidos."
+}

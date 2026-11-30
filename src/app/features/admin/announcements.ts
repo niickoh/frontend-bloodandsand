@@ -52,7 +52,7 @@ const AUDIENCE = { all: 'Todos', students: 'Alumnos e invitados', coaches: 'Coac
         </div>
 
         <h2 class="mt-10 mb-2 font-punch text-2xl font-extrabold italic">Enviados</h2>
-        <ul class="divide-y divide-steel border-y border-steel text-sm">
+        <ul class="panel divide-y divide-steel text-sm">
           @for (a of history(); track a.id) {
             <li class="py-3">
               <p class="font-semibold">{{ a.title }}</p>

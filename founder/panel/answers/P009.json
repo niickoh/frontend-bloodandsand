@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Me molesta pagar 40 o 55 lucas al mes, y me ofrecen pagar 4,5 millones y después igual 90 lucas más IVA mensuales por mantención y hosting, que es el doble de lo que pago hoy. Sacando la cuenta a tres años me sale bastante más caro que seguir con Boxmagic, y lo único que ahorro es la comisión del pago online.",
+  "objection": "Que la mantención y el hosting 'opcionales' en realidad no son opcionales: yo no sé mantener un servidor, así que termino pagando 90 lucas al mes igual, más el pago inicial. El código será mío, pero si se cae un viernes en la tarde, ¿quién lo arregla?",
+  "would_change_my_mind": "Que el hosting y la mantención queden en 20-30 mil al mes o incluidos un par de años, y un pago inicial cercano a 2 millones en cuotas, para que el total a tres años me salga más barato que lo que pago hoy.",
+  "price_too_cheap": 800000,
+  "price_cheap": 1500000,
+  "price_expensive": 2500000,
+  "price_too_expensive": 3800000
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Las cuotas que parten cuando la app funciona me gustan, pero $2.400.000 más $45.000 al mes es plata seria y esto lo vende una sola persona con un solo gimnasio funcionando. Antes de firmar comparo con dos o tres sistemas mensuales que ya conozco, y esta semana no me alcanza el tiempo para eso.",
+  "objection": "¿Quién lo mantiene si el desarrollador se va? Que me pasen el código y un manual está bien en el papel, pero yo no tengo un desarrollador y no sé cuánto me cobraría uno por tocar algo ajeno cuando falle Webpay un sábado.",
+  "would_change_my_mind": "Hablar con el dueño de Blood & Sand y que me confirme que lleva varios meses sin caídas en pagos, más un contrato que diga por escrito qué pasa con el soporte si el proveedor cierra.",
+  "price_too_cheap": 500000,
+  "price_cheap": 1200000,
+  "price_expensive": 2000000,
+  "price_too_expensive": 3200000
+}

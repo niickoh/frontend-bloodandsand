@@ -15,7 +15,7 @@
  *        lime  = action & selection (buttons, selected states). Highest contrast on dark.
  *        blood = energy & urgency (offer bar, featured plan, last spots, destructive)
  *        pink  = campaign accent, used as the Funcional discipline color only
- * Radius scale encodes hierarchy: pill = actions & filters, 16px = cards, 8px = fields.
+ * Radius scale encodes hierarchy: pill = actions & filters, 24px = cards and lists, 14px = fields.
  */
 @theme {
   --color-ink: #0e0d0c; /* night: page background, text on lime */
@@ -42,8 +42,8 @@
   --font-punch: 'Barlow', system-ui, sans-serif; /* subheads: serious tone in both modes */
   --font-sans: 'Barlow', system-ui, sans-serif;
 
-  --radius-card: 1rem;
-  --radius-field: 0.5rem;
+  --radius-card: 1.5rem;
+  --radius-field: 0.875rem;
 
   --ease-snap: cubic-bezier(0.2, 0.9, 0.1, 1);
 }
@@ -152,7 +152,27 @@
   }
 
   .card {
-    @apply rounded-[var(--radius-card)] border border-steel bg-iron;
+    @apply rounded-[var(--radius-card)] border border-bone/10 bg-iron;
+  }
+
+  /* Lists and tables inside a rounded panel (admin, account) instead of flat ruled lines */
+  .panel {
+    @apply overflow-hidden rounded-[var(--radius-card)] border border-bone/10 bg-iron;
+  }
+  .panel > li,
+  .panel > details {
+    @apply px-3 md:px-4;
+  }
+  .panel th:first-child,
+  .panel td:first-child {
+    @apply pl-4;
+  }
+  .panel th:last-child,
+  .panel td:last-child {
+    @apply pr-4;
+  }
+  .panel thead {
+    @apply bg-iron-2/60;
   }
 
   .field {
@@ -238,4 +258,64 @@
 }
 :root[data-theme='light'] .logo-dark {
   display: none;
+}
+
+/*
+ * Motion: content rises on load (.rise) and as it scrolls into view (.reveal).
+ * Scroll-driven only where the browser supports it; elsewhere everything is simply visible.
+ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+}
+@keyframes scroll-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes hero-out {
+  to {
+    transform: scale(1.08) translateY(6%);
+    opacity: 0.35;
+  }
+}
+.scroll-bar {
+  display: none;
+  transform-origin: left;
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+  .scroll-bar {
+    display: block;
+    animation: scroll-bar linear both;
+    animation-timeline: scroll(root);
+  }
+  .parallax {
+    animation: hero-out linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 700px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .reveal,
+  .scroll-bar,
+  .parallax {
+    animation: none;
+  }
 }

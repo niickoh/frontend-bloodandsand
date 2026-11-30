@@ -69,7 +69,7 @@ import { AdminApi } from './admin-api';
               <h2 class="font-punch text-2xl font-extrabold italic">Planes</h2>
               <button type="button" class="tape tape-sm" (click)="openAssign()"><bs-icon name="plus" [size]="18" /> Asignar plan</button>
             </div>
-            <ul class="mt-3 divide-y divide-steel border-y border-steel text-sm">
+            <ul class="mt-3 panel divide-y divide-steel text-sm">
               @for (m of memberships(); track m.id) {
                 <li class="flex flex-wrap items-center justify-between gap-2 py-3">
                   <span>
@@ -94,7 +94,7 @@ import { AdminApi } from './admin-api';
         <div class="mt-12 grid gap-10 xl:grid-cols-2">
           <section>
             <h2 class="font-punch text-2xl font-extrabold italic">Reservas recientes</h2>
-            <ul class="mt-3 divide-y divide-steel border-y border-steel text-sm">
+            <ul class="mt-3 panel divide-y divide-steel text-sm">
               @for (b of bookings(); track b.id) {
                 <li class="flex items-center justify-between gap-2 py-2.5">
                   <a [routerLink]="['/admin/clases', b.sessionId]" class="hover:text-lime">{{ b.discipline }} · {{ longDate(b.date) }} {{ b.start }}</a>
@@ -107,7 +107,7 @@ import { AdminApi } from './admin-api';
           </section>
           <section>
             <h2 class="font-punch text-2xl font-extrabold italic">Pagos</h2>
-            <ul class="mt-3 divide-y divide-steel border-y border-steel text-sm">
+            <ul class="mt-3 panel divide-y divide-steel text-sm">
               @for (o of orders(); track o.id) {
                 <li class="flex items-center justify-between gap-2 py-2.5">
                   <span>{{ o.description }} · {{ date(o.createdAt) }}</span>

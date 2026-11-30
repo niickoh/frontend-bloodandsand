@@ -64,6 +64,8 @@ export default class BookingPage {
   });
   protected readonly selected = computed(() => this.store.sessions().find((x) => x.id === this.selectedId()) ?? null);
   protected readonly isPast = (startsAt: string) => new Date(startsAt).getTime() < Date.now();
+  /** Business rule (backend BOOKING_MIN_LEAD): classes are booked at least 24 h ahead. */
+  protected readonly tooSoon = (startsAt: string) => new Date(startsAt).getTime() < Date.now() + 24 * 3600_000;
 
   protected readonly step = signal<Step>(1);
   protected readonly busy = signal(false);
@@ -179,7 +181,7 @@ export default class BookingPage {
   private fail(e: unknown) {
     const err = toApiError(e);
     this.toast.error('No pudimos reservar', err.message);
-    if (['session_full', 'session_started', 'session_cancelled', 'already_booked'].includes(err.code)) {
+    if (['session_full', 'session_started', 'session_cancelled', 'already_booked', 'too_late'].includes(err.code)) {
       this.step.set(1);
       void this.store.loadSessions();
     }

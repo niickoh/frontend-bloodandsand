@@ -34,7 +34,7 @@ export default class Home {
   protected readonly guarantees: { icon: IconName; text: string }[] = [
     { icon: 'bolt', text: 'Primera clase gratis' },
     { icon: 'tag', text: 'Sin matrícula ni permanencia' },
-    { icon: 'users', text: 'Máximo 12 a 16 por clase' },
+    { icon: 'users', text: '1 a 1 o máximo 3 por clase' },
     { icon: 'clock', text: 'Cancela hasta 3 h antes' },
   ];
 
@@ -54,16 +54,16 @@ export default class Home {
   });
 
   protected readonly steps = [
-    { title: 'Elige clase y hora', body: 'Filtra por disciplina y mira cuántos cupos quedan en cada horario.' },
+    { title: 'Elige clase y hora', body: 'Elige 1 a 1 o semi personalizado. Las clases se reservan con al menos 24 horas de anticipación.' },
     { title: 'Deja tus datos', body: 'Nombre, correo y teléfono. Sin crear cuenta para tu primera clase.' },
     { title: 'Llega y entrena', body: 'Te avisamos 2 horas antes. Si no puedes, cancelas desde la app.' },
   ];
 
   protected readonly faq = [
-    { q: '¿Necesito experiencia previa?', a: 'No. En la evaluación gratis medimos tu nivel y el coach adapta cargas y ejercicios en cada clase.' },
-    { q: '¿Qué llevo a mi primera clase?', a: 'Ropa cómoda, zapatillas, agua y toalla. Para box te prestamos guantes y vendas.' },
-    { q: '¿Puedo cancelar una reserva?', a: 'Sí, desde Mis reservas. Si cancelas con más de 3 horas de anticipación y usaste tu plan, la clase te vuelve.' },
-    { q: '¿Hay matrícula o permanencia?', a: 'No. Pagas la clase suelta o un plan de 30 días, y decides cada mes si renuevas.' },
+    { q: '¿Necesito experiencia previa?', a: 'No. Con la evaluación de capacidades físicas y antropométrica medimos tu nivel y el coach adapta cada sesión a tu objetivo.' },
+    { q: '¿Qué llevo a mi primera clase?', a: 'Ropa cómoda, zapatillas, agua y toalla.' },
+    { q: '¿Puedo cancelar una reserva?', a: 'Sí, desde Mis reservas. Solo recuperas la clase del plan si cancelas con más de 3 horas de anticipación. En la promo 20 sesiones las clases perdidas no se recuperan.' },
+    { q: '¿Hay matrícula o permanencia?', a: 'No. Contratas un plan mensual y decides cada mes si renuevas. El pago del mes se realiza entre el 30 y el 3 del mes siguiente.' },
     { q: '¿Cómo pago?', a: 'Con Webpay (débito o crédito) o Mercado Pago, directamente al reservar o al contratar tu plan.' },
   ];
 

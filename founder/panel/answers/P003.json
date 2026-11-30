@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Me gusta que no cobren por alumno, porque quiero abrir otra sede y eso escala bien. Pero no le paso 4,5 palos a alguien que no conozco sin ver otro box usándolo y sin saber quién me responde cuando algo se cae.",
+  "objection": "¿Qué pasa si falla Webpay un viernes en la noche? Después de los 3 meses de garantía la mantención es opcional, y no veo un soporte con tiempos de respuesta claros. Si no puedo cobrar ni reservar, pierdo plata en todas las sedes al mismo tiempo.",
+  "would_change_my_mind": "Ver la app funcionando en un box conocido de Santiago con varias sedes, y un plan de soporte con respuesta garantizada en fin de semana incluido en la mantención.",
+  "price_too_cheap": 800000,
+  "price_cheap": 2000000,
+  "price_expensive": 4000000,
+  "price_too_expensive": 7000000
+}

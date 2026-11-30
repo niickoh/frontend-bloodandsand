@@ -64,7 +64,7 @@ type PrefKey = 'reminders' | 'changes' | 'promos';
       <!-- Preferences -->
       @if (cfg.notificaciones) {
       <h2 class="mt-12 font-punch text-3xl font-extrabold italic">Qué quieres recibir</h2>
-      <ul class="mt-4 divide-y divide-steel border-y border-steel">
+      <ul class="mt-4 panel divide-y divide-steel">
         @for (p of prefList; track p.key) {
           <li>
             <label class="flex cursor-pointer items-center justify-between gap-4 py-4">

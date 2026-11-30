@@ -12,7 +12,7 @@ import { PlanList } from '../../shared/plan-list';
         <span class="type-outline block">y precios</span>
       </h1>
       <p class="mt-4 mb-14 max-w-[52ch] text-bone/75">
-        Sin matrícula ni contrato. Tu primera clase y la evaluación son gratis. Para contratar un plan necesitas una cuenta; la clase suelta la pagas sin registrarte.
+        Entrenamiento personalizado 1 a 1 o semi personalizado (máximo 3 personas). Sin matrícula ni contrato; para contratar un plan necesitas una cuenta.
       </p>
       <bs-plan-list />
 
@@ -29,7 +29,9 @@ import { PlanList } from '../../shared/plan-list';
 })
 export default class Plans {
   protected readonly faq = [
-    { q: '¿Puedo cancelar una clase?', a: 'Sí, desde Mis reservas hasta 3 horas antes. Si usaste una clase del plan, se te devuelve.' },
+    { q: '¿Puedo cancelar una clase?', a: 'Sí, desde Mis reservas. Solo recuperas la clase si cancelas con más de 3 horas de anticipación. En la promo 20 sesiones no se recuperan.' },
+    { q: '¿Con cuánta anticipación reservo?', a: 'Las clases se reservan con al menos 24 horas de anticipación, y no puedes reservar la misma clase dos veces.' },
+    { q: '¿Cuándo pago el mes?', a: 'Entre el 30 del mes presente y el 3 del mes siguiente.' },
     { q: '¿Qué pasa si no uso todas mis clases?', a: 'Las clases del plan vencen al terminar el periodo. Te avisamos antes para que las aproveches.' },
     { q: '¿Cómo pago?', a: 'Con Webpay (débito o crédito) o Mercado Pago. Recibes la confirmación al instante.' },
   ];

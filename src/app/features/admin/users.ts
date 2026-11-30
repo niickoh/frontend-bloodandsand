@@ -39,10 +39,10 @@ const PAGE = 50;
     </div>
 
     <p class="mt-4 text-sm text-ash">{{ total() }} {{ total() === 1 ? 'usuario' : 'usuarios' }}</p>
-    <ul class="mt-2 divide-y divide-steel border-y border-steel">
+    <ul class="mt-2 panel divide-y divide-steel">
       @for (u of items(); track u.id) {
         <li>
-          <a [routerLink]="['/admin/usuarios', u.id]" class="grid grid-cols-[1fr_auto] items-center gap-3 px-2 py-3 hover:bg-iron sm:grid-cols-[1fr_8rem_6rem]">
+          <a [routerLink]="['/admin/usuarios', u.id]" class="grid grid-cols-[1fr_auto] items-center gap-3 px-2 py-3 hover:bg-iron-2 sm:grid-cols-[1fr_8rem_6rem]">
             <span class="min-w-0">
               <span class="block truncate font-semibold" [class.text-ash]="!u.active">{{ u.fullName }}</span>
               <span class="block truncate text-sm text-ash">{{ u.email }}{{ u.phone ? ' · ' + u.phone : '' }}</span>

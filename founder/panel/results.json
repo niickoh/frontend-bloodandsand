@@ -1,0 +1,127 @@
+{
+ "business": "Desarrollo a medida de una app web (PWA) de reservas y pagos para gimnasios, entregada con código y despliegue",
+ "seed": 971026,
+ "dealt": 20,
+ "answered": 20,
+ "skipped": [],
+ "buys": 0,
+ "passes": 20,
+ "buy_rate": 0.0,
+ "by_segment": [
+  [
+   "Gimnasio mediano (200-500 alumnos), con administrador",
+   8,
+   0.0
+  ],
+  [
+   "Cadena chica o gimnasio con 2+ sedes",
+   3,
+   0.0
+  ],
+  [
+   "Box o estudio chico (80-200 alumnos), dueño-coach",
+   9,
+   0.0
+  ]
+ ],
+ "by_behaviour": [
+  [
+   "Usa Boxmagic/AgendaPro y le molesta pagar mensualidad",
+   5,
+   0.0
+  ],
+  [
+   "Todo por WhatsApp y transferencia",
+   4,
+   0.0
+  ],
+  [
+   "Piensa en crecer",
+   2,
+   0.0
+  ],
+  [
+   "Ya lo quemó un desarrollador",
+   2,
+   0.0
+  ],
+  [
+   "Cuida la marca",
+   3,
+   0.0
+  ],
+  [
+   "Cauteloso con la plata",
+   4,
+   0.0
+  ]
+ ],
+ "by_income": [
+  [
+   "$75,231,000 and up",
+   7,
+   0.0
+  ],
+  [
+   "$34,448,000 to $75,231,000",
+   7,
+   0.0
+  ],
+  [
+   "under $34,448,000",
+   6,
+   0.0
+  ]
+ ],
+ "why_not": [
+  [
+   "price",
+   12,
+   [
+    "Hice la cuenta un lunes: 4,5 millones son como siete años de Boxmagic, y encima después me cobran 90 lucas al mes de mantención, que es más de lo que pago hoy. Me salgo de un arriendo para entrar a otro más caro.",
+    "Son más de 5 millones con IVA, casi dos meses de lo que gano, por algo que hoy resuelvo gratis con WhatsApp, Excel y transferencias. Con mis alumnos no me cambia la vida tanto como para endeudarme 12 meses con 420 mil más IVA."
+   ],
+   [
+    "P001",
+    "P005"
+   ]
+  ],
+  [
+   "trust",
+   8,
+   [
+    "Con WhatsApp, transferencia y la planilla ya cobro y lleno las clases, y cada lunes sé exactamente cuánto entró. Pagar 4,5 millones más IVA para que me cambien todo y quedar dependiendo de una empresa que no conozco no me cierra.",
+    "Me gusta que no cobren por alumno, porque quiero abrir otra sede y eso escala bien. Pero no le paso 4,5 palos a alguien que no conozco sin ver otro box usándolo y sin saber quién me responde cuando algo se cae."
+   ],
+   [
+    "P002",
+    "P003"
+   ]
+  ]
+ ],
+ "why_yes": [],
+ "flip": [
+  "Que la mantención y el hosting cuesten menos de lo que pago hoy a Boxmagic (unas 30-35 lucas) con soporte garantizado por contrato, y ver dos o tres gimnasios de Santiago usándolo hace más de un año.",
+  "Ver otro gimnasio de Santiago de mi tamaño usándola hace más de seis meses, con soporte por WhatsApp con tiempo de respuesta garantizado y que el primer año de mantención venga incluido.",
+  "Ver la app funcionando en un box conocido de Santiago con varias sedes, y un plan de soporte con respuesta garantizada en fin de semana incluido en la mantención.",
+  "Que las cuotas parten recién cuando la app esté funcionando en mi gimnasio, o pagar por avances entregados, y poder hablar con otro dueño de gimnasio en Santiago que ya la esté usando.",
+  "Un plan mensual chico, tipo 50-60 mil al mes sin pago inicial grande, con soporte por WhatsApp incluido, y ver funcionando la app en otro box parecido al mío.",
+  "Que la mantencion y hosting con soporte real fin de semana quede bajo lo que pago hoy (unos $40.000) y el pago inicial baje a algo como $2.000.000, o que me muestren un gimnasio parecido usandolo hace un año sin caidas.",
+  "Ver la app funcionando en otro gimnasio de Santiago y hablar con el dueño, con un costo mensual fijo por escrito que incluya multi-sede.",
+  "Cuotas de menos de $150.000 al mes todo incluido (hosting y mantención), o una versión más chica solo con reservas, pagos y mi marca a un precio pensado para boxes de 100 alumnos.",
+  "Que el hosting y la mantención queden en 20-30 mil al mes o incluidos un par de años, y un pago inicial cercano a 2 millones en cuotas, para que el total a tres años me salga más barato que lo que pago hoy.",
+  "Ver dos o tres gimnasios en Santiago usándolo hace más de un año y hablar con sus dueños, más una garantía de 12 meses incluida dentro de las cuotas.",
+  "Un precio de entrada bajo de $1.5 millones o cuotas de menos de $150.000 al mes con hosting incluido, y ver otro box chico de Santiago usándola de verdad.",
+  "Una mensualidad parecida a Boxmagic, tipo $60.000 a $80.000 todo incluido sin pago inicial grande, y ver la app funcionando en otro gimnasio de Santiago.",
+  "Un precio cerca de la mitad, o ver un box chico como el mío donde los alumnos de verdad la tengan instalada y reserven por ahí.",
+  "Que costara algo parecido a Boxmagic al mes, sin pago inicial grande, y ver un box de mi tamaño que lo use y diga que le subió las ventas.",
+  "Un precio de entrada bajo el millón y medio con la mantención incluida o por debajo de lo que pago hoy, y ver otro box chico usándola de verdad.",
+  "Un precio pensado para boxes chicos, algo como 1,5 a 2 millones en 12 a 18 cuotas de menos de 150 mil, con el hosting incluido el primer año.",
+  "Ver la app funcionando en un gimnasio parecido al mío y hablar con su dueño, y que las cuotas solo empiecen a correr cuando la app esté entregada y operando.",
+  "Ver la app funcionando en otro box de Santiago que yo conozca y poder hablar con el dueño, y que las cuotas empiecen recién cuando la app esté entregada y andando.",
+  "Ver la app funcionando en otro gimnasio de Santiago con varias sedes, hablar con ese dueño, y pagar contra entregas por etapas en vez de un monto grande al inicio.",
+  "Un plan mensual sin pago grande inicial, tipo $100.000 al mes todo incluido, con contrato que pueda cortar, y ver dos o tres boxes de Santiago usándola hace más de un año."
+ ],
+ "purchases_first_month_per_buyer": null,
+ "price_answers": 20
+}

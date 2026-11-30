@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Me encanta que sea con mi marca y no una app genérica, pero con 120 alumnos casi 2,9 millones con IVA, o unos 290 mil al mes sumando cuotas y Plan Cuidado, es demasiado para un box chico. Hoy pago bastante menos al mes por un sistema de reservas que ya funciona.",
+  "objection": "Son casi 300 mil al mes durante un año y después igual 45 mil más IVA para siempre. Si el box tiene un mes malo, esa cuota me ahoga, y si ustedes desaparecen me quedo con un código que yo no sé mantener.",
+  "would_change_my_mind": "Un precio de entrada de alrededor de 1 millón, o cuotas de unos 80-100 mil al mes con el hosting incluido, y ver que la app de Blood & Sand de verdad se ve propia y no como plantilla.",
+  "price_too_cheap": 300000,
+  "price_cheap": 700000,
+  "price_expensive": 1300000,
+  "price_too_expensive": 2000000
+}

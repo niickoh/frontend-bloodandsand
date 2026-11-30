@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Son más de 5 millones con IVA por algo que hoy resuelvo con una plataforma mensual barata y WhatsApp; con mi box chico eso es casi dos meses de lo que gano. Y aunque el código sea mío, yo no sé programar, así que igual quedo amarrada a pagar mantención.",
+  "objection": "¿Quién lo mantiene si el desarrollador se va? Pago 4,5 millones y si la empresa desaparece me quedo con un código que no sé tocar y una app que se rompe cuando cambie Webpay.",
+  "would_change_my_mind": "Un plan mensual sin pago grande inicial, tipo $100.000 al mes todo incluido, con contrato que pueda cortar, y ver dos o tres boxes de Santiago usándola hace más de un año.",
+  "price_too_cheap": 300000,
+  "price_cheap": 900000,
+  "price_expensive": 1800000,
+  "price_too_expensive": 3000000
+}

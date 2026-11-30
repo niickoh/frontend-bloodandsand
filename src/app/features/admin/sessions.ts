@@ -40,7 +40,7 @@ import { AdminApi } from './admin-api';
     @if (loading()) {
       <div class="h-48 animate-pulse rounded-[var(--radius-card)] bg-iron"></div>
     } @else {
-      <ul class="divide-y divide-steel border-y border-steel">
+      <ul class="panel divide-y divide-steel">
         @for (s of sessions(); track s.id) {
           <li class="grid grid-cols-[4.5rem_1fr] items-center gap-3 py-3 sm:grid-cols-[4.5rem_1fr_auto_auto]" [class.opacity-55]="s.status === 'cancelled'">
             <span class="type-display pl-2 text-3xl">{{ s.start }}</span>
@@ -52,7 +52,7 @@ import { AdminApi } from './admin-api';
               @if (s.status === 'cancelled') { <bs-status value="cancelled" /> } @else { <bs-plate-meter [taken]="s.taken" [capacity]="s.capacity" /> }
             </span>
             <span class="col-start-2 flex gap-1.5 sm:col-start-auto">
-              <a [routerLink]="['/admin/clases', s.id]" class="border-2 border-steel px-3 py-1.5 text-sm font-semibold hover:border-ash">Inscritos</a>
+              <a [routerLink]="['/admin/clases', s.id]" class="rounded-full border border-bone/25 px-4 py-1.5 text-sm font-semibold hover:border-bone">Inscritos</a>
               @if (s.status === 'scheduled') {
                 <button type="button" class="grid size-10 place-items-center rounded-full border border-steel hover:border-ash" (click)="openEdit(s)" [attr.aria-label]="'Editar ' + s.discipline + ' ' + s.start"><bs-icon name="edit" [size]="18" /></button>
                 <button type="button" class="grid size-10 place-items-center rounded-full border border-steel hover:border-blood hover:text-blood" (click)="openCancel(s)" [attr.aria-label]="'Cancelar ' + s.discipline + ' ' + s.start"><bs-icon name="x" [size]="18" /></button>

@@ -1,0 +1,780 @@
+<title>Cotización Blood &amp; Sand</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style id="css">
+/* Layout: a working quote sheet (left) with a sticky ticket of totals (right); tabs switch quote / founder analysis / estimator. Palette taken from the Blood & Sand app itself. */
+:root{
+  --bg:#faf8f5; --surface:#ffffff; --raised:#f2eee8; --line:#e3ddd4;
+  --fg:#1a1714; --muted:#6b6258; --accent:#c8141f; --accent-ink:#ffffff;
+  --lime:#4d7c0f; --warn:#a15c07; --chip:#efe6d6;
+  --f-display:"Anton","Impact","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-label:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e0d0c; --surface:#181614; --raised:#221f1c; --line:#35302a;
+  --fg:#efe6d6; --muted:#a39a8e; --accent:#ff4d4d; --accent-ink:#0e0d0c;
+  --lime:#c8fb32; --warn:#f2b24c; --chip:#2a2622; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e0d0c; --surface:#181614; --raised:#221f1c; --line:#35302a;
+  --fg:#efe6d6; --muted:#a39a8e; --accent:#ff4d4d; --accent-ink:#0e0d0c;
+  --lime:#c8fb32; --warn:#f2b24c; --chip:#2a2622; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;border-bottom:2px solid var(--fg);padding-bottom:14px}
+.brand{font-family:var(--f-display);font-size:clamp(28px,5vw,44px);line-height:1;letter-spacing:.5px;text-transform:uppercase;margin:0}
+.brand span{color:var(--accent)}
+.sub{color:var(--muted);font-size:14px;margin:6px 0 0}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap}
+nav.tabs a{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.08em;font-weight:600;font-size:15px;color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:6px}
+nav.tabs a[aria-current="page"]{background:var(--fg);color:var(--bg)}
+nav.tabs a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}
+.status{font-size:13px;color:var(--muted);min-height:1.5em}
+button{font:600 15px var(--f-label);letter-spacing:.06em;text-transform:uppercase;border-radius:6px;border:1.5px solid var(--fg);background:transparent;color:var(--fg);padding:9px 14px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button.ghost{border-color:var(--line)}
+button.mini{padding:4px 9px;font-size:13px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;margin-top:20px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,3vw,28px);min-width:0}
+.ticket{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);background:var(--fg);color:var(--bg);border-radius:10px;padding:20px;display:grid;gap:14px}
+@media (max-width:900px){.ticket{position:static}}
+.ticket .k{font:600 13px var(--f-label);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.ticket .big{font-family:var(--f-display);font-size:40px;line-height:1.05;font-variant-numeric:tabular-nums}
+.ticket .row{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums;font-size:15px}
+.ticket hr{border:0;border-top:1px dashed currentColor;opacity:.35;margin:0;width:100%}
+.ticket button.primary{width:100%}
+.ticket .accent{color:var(--accent)}
+h2{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:26px;letter-spacing:.3px;margin:0 0 12px;text-wrap:balance}
+h3{font:700 15px var(--f-label);letter-spacing:.1em;text-transform:uppercase;margin:22px 0 8px;color:var(--muted)}
+label{display:grid;gap:4px;font:600 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-width:0}
+input,select,textarea{font:16px var(--f-body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
+input[type=number]{font-variant-numeric:tabular-nums;text-align:right}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.tablewrap{overflow-x:auto;margin:0 -4px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font:600 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 4px;border-bottom:1.5px solid var(--fg)}
+td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;white-space:nowrap}
+.items input{border-color:transparent;background:transparent;padding:6px}
+.items input:hover,.items input:focus{border-color:var(--line);background:var(--bg)}
+.items td:first-child{min-width:240px}
+.chip{display:inline-block;font:600 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--chip);color:var(--fg)}
+.chip.ok{background:color-mix(in srgb,var(--lime) 22%,transparent)}
+.chip.bad{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.chip.warn{background:color-mix(in srgb,var(--warn) 22%,transparent)}
+.note{font-size:14px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--surface)}
+.kpi b{display:block;font-family:var(--f-display);font-weight:400;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--muted)}
+.doc{max-width:none}
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,3vw,28px);margin-top:16px;min-width:0}
+.sec .edit{outline:none;min-width:0}
+.sec .edit p,.sec .edit li{max-width:72ch}
+.sec .edit table{margin:8px 0}
+.sec .edit blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--accent);color:var(--fg);background:var(--raised);border-radius:0 6px 6px 0;max-width:72ch}
+.edithint{font-size:12px;color:var(--muted);font-family:var(--f-label);letter-spacing:.06em;text-transform:uppercase}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;padding:6px 12px;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.mods td{vertical-align:middle}
+.mods input[type=number]{width:90px}
+.simple{margin-top:20px;background:var(--surface);border:2px solid var(--fg);border-radius:10px;padding:clamp(16px,3vw,28px);display:grid;gap:16px}
+.simple .lead{font-size:clamp(18px,2.4vw,22px);line-height:1.4;margin:0;max-width:60ch}
+.simple .money{display:block;font-family:var(--f-display);font-weight:400;font-size:clamp(40px,7vw,64px);line-height:1.05;color:var(--accent);font-variant-numeric:tabular-nums}
+.simple .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.simple .opt{background:var(--raised);border-radius:8px;padding:14px;display:grid;gap:4px;align-content:start}
+.simple .opt .k{font:600 13px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.simple .opt b{font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.simple .opt span:last-child{font-size:14px;color:var(--muted)}
+.simple .change{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}
+.simple .change label{max-width:260px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:no-preference){.ticket .big{transition:color .2s}}
+</style>
+
+<div id="app"></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script type="application/json" id="saved">{"updated":1794673186885,"quote":{"numero":"2026-011","fecha":"2026-11-14","validez":30,"proveedor":{"nombre":"SportSphere","rut":"12312312-3","email":"test@gmail.com","fono":"  934543432"},"cliente":{"nombre":"Blood & Sand","rut":"32132132-1","contacto":"Dueño / administración"},"proyecto":"App web de reservas y pagos Blood & Sand (PWA + API)","items":[{"d":"App de alumnos e invitados: horario, reservas, cuenta e historial (instalable en el celular)","q":1,"p":340000},{"d":"Compra de planes y pagos: Webpay y Mercado Pago, con reembolsos","q":1,"p":340000},{"d":"Panel de administración: resumen, clases, reservas, horario, usuarios, pagos, catálogo y avisos","q":1,"p":300000},{"d":"Agenda de coaches con asistencia","q":1,"p":110000},{"d":"Avisos push masivos","q":1,"p":75000},{"d":"API, base de datos y despliegue (Docker, dominio, SSL, respaldos)","q":1,"p":110000},{"d":"Migración de alumnos, capacitación y kit de lanzamiento (afiche QR + push de bienvenida)","q":1,"p":75000}],"descPct":0,"doc":"factura","ivaPct":19,"retPct":15.25,"contadoDcto":5,"cuotas":12,"piePct":0,"interes":0,"cuidado":35000,"cuidadoIncluidos":12,"condiciones":"Entrega: 6 semanas desde la aceptación.\nLas cuotas comienzan cuando la app está funcionando en producción.\nGarantía: 3 meses de corrección de errores sin costo desde la puesta en marcha.\nSe entrega el código fuente, la documentación técnica y un manual de operación.\nPlan Cuidado incluido durante las 12 cuotas; después es opcional: hosting, respaldos, monitoreo de Webpay y Mercado Pago, y soporte por WhatsApp. Los incidentes de pago se atienden también el fin de semana.\nNo incluye: comisiones de Transbank o Mercado Pago, ni el dominio a nombre del cliente.\nValores en pesos chilenos."},"cot":{"nombre":"CRM BloodAndSand","cliente":"BloodAndSand","tarifa":22000,"complejidad":1,"contingencia":15,"descPct":0,"doc":"factura","ivaPct":19,"retPct":15.25,"contadoDcto":10,"cuotas":12,"piePct":0,"interes":0,"cuidado":0,"cuidadoIncluidos":0,"verHoras":false,"condiciones":"Entrega según plan de trabajo acordado.\nPago: pie al aceptar y saldo en cuotas.\nGarantía: 3 meses de corrección de errores.\nValores en pesos chilenos.","mods":[{"on":false,"d":"Levantamiento y requerimientos","h":16},{"on":true,"d":"Diseño UX/UI","h":20},{"on":true,"d":"Cuentas, login y roles","h":20},{"on":true,"d":"Horario y reservas","h":50},{"on":false,"d":"Pagos Webpay","h":30},{"on":false,"d":"Pagos Mercado Pago","h":20},{"on":true,"d":"Panel de administración","h":30},{"on":true,"d":"Reportes y dashboard","h":20},{"on":true,"d":"Notificaciones push","h":15},{"on":true,"d":"App instalable (PWA)","h":10},{"on":true,"d":"API y base de datos","h":30},{"on":false,"d":"Despliegue e infraestructura","h":16},{"on":false,"d":"Pruebas y correcciones","h":30},{"on":false,"d":"Capacitación y documentación","h":12}]},"analysis":{"resumen":"\u003cp>\u003cb>Cobra a Blood &amp; Sand $1.800.000 + IVA\u003c/b> ($2.142.000 con IVA). Ofrécelo en \u003cb>12 cuotas de $150.000 + IVA sin interés\u003c/b> ($178.500 con IVA) que empiezan cuando la app está en producción, con el Plan Cuidado incluido mientras duren las cuotas. Después, Plan Cuidado a \u003cb>$35.000 + IVA al mes\u003c/b>. Al contado, 5% de descuento.\u003c/p>\n\u003cp>Por qué: $1,8M es el único precio dentro del rango aceptable de los dos paneles simulados ($796.469–$3.001.312 y $603.125–$2.001.969), coincide con el punto de indiferencia del primero ($1.803.514) y le deja al CFO 57% de contribución por gimnasio. La cuota de $150.000 y el cuidado bajo Boxmagic responden las dos objeciones de precio que más se repitieron.\u003c/p>\n\u003cp>\u003cspan class=\"chip warn\">Veredicto del plan: Not yet\u003c/span> Los números cierran (utilidad año 1 de $5,28M con 7 gimnasios), pero 0 de 20 compradores simulados compraron en ambas ofertas. El freno no es solo el precio: es la confianza. Blood &amp; Sand es la pieza que lo destraba: un dueño real que pueda decir \"funciona y cobra\".\u003c/p>\n\u003cp>\u003cb>Esta semana:\u003c/b> cerrar con Blood &amp; Sand en estas condiciones y pedirle a cambio que sea referencia (números reales de reservas y pagos después de 60 días).\u003c/p>\n\u003cp class=\"note\">El panel son compradores simulados y los números son proyecciones: confírmalos con dueños reales. No es asesoría tributaria ni legal; revisa con un contador si emites factura o boleta de honorarios.\u003c/p>","directorio":"\u003ctable>\u003cthead>\u003ctr>\u003cth>Lente\u003c/th>\u003cth>Puntaje\u003c/th>\u003cth>Voto\u003c/th>\u003cth>Lo que más le preocupa\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\n\u003ctr>\u003ctd>Ofertas\u003c/td>\u003ctd>4/10\u003c/td>\u003ctd>Fund if\u003c/td>\u003ctd>La probabilidad percibida es casi nula: proveedor desconocido, sin referencias.\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Monopolio\u003c/td>\u003ctd>3/10\u003c/td>\u003ctd>Fund if\u003c/td>\u003ctd>Nada es difícil de copiar; compite con SaaS que cuestan una fracción.\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Producto\u003c/td>\u003ctd>4/10\u003c/td>\u003ctd>Fund if\u003c/td>\u003ctd>Es un proyecto a medida, no un producto; nadie es dueño del soporte.\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\n\u003cp>\u003cb>Riesgos que repitieron:\u003c/b> soporte de una sola persona (\"¿quién responde si Webpay falla un viernes?\"), comparación directa con el precio de Boxmagic, y vender una lista de funciones en vez de un resultado.\u003c/p>\n\u003cp>\u003cb>Condiciones antes de vender a otro gimnasio:\u003c/b>\u003c/p>\n\u003cul>\u003cli>Caso Blood &amp; Sand con cifras reales y un dueño que recomiende.\u003c/li>\n\u003cli>Soporte por escrito: tiempos de respuesta, monitoreo de pagos y plan B (documentación + manual de operación).\u003c/li>\n\u003cli>Precio dentro del rango del panel, o entrada baja con mensualidad bajo Boxmagic.\u003c/li>\n\u003cli>Un producto estándar con una promesa de una frase.\u003c/li>\n\u003cli>Revisar lo que no se ve: pruebas de pagos y reembolsos, respaldos y seguridad.\u003c/li>\u003c/ul>\n\u003cp>\u003cb>La versión más fuerte que ve el directorio:\u003c/b> no \"desarrollo a medida de $4,5M\", sino un producto propio para gimnasios con implementación de $1–3M y un cuidado mensual bajo Boxmagic, partiendo con Blood &amp; Sand como cliente fundador y apuntando a gimnasios que piensan abrir otra sede.\u003c/p>","competencia":"\u003ctable>\u003cthead>\u003ctr>\u003cth>Alternativa\u003c/th>\u003cth>Precio\u003c/th>\u003cth>Nota\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\n\u003ctr>\u003ctd>\u003ca href=\"https://www.boxmagicapp.com/\" target=\"_blank\" rel=\"noopener\">Boxmagic\u003c/a>\u003c/td>\u003ctd>desde $39.900 + IVA/mes (hasta 120 alumnos activos)\u003c/td>\u003ctd>contrato mínimo 6 meses; anual $382.900 + IVA\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>\u003ca href=\"https://agendapro.com/cl/planes\" target=\"_blank\" rel=\"noopener\">AgendaPro\u003c/a>\u003c/td>\u003ctd>$15.900 a $249.900 + IVA/mes\u003c/td>\u003ctd>pago online 2,99% + IVA + $100 por transacción\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>WhatsApp + Excel + transferencia\u003c/td>\u003ctd>$0\u003c/td>\u003ctd>lo que usan muchos boxes chicos; el rival más difícil\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>\u003ca href=\"https://www.2x3.cl/p/precios-desarrollo-software\" target=\"_blank\" rel=\"noopener\">Agencia en Chile\u003c/a>\u003c/td>\u003ctd>~$64.000 por hora\u003c/td>\u003ctd>cotiza por horas\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>\u003ca href=\"https://lemon.io/rate-calculator/chile/\" target=\"_blank\" rel=\"noopener\">Freelance en Chile\u003c/a>\u003c/td>\u003ctd>USD 27/h (mid) · 35/h (senior)\u003c/td>\u003ctd>medianas Q3 2026\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>\u003ca href=\"https://villelabs.pages.dev/blog/mvp-startup-cost-chile\" target=\"_blank\" rel=\"noopener\">MVP SaaS con integraciones\u003c/a>\u003c/td>\u003ctd>USD 8.000–20.000\u003c/td>\u003ctd>6 a 10 semanas\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\n\u003cp>\u003cb>El hueco:\u003c/b> los SaaS cobran para siempre, por tramo de alumnos, con marca ajena y comisión por pago. Nadie ofrece a un gimnasio chico o mediano su propia app con su marca, sin cobro por alumno ni comisión extra, por una implementación que se paga con unos 3 a 4 años de Boxmagic, con soporte local por WhatsApp.\u003c/p>\n\u003cp>\u003cb>Lo que vale tu trabajo a precio de mercado:\u003c/b> construir esto desde cero son ~560 horas (front Angular ~6.700 líneas, API Go ~6.000 líneas, dos pasarelas, push, Docker). A $25.000/h serían ~$14M. No es un precio \"antes\": es la razón por la que $1,8M solo funciona si la licencia es no exclusiva y puedes revender la base.\u003c/p>","panel":"\u003cp>20 dueños simulados de gimnasios en Santiago (boxes chicos, gimnasios medianos y cadenas con 2+ sedes), con el mismo reparto de cartas en las dos rondas.\u003c/p>\n\u003ctable>\u003cthead>\u003ctr>\u003cth>Ronda\u003c/th>\u003cth>Oferta\u003c/th>\u003cth>Compran\u003c/th>\u003cth>Rango aceptable\u003c/th>\u003cth>Motivo principal\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\n\u003ctr>\u003ctd>1\u003c/td>\u003ctd>$4.500.000 + IVA o 12 × $420.000; mantención $90.000\u003c/td>\u003ctd>0/20\u003c/td>\u003ctd>$796.469 – $3.001.312\u003c/td>\u003ctd>precio (12), confianza (8)\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>2\u003c/td>\u003ctd>$2.400.000 + IVA o 12 × $200.000 contra entrega; cuidado $45.000; demo de Blood &amp; Sand\u003c/td>\u003ctd>0/20\u003c/td>\u003ctd>$603.125 – $2.001.969\u003c/td>\u003ctd>precio (10), confianza (7)\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\n\u003cp>\u003cb>Lo que la ronda 2 resolvió:\u003c/b> la objeción de las cuotas y el \"¿y si no la terminan?\" (gustó que las cuotas partan con la app funcionando).\u003c/p>\n\u003cp>\u003cb>Lo que sigue frenando, en sus palabras:\u003c/b>\u003c/p>\n\u003cblockquote>\"Me ofrecen dejar de arrendar, pero igual termino pagando $45.000 al mes por el Plan Cuidado, lo mismo que pago hoy en Boxmagic, y encima $2.400.000.\"\u003c/blockquote>\n\u003cblockquote>\"Ya pagué una web que quedó botada y el programador desapareció. No firmo nada este mes sin antes hablar con el dueño de Blood &amp; Sand.\"\u003c/blockquote>\n\u003cblockquote>\"La oferta nunca dice que soporte varias sedes.\" (dueños con 2+ sedes)\u003c/blockquote>\n\u003cp>\u003cb>Qué los haría cambiar de opinión:\u003c/b> hablar con el dueño de Blood &amp; Sand y ver alumnos reales pagando; cuidado mensual bajo $40.000 o incluido el primer año; cuotas bajo $150.000 todo incluido; por escrito, que funciona con varias sedes; una cláusula de que no se paga cuota si la app no funciona.\u003c/p>\n\u003cp class=\"note\">Los compradores simulados anclan en el precio que ven: el rango bajó cuando bajó la oferta. Úsalo para elegir qué probar, no como prueba. El 0% es una cota superior a la baja: los modelos tienden a ser complacientes, y aun así nadie compró.\u003c/p>","precio":"\u003ctable>\u003cthead>\u003ctr>\u003cth>Punto\u003c/th>\u003cth>Ronda 1\u003c/th>\u003cth>Ronda 2\u003c/th>\u003cth>Qué significa\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\n\u003ctr>\u003ctd>Demasiado barato (PMC)\u003c/td>\u003ctd>$796.469\u003c/td>\u003ctd>$603.125\u003c/td>\u003ctd>bajo esto, desconfían de la calidad\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Menor resistencia (OPP)\u003c/td>\u003ctd>$800.750\u003c/td>\u003ctd>$608.500\u003c/td>\u003ctd>tantos lo ven barato como caro\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Indiferencia (IPP)\u003c/td>\u003ctd>$1.803.514\u003c/td>\u003ctd>$1.207.812\u003c/td>\u003ctd>tantos dicen ganga como caro\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Demasiado caro (PME)\u003c/td>\u003ctd>$3.001.312\u003c/td>\u003ctd>$2.001.969\u003c/td>\u003ctd>sobre esto, no compran\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\n\u003cp>\u003cb>Escalera para otros gimnasios\u003c/b> (Blood &amp; Sand entra como Completo):\u003c/p>\n\u003ctable>\u003cthead>\u003ctr>\u003cth>Plan\u003c/th>\u003cth>Para quién\u003c/th>\u003cth>Implementación\u003c/th>\u003cth>Cuidado / mes\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\n\u003ctr>\u003ctd>Esencial: reservas, pagos y marca\u003c/td>\u003ctd>box chico, dueño-coach\u003c/td>\u003ctd>$1.000.000 + IVA\u003c/td>\u003ctd>$25.000 + IVA\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Completo: todo lo de Blood &amp; Sand\u003c/td>\u003ctd>gimnasio mediano\u003c/td>\u003ctd>$1.800.000 + IVA\u003c/td>\u003ctd>$35.000 + IVA\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Multisede\u003c/td>\u003ctd>2 o más sedes\u003c/td>\u003ctd>$2.800.000 + IVA\u003c/td>\u003ctd>$60.000 + IVA\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\n\u003cp>Sin pago inicial: $99.000 + IVA al mes por 24 meses con cuidado incluido, luego $35.000.\u003c/p>\n\u003cp>\u003cb>Si Blood &amp; Sand pide exclusividad\u003c/b> (que no revendas la base), cobra como proyecto a medida: entre $3.000.000 y $3.500.000 + IVA, con licencia exclusiva. Con licencia no exclusiva, $1,8M.\u003c/p>\n\u003cp>\u003cb>Qué probar con dueños reales:\u003c/b> Completo a $1.500.000 vs $1.800.000, con 10 dueños cada uno (mensaje directo + demo de Blood &amp; Sand). Mide cuántos piden propuesta formal.\u003c/p>","oferta":"\u003cp>\u003cb>Nombre:\u003c/b> \"Tu app, tu marca, sin arriendo\".\u003c/p>\n\u003cul>\u003cli>\u003cb>Núcleo:\u003c/b> tu propia app de reservas y pagos con tu marca, funcionando en 6 semanas.\u003c/li>\n\u003cli>\u003cb>Bonos:\u003c/b> migración de alumnos desde Excel o Boxmagic; kit de lanzamiento (afiche QR para instalarla + push de bienvenida); Plan Cuidado incluido mientras pagas las cuotas.\u003c/li>\n\u003cli>\u003cb>Garantía:\u003c/b> 3 meses de corrección de errores sin costo; ninguna cuota se cobra si la app no está en producción.\u003c/li>\n\u003cli>\u003cb>Contra \"¿y si te vas?\":\u003c/b> código, documentación y manual de operación entregados; cualquier desarrollador Angular/Go puede seguir.\u003c/li>\n\u003cli>\u003cb>Urgencia real:\u003c/b> 3 cupos de Cliente Fundador hasta el 31-03-2027 (es tu capacidad real con jornada completa).\u003c/li>\u003c/ul>\n\u003ctable>\u003cthead>\u003ctr>\u003cth>Ecuación de valor (1-10)\u003c/th>\u003cth>Antes\u003c/th>\u003cth>Después\u003c/th>\u003cth>Qué lo mueve\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\n\u003ctr>\u003ctd>Resultado soñado\u003c/td>\u003ctd>6\u003c/td>\u003ctd>7\u003c/td>\u003ctd>marca propia, sin cobro por alumno\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Probabilidad percibida\u003c/td>\u003ctd>2\u003c/td>\u003ctd>5\u003c/td>\u003ctd>demo real, cuotas contra entrega; falta una referencia hablando\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Tiempo al resultado\u003c/td>\u003ctd>5\u003c/td>\u003ctd>6\u003c/td>\u003ctd>6 semanas + migración incluida\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>Esfuerzo y sacrificio\u003c/td>\u003ctd>3\u003c/td>\u003ctd>6\u003c/td>\u003ctd>cuota de $150.000 con cuidado incluido\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\n\u003cp>\u003cb>Lo que la ronda 2 enseñó para la próxima versión:\u003c/b> decir por escrito que soporta varias sedes, bajar el cuidado bajo Boxmagic ($35.000) e incluirlo durante las cuotas.\u003c/p>","numeros":"\u003cp>Unidad: una implementación en un gimnasio nuevo, reutilizando la base de Blood &amp; Sand. Costos marcados como estimados; reemplázalos por los tuyos.\u003c/p>\n\u003ctable>\u003cthead>\u003ctr>\u003cth>Precio neto\u003c/th>\u003cth>Contribución\u003c/th>\u003cth>Margen\u003c/th>\u003cth>Utilidad año 1 (7 gimnasios)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\n\u003ctr>\u003ctd>$1.500.000\u003c/td>\u003ctd>$720.000 (48%)\u003c/td>\u003ctd>38%\u003c/td>\u003ctd>$3.180.000\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>\u003cb>$1.800.000\u003c/b>\u003c/td>\u003ctd>\u003cb>$1.020.000 (57%)\u003c/b>\u003c/td>\u003ctd>\u003cb>48%\u003c/b>\u003c/td>\u003ctd>\u003cb>$5.280.000\u003c/b>\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>$2.400.000\u003c/td>\u003ctd>$1.620.000 (68%)\u003c/td>\u003ctd>61%\u003c/td>\u003ctd>$9.480.000\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd>$3.000.000\u003c/td>\u003ctd>$2.220.000 (74%)\u003c/td>\u003ctd>69%\u003c/td>\u003ctd>$13.680.000\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\n\u003cul>\u003cli>\u003cb>Costo por gimnasio (estimado):\u003c/b> adaptación y marca 40 h × $15.000 = $600.000; migración y capacitación 8 h = $120.000; puesta en marcha $60.000.\u003c/li>\n\u003cli>\u003cb>Fijos al mes (estimado):\u003c/b> herramientas de IA $95.000, servidor demo $20.000, contador $40.000 = $155.000.\u003c/li>\n\u003cli>\u003cb>Para partir:\u003c/b> $375.000 (demo pública + documentación y manual de soporte).\u003c/li>\n\u003cli>\u003cb>A $1,8M, qué pasa si:\u003c/b> precio −10% → utilidad $4,02M; volumen −20% → $3,85M; costos +15% → $4,46M. Ningún escenario pierde plata.\u003c/li>\n\u003cli>\u003cb>Lo que no está en la tabla:\u003c/b> el Plan Cuidado. Con 7 gimnasios a $35.000 son $245.000 al mes desde el año 2, contra ~$15.000 de servidor por gimnasio.\u003c/li>\n\u003cli>\u003cb>La línea a vigilar:\u003c/b> tus horas. Cada gimnasio son ~48 h tuyas; con jornada completa, más de uno al mes no cabe.\u003c/li>\u003c/ul>","lanzamiento":"\u003cul>\u003cli>\u003cb>Semana 1:\u003c/b> cerrar Blood &amp; Sand ($1,8M, 12 × $150.000, cuidado incluido). Contrato con cláusula de cuotas contra entrega y permiso para usarlo como referencia.\u003c/li>\n\u003cli>\u003cb>Semana 2:\u003c/b> activar monitoreo de pagos y respaldos; escribir el manual de operación de una página (\"si Webpay falla, pasa esto\").\u003c/li>\n\u003cli>\u003cb>Semanas 3 y 4:\u003c/b> grabar una demo de 60 segundos con la app de Blood &amp; Sand en un celular real. Pedir al dueño 3 números a los 60 días: reservas online, planes pagados en la app y horas de administración ahorradas.\u003c/li>\n\u003cli>\u003cb>Después de 60 días:\u003c/b> escribir a 20 dueños por Instagram (boxes de combate, fuerza y funcional de Santiago) y por recomendación del dueño de Blood &amp; Sand. Mitad a $1,5M, mitad a $1,8M. La meta es que pidan una propuesta formal, no que compren al primer mensaje.\u003c/li>\u003c/ul>\n\u003cp>\u003cb>Mensajes que responden objeciones reales:\u003c/b> \"Tu app con tu marca, sin pagar por alumno\" · \"No pagas ninguna cuota hasta que esté funcionando\" · \"Habla con el dueño de Blood &amp; Sand antes de decidir\" · \"Cuidado mensual $35.000, menos que Boxmagic\".\u003c/p>\n\u003cp class=\"note\">Marketing, marca, operación y lanzamiento van resumidos aquí. Las skills completas de esas áreas no se corrieron; puedes pedirlas aparte.\u003c/p>"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+<script id="main">
+(function(){
+"use strict";
+// Simulated panel answers (CLP, one-time price): [too cheap, cheap, expensive, too expensive]
+const PANEL = { v1: [[800000, 1500000, 2500000, 3500000], [800000, 1800000, 3000000, 4500000], [800000, 2000000, 4000000, 7000000], [600000, 1500000, 3000000, 4500000], [300000, 800000, 1800000, 3000000], [800000, 1500000, 2500000, 3500000], [800000, 2000000, 4000000, 7000000], [300000, 1000000, 1800000, 2800000], [800000, 1500000, 2500000, 3800000], [800000, 1800000, 3000000, 4500000], [400000, 1200000, 2500000, 3500000], [300000, 800000, 1800000, 3000000], [300000, 1200000, 2500000, 4000000], [150000, 500000, 1200000, 2000000], [300000, 900000, 1800000, 2800000], [500000, 1200000, 2500000, 3500000], [800000, 1800000, 3000000, 4500000], [800000, 1500000, 2500000, 4000000], [800000, 1800000, 3000000, 4500000], [300000, 900000, 1800000, 3000000]], v2: [[500000, 1000000, 1600000, 2400000], [400000, 900000, 1600000, 2600000], [600000, 1500000, 3000000, 4500000], [600000, 1200000, 2400000, 3600000], [200000, 600000, 1200000, 2000000], [500000, 1200000, 2000000, 3500000], [600000, 1500000, 2800000, 4500000], [300000, 800000, 1500000, 2500000], [500000, 1200000, 2000000, 3000000], [500000, 1200000, 2000000, 3200000], [300000, 700000, 1300000, 2000000], [300000, 600000, 1200000, 2000000], [400000, 900000, 1600000, 2600000], [200000, 500000, 1000000, 1500000], [300000, 700000, 1300000, 2000000], [300000, 700000, 1200000, 1800000], [600000, 1200000, 2000000, 3000000], [400000, 1000000, 1800000, 3000000], [400000, 1000000, 1800000, 3000000], [400000, 900000, 1500000, 2200000]] };
+const VW = { v1: {"pmc": 796469, "opp": 800750, "ipp": 1803514, "pme": 3001312}, v2: {"pmc": 603125, "opp": 608500, "ipp": 1207812, "pme": 2001969} };
+
+const fmt = new Intl.NumberFormat("es-CL",{style:"currency",currency:"CLP",maximumFractionDigits:0});
+const $ = (n)=>fmt.format(Math.round(n||0)).replace(/ /g," ");
+const num = (v)=>{const x=parseFloat(v);return isFinite(x)?x:0};
+const esc = (s)=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const today = new Date().toISOString().slice(0,10);
+
+const DEFAULT = {
+  updated: 0,
+  quote: {
+    numero:"2026-011", fecha:"2026-11-14", validez:30,
+    proveedor:{nombre:"Tu nombre o empresa", rut:"", email:"", fono:""},
+    cliente:{nombre:"Blood & Sand", rut:"", contacto:"Dueño / administración"},
+    proyecto:"App web de reservas y pagos Blood & Sand (PWA + API)",
+    items:[
+      {d:"Licencia de uso no exclusiva de la plataforma y personalización de marca",q:1,p:450000},
+      {d:"App de alumnos e invitados: horario, reservas, cuenta e historial (instalable en el celular)",q:1,p:340000},
+      {d:"Compra de planes y pagos: Webpay y Mercado Pago, con reembolsos",q:1,p:340000},
+      {d:"Panel de administración: resumen, clases, reservas, horario, usuarios, pagos, catálogo y avisos",q:1,p:300000},
+      {d:"Agenda de coaches con asistencia",q:1,p:110000},
+      {d:"Avisos push masivos",q:1,p:75000},
+      {d:"API, base de datos y despliegue (Docker, dominio, SSL, respaldos)",q:1,p:110000},
+      {d:"Migración de alumnos, capacitación y kit de lanzamiento (afiche QR + push de bienvenida)",q:1,p:75000}
+    ],
+    descPct:0, doc:"factura", ivaPct:19, retPct:15.25,
+    contadoDcto:5, cuotas:12, piePct:0, interes:0,
+    cuidado:35000, cuidadoIncluidos:12,
+    condiciones:"Entrega: 6 semanas desde la aceptación.\nLas cuotas comienzan cuando la app está funcionando en producción.\nGarantía: 3 meses de corrección de errores sin costo desde la puesta en marcha.\nSe entrega el código fuente, la documentación técnica y un manual de operación.\nPlan Cuidado incluido durante las 12 cuotas; después es opcional: hosting, respaldos, monitoreo de Webpay y Mercado Pago, y soporte por WhatsApp. Los incidentes de pago se atienden también el fin de semana.\nNo incluye: comisiones de Transbank o Mercado Pago, ni el dominio a nombre del cliente.\nValores en pesos chilenos."
+  },
+  cot: {
+    nombre:"Nuevo proyecto", cliente:"Cliente", tarifa:25000, complejidad:1, contingencia:15, descPct:0,
+    doc:"factura", ivaPct:19, retPct:15.25, contadoDcto:5, cuotas:6, piePct:30, interes:0,
+    cuidado:35000, cuidadoIncluidos:3, verHoras:false,
+    condiciones:"Entrega según plan de trabajo acordado.\nPago: pie al aceptar y saldo en cuotas.\nGarantía: 3 meses de corrección de errores.\nValores en pesos chilenos.",
+    mods:null
+  },
+  saas: {
+    cliente:"Blood & Sand", fecha:"2026-11-14",
+    servicio:"App Blood & Sand como servicio mensual: app de alumnos, panel de administración, pagos, API, base de datos e infraestructura",
+    fx:950, escenario:"actual",
+    infra:{actual:{vps:6,hosting:27}, mejorado:{vps:18,hosting:50}},
+    dominio:12000, otros:0, compartido:1, margen:50,
+    licencia:55000, soporte:30000, soporteGratis:3, permanencia:12, setup:0, ivaPct:19,
+    datos:{on:true, mensual:45000, unico:0, desde:2, horas:60, tarifa:22000,
+      detalle:"Panel de gráficos: asistencia, ventas, ocupación por clase y horario.\nEstadísticas por clase, coach y plan, con comparación mes a mes.\nAvisos automáticos según probabilidad: alumnos con riesgo de abandono, planes por vencer sin renovar y clases con baja ocupación.\nReporte mensual con los números clave del gimnasio."},
+    condiciones:"Incluye: servidor, base de datos, dominio, certificado SSL, respaldos y actualizaciones de la app.\nNosotros operamos la app, la API y la base de datos; los datos son del cliente y puede pedir una exportación cuando quiera.\nSi el contrato termina antes de la permanencia mínima, se pagan las mensualidades de licencia que falten para completarla.\nNo incluye: comisiones de Transbank o Mercado Pago (las paga el cliente directamente).\nFacturación mensual por adelantado. Valores en pesos chilenos."
+  },
+  analysis: null
+};
+const TEMPLATES = {
+  reservas:{label:"App de reservas y pagos",mods:[["Levantamiento y requerimientos",16],["Diseño UX/UI",40],["Cuentas, login y roles",24],["Horario y reservas",50],["Pagos Webpay",30],["Pagos Mercado Pago",20],["Panel de administración",60],["Reportes y dashboard",24],["Notificaciones push",16],["App instalable (PWA)",10],["API y base de datos",60],["Despliegue e infraestructura",16],["Pruebas y correcciones",30],["Capacitación y documentación",12]]},
+  landing:{label:"Sitio + formulario",mods:[["Levantamiento",6],["Diseño",16],["Maquetación responsive",24],["Formulario y correo",8],["SEO básico y analítica",6],["Despliegue y dominio",4],["Correcciones",6]]},
+  interno:{label:"Sistema interno (CRUD)",mods:[["Levantamiento y requerimientos",16],["Diseño de pantallas",24],["Login y permisos",20],["Mantenedores (CRUD)",60],["Reportes y exportación a Excel",24],["Integración con sistema externo",30],["API y base de datos",40],["Despliegue",12],["Pruebas y correcciones",24],["Capacitación",8]]},
+  ecommerce:{label:"Tienda online simple",mods:[["Levantamiento",10],["Diseño",30],["Catálogo de productos",30],["Carro y checkout",30],["Pagos Webpay",24],["Panel de pedidos",30],["Correos transaccionales",10],["Despliegue",10],["Pruebas y correcciones",20]]}
+};
+DEFAULT.cot.mods = TEMPLATES.reservas.mods.map(([d,h])=>({on:true,d,h}));
+
+const ANALYSIS = [
+ {k:"resumen",t:"Veredicto",h:`<p><b>Cobra a Blood &amp; Sand $1.800.000 + IVA</b> ($2.142.000 con IVA). Ofrécelo en <b>12 cuotas de $150.000 + IVA sin interés</b> ($178.500 con IVA) que empiezan cuando la app está en producción, con el Plan Cuidado incluido mientras duren las cuotas. Después, Plan Cuidado a <b>$35.000 + IVA al mes</b>. Al contado, 5% de descuento.</p>
+<p>Por qué: $1,8M es el único precio dentro del rango aceptable de los dos paneles simulados ($796.469–$3.001.312 y $603.125–$2.001.969), coincide con el punto de indiferencia del primero ($1.803.514) y le deja al CFO 57% de contribución por gimnasio. La cuota de $150.000 y el cuidado bajo Boxmagic responden las dos objeciones de precio que más se repitieron.</p>
+<p><span class="chip warn">Veredicto del plan: Not yet</span> Los números cierran (utilidad año 1 de $5,28M con 7 gimnasios), pero 0 de 20 compradores simulados compraron en ambas ofertas. El freno no es solo el precio: es la confianza. Blood &amp; Sand es la pieza que lo destraba: un dueño real que pueda decir "funciona y cobra".</p>
+<p><b>Esta semana:</b> cerrar con Blood &amp; Sand en estas condiciones y pedirle a cambio que sea referencia (números reales de reservas y pagos después de 60 días).</p>
+<p class="note">El panel son compradores simulados y los números son proyecciones: confírmalos con dueños reales. No es asesoría tributaria ni legal; revisa con un contador si emites factura o boleta de honorarios.</p>`},
+ {k:"directorio",t:"Directorio (3 lentes)",h:`<table><thead><tr><th>Lente</th><th>Puntaje</th><th>Voto</th><th>Lo que más le preocupa</th></tr></thead><tbody>
+<tr><td>Ofertas</td><td>4/10</td><td>Fund if</td><td>La probabilidad percibida es casi nula: proveedor desconocido, sin referencias.</td></tr>
+<tr><td>Monopolio</td><td>3/10</td><td>Fund if</td><td>Nada es difícil de copiar; compite con SaaS que cuestan una fracción.</td></tr>
+<tr><td>Producto</td><td>4/10</td><td>Fund if</td><td>Es un proyecto a medida, no un producto; nadie es dueño del soporte.</td></tr></tbody></table>
+<p><b>Riesgos que repitieron:</b> soporte de una sola persona ("¿quién responde si Webpay falla un viernes?"), comparación directa con el precio de Boxmagic, y vender una lista de funciones en vez de un resultado.</p>
+<p><b>Condiciones antes de vender a otro gimnasio:</b></p>
+<ul><li>Caso Blood &amp; Sand con cifras reales y un dueño que recomiende.</li>
+<li>Soporte por escrito: tiempos de respuesta, monitoreo de pagos y plan B (documentación + manual de operación).</li>
+<li>Precio dentro del rango del panel, o entrada baja con mensualidad bajo Boxmagic.</li>
+<li>Un producto estándar con una promesa de una frase.</li>
+<li>Revisar lo que no se ve: pruebas de pagos y reembolsos, respaldos y seguridad.</li></ul>
+<p><b>La versión más fuerte que ve el directorio:</b> no "desarrollo a medida de $4,5M", sino un producto propio para gimnasios con implementación de $1–3M y un cuidado mensual bajo Boxmagic, partiendo con Blood &amp; Sand como cliente fundador y apuntando a gimnasios que piensan abrir otra sede.</p>`},
+ {k:"competencia",t:"Competencia y el hueco",h:`<table><thead><tr><th>Alternativa</th><th>Precio</th><th>Nota</th></tr></thead><tbody>
+<tr><td><a href="https://www.boxmagicapp.com/" target="_blank" rel="noopener">Boxmagic</a></td><td>desde $39.900 + IVA/mes (hasta 120 alumnos activos)</td><td>contrato mínimo 6 meses; anual $382.900 + IVA</td></tr>
+<tr><td><a href="https://agendapro.com/cl/planes" target="_blank" rel="noopener">AgendaPro</a></td><td>$15.900 a $249.900 + IVA/mes</td><td>pago online 2,99% + IVA + $100 por transacción</td></tr>
+<tr><td>WhatsApp + Excel + transferencia</td><td>$0</td><td>lo que usan muchos boxes chicos; el rival más difícil</td></tr>
+<tr><td><a href="https://www.2x3.cl/p/precios-desarrollo-software" target="_blank" rel="noopener">Agencia en Chile</a></td><td>~$64.000 por hora</td><td>cotiza por horas</td></tr>
+<tr><td><a href="https://lemon.io/rate-calculator/chile/" target="_blank" rel="noopener">Freelance en Chile</a></td><td>USD 27/h (mid) · 35/h (senior)</td><td>medianas Q3 2026</td></tr>
+<tr><td><a href="https://villelabs.pages.dev/blog/mvp-startup-cost-chile" target="_blank" rel="noopener">MVP SaaS con integraciones</a></td><td>USD 8.000–20.000</td><td>6 a 10 semanas</td></tr></tbody></table>
+<p><b>El hueco:</b> los SaaS cobran para siempre, por tramo de alumnos, con marca ajena y comisión por pago. Nadie ofrece a un gimnasio chico o mediano su propia app con su marca, sin cobro por alumno ni comisión extra, por una implementación que se paga con unos 3 a 4 años de Boxmagic, con soporte local por WhatsApp.</p>
+<p><b>Lo que vale tu trabajo a precio de mercado:</b> construir esto desde cero son ~560 horas (front Angular ~6.700 líneas, API Go ~6.000 líneas, dos pasarelas, push, Docker). A $25.000/h serían ~$14M. No es un precio "antes": es la razón por la que $1,8M solo funciona si la licencia es no exclusiva y puedes revender la base.</p>`},
+ {k:"panel",t:"Panel de compradores simulados",h:`<p>20 dueños simulados de gimnasios en Santiago (boxes chicos, gimnasios medianos y cadenas con 2+ sedes), con el mismo reparto de cartas en las dos rondas.</p>
+<table><thead><tr><th>Ronda</th><th>Oferta</th><th>Compran</th><th>Rango aceptable</th><th>Motivo principal</th></tr></thead><tbody>
+<tr><td>1</td><td>$4.500.000 + IVA o 12 × $420.000; mantención $90.000</td><td>0/20</td><td>$796.469 – $3.001.312</td><td>precio (12), confianza (8)</td></tr>
+<tr><td>2</td><td>$2.400.000 + IVA o 12 × $200.000 contra entrega; cuidado $45.000; demo de Blood &amp; Sand</td><td>0/20</td><td>$603.125 – $2.001.969</td><td>precio (10), confianza (7)</td></tr></tbody></table>
+<p><b>Lo que la ronda 2 resolvió:</b> la objeción de las cuotas y el "¿y si no la terminan?" (gustó que las cuotas partan con la app funcionando).</p>
+<p><b>Lo que sigue frenando, en sus palabras:</b></p>
+<blockquote>"Me ofrecen dejar de arrendar, pero igual termino pagando $45.000 al mes por el Plan Cuidado, lo mismo que pago hoy en Boxmagic, y encima $2.400.000."</blockquote>
+<blockquote>"Ya pagué una web que quedó botada y el programador desapareció. No firmo nada este mes sin antes hablar con el dueño de Blood &amp; Sand."</blockquote>
+<blockquote>"La oferta nunca dice que soporte varias sedes." (dueños con 2+ sedes)</blockquote>
+<p><b>Qué los haría cambiar de opinión:</b> hablar con el dueño de Blood &amp; Sand y ver alumnos reales pagando; cuidado mensual bajo $40.000 o incluido el primer año; cuotas bajo $150.000 todo incluido; por escrito, que funciona con varias sedes; una cláusula de que no se paga cuota si la app no funciona.</p>
+<p class="note">Los compradores simulados anclan en el precio que ven: el rango bajó cuando bajó la oferta. Úsalo para elegir qué probar, no como prueba. El 0% es una cota superior a la baja: los modelos tienden a ser complacientes, y aun así nadie compró.</p>`},
+ {k:"precio",t:"Precio, escalera y prueba",h:`<table><thead><tr><th>Punto</th><th>Ronda 1</th><th>Ronda 2</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td>Demasiado barato (PMC)</td><td>$796.469</td><td>$603.125</td><td>bajo esto, desconfían de la calidad</td></tr>
+<tr><td>Menor resistencia (OPP)</td><td>$800.750</td><td>$608.500</td><td>tantos lo ven barato como caro</td></tr>
+<tr><td>Indiferencia (IPP)</td><td>$1.803.514</td><td>$1.207.812</td><td>tantos dicen ganga como caro</td></tr>
+<tr><td>Demasiado caro (PME)</td><td>$3.001.312</td><td>$2.001.969</td><td>sobre esto, no compran</td></tr></tbody></table>
+<p><b>Escalera para otros gimnasios</b> (Blood &amp; Sand entra como Completo):</p>
+<table><thead><tr><th>Plan</th><th>Para quién</th><th>Implementación</th><th>Cuidado / mes</th></tr></thead><tbody>
+<tr><td>Esencial: reservas, pagos y marca</td><td>box chico, dueño-coach</td><td>$1.000.000 + IVA</td><td>$25.000 + IVA</td></tr>
+<tr><td>Completo: todo lo de Blood &amp; Sand</td><td>gimnasio mediano</td><td>$1.800.000 + IVA</td><td>$35.000 + IVA</td></tr>
+<tr><td>Multisede</td><td>2 o más sedes</td><td>$2.800.000 + IVA</td><td>$60.000 + IVA</td></tr></tbody></table>
+<p>Sin pago inicial: $99.000 + IVA al mes por 24 meses con cuidado incluido, luego $35.000.</p>
+<p><b>Si Blood &amp; Sand pide exclusividad</b> (que no revendas la base), cobra como proyecto a medida: entre $3.000.000 y $3.500.000 + IVA, con licencia exclusiva. Con licencia no exclusiva, $1,8M.</p>
+<p><b>Qué probar con dueños reales:</b> Completo a $1.500.000 vs $1.800.000, con 10 dueños cada uno (mensaje directo + demo de Blood &amp; Sand). Mide cuántos piden propuesta formal.</p>`},
+ {k:"oferta",t:"Oferta",h:`<p><b>Nombre:</b> "Tu app, tu marca, sin arriendo".</p>
+<ul><li><b>Núcleo:</b> tu propia app de reservas y pagos con tu marca, funcionando en 6 semanas.</li>
+<li><b>Bonos:</b> migración de alumnos desde Excel o Boxmagic; kit de lanzamiento (afiche QR para instalarla + push de bienvenida); Plan Cuidado incluido mientras pagas las cuotas.</li>
+<li><b>Garantía:</b> 3 meses de corrección de errores sin costo; ninguna cuota se cobra si la app no está en producción.</li>
+<li><b>Contra "¿y si te vas?":</b> código, documentación y manual de operación entregados; cualquier desarrollador Angular/Go puede seguir.</li>
+<li><b>Urgencia real:</b> 3 cupos de Cliente Fundador hasta el 31-03-2027 (es tu capacidad real con jornada completa).</li></ul>
+<table><thead><tr><th>Ecuación de valor (1-10)</th><th>Antes</th><th>Después</th><th>Qué lo mueve</th></tr></thead><tbody>
+<tr><td>Resultado soñado</td><td>6</td><td>7</td><td>marca propia, sin cobro por alumno</td></tr>
+<tr><td>Probabilidad percibida</td><td>2</td><td>5</td><td>demo real, cuotas contra entrega; falta una referencia hablando</td></tr>
+<tr><td>Tiempo al resultado</td><td>5</td><td>6</td><td>6 semanas + migración incluida</td></tr>
+<tr><td>Esfuerzo y sacrificio</td><td>3</td><td>6</td><td>cuota de $150.000 con cuidado incluido</td></tr></tbody></table>
+<p><b>Lo que la ronda 2 enseñó para la próxima versión:</b> decir por escrito que soporta varias sedes, bajar el cuidado bajo Boxmagic ($35.000) e incluirlo durante las cuotas.</p>`},
+ {k:"numeros",t:"Números (CFO)",h:`<p>Unidad: una implementación en un gimnasio nuevo, reutilizando la base de Blood &amp; Sand. Costos marcados como estimados; reemplázalos por los tuyos.</p>
+<table><thead><tr><th>Precio neto</th><th>Contribución</th><th>Margen</th><th>Utilidad año 1 (7 gimnasios)</th></tr></thead><tbody>
+<tr><td>$1.500.000</td><td>$720.000 (48%)</td><td>38%</td><td>$3.180.000</td></tr>
+<tr><td><b>$1.800.000</b></td><td><b>$1.020.000 (57%)</b></td><td><b>48%</b></td><td><b>$5.280.000</b></td></tr>
+<tr><td>$2.400.000</td><td>$1.620.000 (68%)</td><td>61%</td><td>$9.480.000</td></tr>
+<tr><td>$3.000.000</td><td>$2.220.000 (74%)</td><td>69%</td><td>$13.680.000</td></tr></tbody></table>
+<ul><li><b>Costo por gimnasio (estimado):</b> adaptación y marca 40 h × $15.000 = $600.000; migración y capacitación 8 h = $120.000; puesta en marcha $60.000.</li>
+<li><b>Fijos al mes (estimado):</b> herramientas de IA $95.000, servidor demo $20.000, contador $40.000 = $155.000.</li>
+<li><b>Para partir:</b> $375.000 (demo pública + documentación y manual de soporte).</li>
+<li><b>A $1,8M, qué pasa si:</b> precio −10% → utilidad $4,02M; volumen −20% → $3,85M; costos +15% → $4,46M. Ningún escenario pierde plata.</li>
+<li><b>Lo que no está en la tabla:</b> el Plan Cuidado. Con 7 gimnasios a $35.000 son $245.000 al mes desde el año 2, contra ~$15.000 de servidor por gimnasio.</li>
+<li><b>La línea a vigilar:</b> tus horas. Cada gimnasio son ~48 h tuyas; con jornada completa, más de uno al mes no cabe.</li></ul>`},
+ {k:"lanzamiento",t:"Cómo venderlo: próximos 30 días",h:`<ul><li><b>Semana 1:</b> cerrar Blood &amp; Sand ($1,8M, 12 × $150.000, cuidado incluido). Contrato con cláusula de cuotas contra entrega y permiso para usarlo como referencia.</li>
+<li><b>Semana 2:</b> activar monitoreo de pagos y respaldos; escribir el manual de operación de una página ("si Webpay falla, pasa esto").</li>
+<li><b>Semanas 3 y 4:</b> grabar una demo de 60 segundos con la app de Blood &amp; Sand en un celular real. Pedir al dueño 3 números a los 60 días: reservas online, planes pagados en la app y horas de administración ahorradas.</li>
+<li><b>Después de 60 días:</b> escribir a 20 dueños por Instagram (boxes de combate, fuerza y funcional de Santiago) y por recomendación del dueño de Blood &amp; Sand. Mitad a $1,5M, mitad a $1,8M. La meta es que pidan una propuesta formal, no que compren al primer mensaje.</li></ul>
+<p><b>Mensajes que responden objeciones reales:</b> "Tu app con tu marca, sin pagar por alumno" · "No pagas ninguna cuota hasta que esté funcionando" · "Habla con el dueño de Blood &amp; Sand antes de decidir" · "Cuidado mensual $35.000, menos que Boxmagic".</p>
+<p class="note">Marketing, marca, operación y lanzamiento van resumidos aquí. Las skills completas de esas áreas no se corrieron; puedes pedirlas aparte.</p>`}
+];
+DEFAULT.analysis = Object.fromEntries(ANALYSIS.map(s=>[s.k,s.h]));
+
+// ---------- state ----------
+const LS="bs-cotizacion-v1";
+const clone=(o)=>JSON.parse(JSON.stringify(o));
+function merge(base,over){ if(!over||typeof over!=="object"||Array.isArray(base)) return over===undefined?base:over;
+  const out={...base}; for(const k of Object.keys(over)) out[k]= (base&&typeof base[k]==="object"&&base[k]&&!Array.isArray(base[k]))?merge(base[k],over[k]):over[k]; return out; }
+let published=null; try{published=JSON.parse(document.getElementById("saved").textContent)}catch(e){}
+let S=merge(clone(DEFAULT),published||{});
+try{const local=JSON.parse(localStorage.getItem(LS)||"null"); if(local&&(local.updated||0)>(S.updated||0)) S=merge(clone(DEFAULT),local);}catch(e){}
+let saveTimer=null;
+function touch(){ S.updated=Date.now(); clearTimeout(saveTimer); saveTimer=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(S));status("Cambios guardados en este navegador.")}catch(e){status("No se pudo guardar en este navegador.")}},400); }
+const getPath=(o,p)=>p.split(".").reduce((a,k)=>a==null?a:a[k],o);
+function setPath(o,p,v){const ks=p.split(".");let a=o;for(let i=0;i<ks.length-1;i++)a=a[ks[i]];a[ks.at(-1)]=v;}
+
+// ---------- math ----------
+function calc(q){
+  const sub=q.items.reduce((s,it)=>s+num(it.q)*num(it.p),0);
+  const desc=sub*num(q.descPct)/100, neto=sub-desc;
+  const fact=q.doc==="factura";
+  const iva=fact?neto*num(q.ivaPct)/100:0;
+  const total=neto+iva;
+  const ret=fact?0:neto*num(q.retPct)/100;
+  const contado=total*(1-num(q.contadoDcto)/100);
+  const n=Math.max(0,Math.round(num(q.cuotas))), i=num(q.interes)/100;
+  const pie=total*num(q.piePct)/100, F=total-pie;
+  const cuota=n>0?(i>0?F*i/(1-Math.pow(1+i,-n)):F/n):0;
+  const totalCuotas=pie+cuota*n;
+  const cuidadoMes=num(q.cuidado)*(fact?1+num(q.ivaPct)/100:1);
+  const mesesPago=Math.max(0,12-Math.round(num(q.cuidadoIncluidos)));
+  return {sub,desc,neto,iva,total,ret,liquido:neto-ret,contado,n,pie,cuota,totalCuotas,cuidadoMes,mesesPago,anio1:totalCuotas+cuidadoMes*mesesPago,fact};
+}
+// self-check: 2.400.000 neto + 19% = 2.856.000; 12 cuotas sin interés = 238.000
+(function(){const c=calc({items:[{q:1,p:2400000}],descPct:0,doc:"factura",ivaPct:19,contadoDcto:0,cuotas:12,piePct:0,interes:0,cuidado:0,cuidadoIncluidos:0});
+  console.assert(Math.round(c.total)===2856000&&Math.round(c.cuota)===238000,"calc self-check failed");
+  const d=calc({items:[{q:1,p:1000}],descPct:0,doc:"factura",ivaPct:0,contadoDcto:0,cuotas:2,piePct:0,interes:10,cuidado:0,cuidadoIncluidos:0});
+  console.assert(Math.abs(d.cuota-576.19)<0.01,"annuity self-check failed");})();
+
+// ---------- SaaS (monthly) ----------
+const infraCost=(s,sc)=>((num(sc.vps)+num(sc.hosting)/12+num(s.otros))*num(s.fx)+num(s.dominio)/12)/Math.max(1,Math.round(num(s.compartido)));
+function calcSaas(s){
+  const costoInfra=infraCost(s,s.infra[s.escenario]||s.infra.actual);
+  const infra=Math.ceil(costoInfra*(1+num(s.margen)/100)/1000)*1000;
+  const n=Math.max(1,Math.round(num(s.permanencia))), g=Math.min(n,Math.max(0,Math.round(num(s.soporteGratis))));
+  const m1=num(s.licencia)+infra, m2=m1+num(s.soporte), setup=num(s.setup), f=1+num(s.ivaPct)/100;
+  // data-analysis add-on: billed apart from the base plan, from month "desde"; building it costs you horas × tarifa
+  const d=s.datos||{}, dOn=!!d.on, dm=dOn?num(d.mensual):0, du=dOn?num(d.unico):0, desde=Math.max(1,Math.round(num(d.desde))), dCosto=dOn?num(d.horas)*num(d.tarifa):0;
+  const cum=k=>setup+du+Math.min(k,g)*m1+Math.max(0,k-g)*m2+dm*Math.max(0,k-desde+1); // after the contract the price stays at m2
+  const contrato=cum(n), dRecupera=dm>0?Math.ceil(Math.max(0,dCosto-du)/dm):0;
+  return {costoInfra,infra,n,g,m1,m2,setup,f,contrato,costo:costoInfra*n+dCosto,ganancia:contrato-costoInfra*n-dCosto,cum,dOn,dm,du,desde,dCosto,dRecupera};
+}
+// self-check: (6 + 24/12) USD × 1000 + 12000/12 = 9000; 3 × 59000 + 9 × 89000 = 978000; + datos 10000 × 11 meses (desde el 2) + 50000 único = 1138000
+(function(){const base={fx:1000,escenario:"a",infra:{a:{vps:6,hosting:24}},dominio:12000,otros:0,compartido:1,margen:0,licencia:50000,soporte:30000,soporteGratis:3,permanencia:12,setup:0,ivaPct:19};
+  const c=calcSaas(base); console.assert(c.infra===9000&&c.contrato===978000,"saas self-check failed");
+  const e=calcSaas({...base,datos:{on:true,mensual:10000,unico:50000,desde:2,horas:10,tarifa:20000}});
+  console.assert(e.contrato===1138000&&e.dRecupera===15,"saas datos self-check failed");})();
+
+function cotToQuote(c){
+  const f=num(c.complejidad)*(1+num(c.contingencia)/100);
+  const items=c.mods.filter(m=>m.on).map(m=>c.verHoras?{d:m.d,q:Math.round(num(m.h)*f*10)/10,p:num(c.tarifa)}:{d:m.d,q:1,p:Math.round(num(m.h)*f*num(c.tarifa))});
+  return {...c, numero:"", fecha:today, validez:30, proveedor:S.quote.proveedor, cliente:{nombre:c.cliente,rut:"",contacto:""}, proyecto:c.nombre, items};
+}
+
+// ---------- shell ----------
+const app=document.getElementById("app");
+const TABS=[["cotizacion","Cotización"],["saas","Mensual (SaaS)"],["analisis","Análisis founder"],["cotizador","Cotizador"]];
+function view(){const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)?h:"cotizacion";}
+function shell(){
+  const v=view();
+  app.innerHTML=`<div class="wrap">
+  <header class="top"><div><h1 class="brand">Blood <span>&amp;</span> Sand · Precio</h1>
+  <p class="sub">Cotización editable, cobro mensual (SaaS), análisis del founder pack y cotizador para otros proyectos. Todo lo que cambies se guarda en este navegador.</p></div>
+  <nav class="tabs" aria-label="Secciones">${TABS.map(([k,l])=>`<a href="#${k}" ${k===v?'aria-current="page"':""}>${l}</a>`).join("")}</nav></header>
+  <div class="bar"><button class="ghost mini" id="btnSave" hidden>Guardar versión para todos</button><button class="ghost mini" id="btnReset">Restablecer valores</button><span class="status" id="status"></span></div>
+  <div id="resetConfirm" class="bar" hidden><span class="note">¿Volver a los valores originales? Se pierden tus cambios.</span><button class="primary mini" id="resetYes">Sí, restablecer</button><button class="ghost mini" id="resetNo">Cancelar</button></div>
+  <main id="view"></main></div>`;
+  ({cotizacion:renderQuote,saas:renderSaas,analisis:renderAnalysis,cotizador:renderCot})[v]();
+  document.getElementById("btnReset").onclick=()=>{document.getElementById("resetConfirm").hidden=false};
+  document.getElementById("resetNo").onclick=()=>{document.getElementById("resetConfirm").hidden=true};
+  document.getElementById("resetYes").onclick=()=>{S=merge(clone(DEFAULT),published||{});S.updated=Date.now();try{localStorage.removeItem(LS)}catch(e){};shell();toast("Valores restablecidos.")};
+  setupSave();
+}
+function status(t){const el=document.getElementById("status");if(el)el.textContent=t;}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,3200);}
+window.addEventListener("hashchange",shell);
+
+// generic binding: data-bind="quote.items.0.p" data-type="num|text|bool"
+function bind(root,after){
+  root.querySelectorAll("[data-bind]").forEach(el=>{
+    const p=el.dataset.bind, t=el.dataset.type||"text";
+    const v=getPath(S,p);
+    if(el.type==="checkbox") el.checked=!!v; else el.value=v??"";
+    el.addEventListener(el.tagName==="SELECT"||el.type==="checkbox"?"change":"input",()=>{
+      const val=el.type==="checkbox"?el.checked:(t==="num"?num(el.value):el.value);
+      setPath(S,p,val); touch(); after&&after(p);
+    });
+  });
+}
+
+// ---------- quote form (shared by tab 1 and 3) ----------
+function payFields(base){return `
+  <h3>Documento y forma de pago</h3>
+  <div class="fields">
+   <label>Documento<select data-bind="${base}.doc"><option value="factura">Factura (+ IVA)</option><option value="boleta">Boleta de honorarios</option></select></label>
+   <label>IVA %<input type="number" step="0.01" data-type="num" data-bind="${base}.ivaPct"></label>
+   <label>Retención honorarios %<input type="number" step="0.01" data-type="num" data-bind="${base}.retPct"></label>
+   <label>Descuento %<input type="number" step="0.5" data-type="num" data-bind="${base}.descPct"></label>
+   <label>Dcto. pago contado %<input type="number" step="0.5" data-type="num" data-bind="${base}.contadoDcto"></label>
+   <label>N° de cuotas<input type="number" min="0" step="1" data-type="num" data-bind="${base}.cuotas"></label>
+   <label>Pie %<input type="number" min="0" max="100" step="5" data-type="num" data-bind="${base}.piePct"></label>
+   <label>Interés mensual %<input type="number" min="0" step="0.1" data-type="num" data-bind="${base}.interes"></label>
+   <label>Plan Cuidado / mes (neto)<input type="number" step="1000" data-type="num" data-bind="${base}.cuidado"></label>
+   <label>Meses de cuidado incluidos<input type="number" min="0" max="12" step="1" data-type="num" data-bind="${base}.cuidadoIncluidos"></label>
+  </div>
+  <h3>Condiciones (una por línea)</h3>
+  <textarea data-bind="${base}.condiciones" aria-label="Condiciones"></textarea>`;}
+function ticket(id){return `<aside class="ticket" aria-live="polite" id="${id}"></aside>`;}
+function fillTicket(el,q,c,pdfLabel){
+  const tax=c.fact?`<div class="row"><span>Neto</span><span>${$(c.neto)}</span></div><div class="row"><span>IVA ${num(q.ivaPct)}%</span><span>${$(c.iva)}</span></div>`
+   :`<div class="row"><span>Retención ${num(q.retPct)}%</span><span>${$(c.ret)}</span></div><div class="row"><span>Líquido a recibir</span><span>${$(c.liquido)}</span></div>`;
+  el.innerHTML=`<div><div class="k">Total del proyecto${c.fact?" (IVA incl.)":" (bruto)"}</div><div class="big">${$(c.total)}</div></div>
+  ${c.desc?`<div class="row"><span>Subtotal</span><span>${$(c.sub)}</span></div><div class="row"><span>Descuento ${num(q.descPct)}%</span><span>−${$(c.desc)}</span></div>`:""}${tax}
+  <hr><div><div class="k">Pago contado (−${num(q.contadoDcto)}%)</div><div class="row"><span>Un pago</span><b>${$(c.contado)}</b></div></div>
+  <hr><div><div class="k">En cuotas</div><div class="big accent">${c.n?$(c.cuota):"—"}<span style="font-size:18px"> /mes</span></div>
+  <div class="row"><span>${c.pie?`Pie ${num(q.piePct)}% + `:""}${c.n} cuotas${num(q.interes)?` al ${num(q.interes)}% mensual`:" sin interés"}</span><span></span></div>
+  ${c.pie?`<div class="row"><span>Pie</span><span>${$(c.pie)}</span></div>`:""}
+  <div class="row"><span>Total en cuotas</span><span>${$(c.totalCuotas)}</span></div></div>
+  <hr><div><div class="k">Plan Cuidado</div><div class="row"><span>Mensual${c.fact?" (IVA incl.)":""}</span><span>${$(c.cuidadoMes)}</span></div>
+  <div class="row"><span>${num(q.cuidadoIncluidos)} meses incluidos</span><span></span></div>
+  <div class="row"><span>Costo primer año (cuotas + cuidado)</span><b>${$(c.anio1)}</b></div></div>
+  <button class="primary" data-pdf>${pdfLabel}</button>`;
+}
+
+function renderQuote(){
+  const v=document.getElementById("view");
+  v.innerHTML=`<section class="simple" aria-label="Resumen simple del precio">
+   <h2 style="margin:0">En simple: cuánto cobrar</h2>
+   <div id="simpleBody"></div>
+   <div class="change"><label>Cambiar el precio del proyecto (sin IVA)<input type="number" step="50000" id="precioNeto"></label>
+    <span class="note">Escribe un monto y presiona Enter: los ítems del detalle se ajustan en proporción y todo se recalcula.</span></div>
+  </section>
+  <div class="grid"><section class="sheet" aria-label="Cotización">
+   <h2>Cotización detallada</h2>
+   <div class="fields">
+    <label>N°<input data-bind="quote.numero"></label><label>Fecha<input type="date" data-bind="quote.fecha"></label>
+    <label>Validez (días)<input type="number" data-type="num" data-bind="quote.validez"></label></div>
+   <div class="two"><div><h3>De</h3><div class="fields">
+    <label>Nombre<input data-bind="quote.proveedor.nombre"></label><label>RUT<input data-bind="quote.proveedor.rut"></label>
+    <label>Correo<input data-bind="quote.proveedor.email"></label><label>Teléfono<input data-bind="quote.proveedor.fono"></label></div></div>
+    <div><h3>Para</h3><div class="fields">
+    <label>Cliente<input data-bind="quote.cliente.nombre"></label><label>RUT<input data-bind="quote.cliente.rut"></label>
+    <label>Contacto<input data-bind="quote.cliente.contacto"></label></div></div></div>
+   <h3>Proyecto</h3><input data-bind="quote.proyecto" aria-label="Proyecto">
+   <h3>Detalle</h3><div class="tablewrap"><table class="items"><thead><tr><th>Ítem</th><th class="num">Cant.</th><th class="num">Precio unit. (neto)</th><th class="num">Total</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+   <div class="bar"><button class="ghost mini" id="addRow">+ Agregar ítem</button></div>
+   ${payFields("quote")}
+  </section>${ticket("tq")}</div>`;
+  const rows=()=>{document.getElementById("rows").innerHTML=S.quote.items.map((it,i)=>`<tr>
+    <td><input aria-label="Ítem ${i+1}" data-bind="quote.items.${i}.d"></td>
+    <td class="num"><input type="number" style="width:64px" step="1" aria-label="Cantidad" data-type="num" data-bind="quote.items.${i}.q"></td>
+    <td class="num"><input type="number" style="width:130px" step="10000" aria-label="Precio" data-type="num" data-bind="quote.items.${i}.p"></td>
+    <td class="num" data-line="${i}"></td><td><button class="ghost mini" data-del="${i}" aria-label="Quitar ítem ${i+1}">×</button></td></tr>`).join("");
+    bind(document.getElementById("rows"),upd);
+    document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{S.quote.items.splice(+b.dataset.del,1);touch();rows();upd();});};
+  const fillSimple=()=>{const q=S.quote,c=calc(q);
+    const inp=document.getElementById("precioNeto"); if(inp&&document.activeElement!==inp) inp.value=Math.round(c.sub);
+    document.getElementById("simpleBody").innerHTML=`<p class="lead">A <b>${esc(q.cliente.nombre||"tu cliente")}</b> le cobras en total
+     <span class="money">${$(c.total)}</span>${c.fact?`Eso es ${$(c.neto)} por el proyecto más ${$(c.iva)} de IVA.`:`Es el monto bruto de la boleta de honorarios; tú recibes ${$(c.liquido)} después de la retención.`}${c.desc?` Ya incluye un descuento de ${num(q.descPct)}%.`:""}</p>
+     <div class="opts">
+      <div class="opt"><span class="k">Opción 1 · Todo de una vez</span><b>${$(c.contado)}</b><span>${num(q.contadoDcto)?`${num(q.contadoDcto)}% menos por pagar al contado`:"un solo pago"}</span></div>
+      <div class="opt"><span class="k">Opción 2 · En cuotas</span><b>${c.n?`${c.n} × ${$(c.cuota)}`:"—"}</b><span>${c.n?`${c.pie?`más un pie de ${$(c.pie)}; `:""}${num(q.interes)?`con ${num(q.interes)}% de interés mensual; `:"sin interés; "}en total ${$(c.totalCuotas)}`:"sin cuotas configuradas"}</span></div>
+      <div class="opt"><span class="k">Después · Mantención mensual</span><b>${num(q.cuidado)?`${$(c.cuidadoMes)} / mes`:"—"}</b><span>${num(q.cuidado)?`${num(q.cuidadoIncluidos)?`los primeros ${num(q.cuidadoIncluidos)} meses van incluidos; `:""}opcional: hosting, respaldos y soporte`:"sin plan mensual"}</span></div>
+     </div>
+     <p class="note" style="margin:0">El punto de partida es el precio que recomendó el análisis founder para Blood &amp; Sand ($1.800.000 + IVA, ver la pestaña Análisis). Si cambias el precio, los ítems, las cuotas o el descuento, este resumen y el PDF se actualizan solos.</p>`;};
+  const upd=()=>{fillSimple();S.quote.items.forEach((it,i)=>{const td=document.querySelector(`[data-line="${i}"]`);if(td)td.textContent=$(num(it.q)*num(it.p));});
+    fillTicket(document.getElementById("tq"),S.quote,calc(S.quote),"Descargar PDF de la cotización");
+    document.querySelector("#tq [data-pdf]").onclick=()=>downloadPdf(S.quote,`Cotizacion-${S.quote.cliente.nombre}-${S.quote.numero}`);};
+  rows(); bind(v.querySelector(".sheet"),upd);
+  document.getElementById("precioNeto").addEventListener("change",(e)=>{
+    const target=Math.round(num(e.target.value)), its=S.quote.items, sub=calc(S.quote).sub;
+    if(target<=0){fillSimple();return;}
+    if(!its.length) its.push({d:"Desarrollo del proyecto",q:1,p:0});
+    if(sub<=0){its[0].q=1;its[0].p=target;}
+    else{const f=target/sub;its.forEach(it=>{it.p=Math.round(num(it.p)*f/1000)*1000;});
+      const last=its.findLast(it=>num(it.q)===1)||its[0];last.q=1;last.p+=target-calc(S.quote).sub;} // absorb rounding so the total is exact
+    touch();rows();upd();toast(`Precio actualizado a ${$(target)} + impuestos.`);});
+  document.getElementById("addRow").onclick=()=>{S.quote.items.push({d:"Nuevo ítem",q:1,p:0});touch();rows();upd();};
+  upd();
+}
+
+function renderCot(){
+  const c=S.cot, v=document.getElementById("view");
+  v.innerHTML=`<div class="grid"><section class="sheet" aria-label="Cotizador">
+   <h2>Cotizador de proyectos</h2>
+   <p class="note">Marca los módulos, ajusta las horas y la tarifa. El precio de cada módulo es horas × complejidad × (1 + contingencia) × tarifa.</p>
+   <div class="fields">
+    <label>Proyecto<input data-bind="cot.nombre"></label><label>Cliente<input data-bind="cot.cliente"></label>
+    <label>Plantilla<select id="tpl"><option value="">Elegir…</option>${Object.entries(TEMPLATES).map(([k,t])=>`<option value="${k}">${t.label}</option>`).join("")}</select></label></div>
+   <div class="fields" style="margin-top:12px">
+    <label>Tarifa por hora<input type="number" step="1000" data-type="num" data-bind="cot.tarifa"></label>
+    <label>Complejidad<select data-bind="cot.complejidad" data-type="num"><option value="0.8">Baja ×0,8</option><option value="1">Normal ×1</option><option value="1.2">Alta ×1,2</option><option value="1.5">Muy alta ×1,5</option></select></label>
+    <label>Contingencia %<input type="number" step="5" data-type="num" data-bind="cot.contingencia"></label>
+    <label style="align-content:end;grid-auto-flow:column;justify-content:start;gap:8px"><input type="checkbox" data-bind="cot.verHoras"> Mostrar horas en el PDF</label></div>
+   <p class="note" id="rateHint"></p>
+   <h3>Módulos</h3><div class="tablewrap"><table class="mods"><thead><tr><th></th><th>Módulo</th><th class="num">Horas</th><th class="num">Precio</th><th></th></tr></thead><tbody id="mrows"></tbody></table></div>
+   <div class="bar"><button class="ghost mini" id="addMod">+ Agregar módulo</button><span class="note" id="hrs"></span></div>
+   ${payFields("cot")}
+  </section>${ticket("tc")}</div>`;
+  const rows=()=>{document.getElementById("mrows").innerHTML=c.mods.map((m,i)=>`<tr>
+    <td><input type="checkbox" aria-label="Incluir" data-bind="cot.mods.${i}.on"></td>
+    <td><input aria-label="Módulo ${i+1}" data-bind="cot.mods.${i}.d"></td>
+    <td class="num"><input type="number" step="1" aria-label="Horas" data-type="num" data-bind="cot.mods.${i}.h"></td>
+    <td class="num" data-m="${i}"></td><td><button class="ghost mini" data-mdel="${i}" aria-label="Quitar módulo">×</button></td></tr>`).join("");
+    bind(document.getElementById("mrows"),upd);
+    document.querySelectorAll("[data-mdel]").forEach(b=>b.onclick=()=>{c.mods.splice(+b.dataset.mdel,1);touch();rows();upd();});};
+  const upd=()=>{const f=num(c.complejidad)*(1+num(c.contingencia)/100);let h=0;
+    c.mods.forEach((m,i)=>{const td=document.querySelector(`[data-m="${i}"]`);const p=num(m.h)*f*num(c.tarifa);if(td){td.textContent=m.on?$(p):"—";td.style.opacity=m.on?1:.45;} if(m.on)h+=num(m.h)*f;});
+    document.getElementById("hrs").textContent=`${Math.round(h)} h facturables`;
+    document.getElementById("rateHint").textContent=`Referencias Chile: freelance mid ≈ USD 27/h, senior ≈ USD 35/h (lemon.io, Q3 2026); agencia ≈ $64.000/h (2x3.cl). Plan Cuidado sugerido: 1,5% a 2% del proyecto al mes.`;
+    const q=cotToQuote(c);fillTicket(document.getElementById("tc"),q,calc(q),"Descargar PDF de esta cotización");
+    document.querySelector("#tc [data-pdf]").onclick=()=>downloadPdf(cotToQuote(c),`Cotizacion-${c.cliente}-${c.nombre}`);};
+  rows(); bind(v.querySelector(".sheet"),upd);
+  document.getElementById("tpl").onchange=(e)=>{const t=TEMPLATES[e.target.value];if(!t)return;c.mods=t.mods.map(([d,h])=>({on:true,d,h}));touch();rows();upd();toast(`Plantilla "${t.label}" cargada.`);};
+  document.getElementById("addMod").onclick=()=>{c.mods.push({on:true,d:"Nuevo módulo",h:8});touch();rows();upd();};
+  upd();
+}
+
+function renderSaas(){
+  const s=S.saas, v=document.getElementById("view");
+  const nb=(p,step,label)=>`<input type="number" min="0" step="${step}" data-type="num" data-bind="${p}" aria-label="${label}">`;
+  v.innerHTML=`<section class="simple" aria-label="Resumen del cobro mensual">
+   <h2 style="margin:0">En simple: cobro mensual</h2><div id="saasSimple"></div></section>
+  <div class="grid"><section class="sheet" aria-label="Plan mensual">
+   <h2>Plan mensual (SaaS)</h2>
+   <p class="note">La página, la API y la base de datos ya están listas: en vez de vender el proyecto, el cliente arrienda su uso. Tu único costo es la infraestructura; el resto de la mensualidad es licencia y soporte.</p>
+   <div class="fields"><label>Cliente<input data-bind="saas.cliente"></label><label>Fecha<input type="date" data-bind="saas.fecha"></label>
+    <label>Dólar (CLP por USD)<input type="number" step="10" data-type="num" data-bind="saas.fx"></label></div>
+   <h3>Servicio</h3><input data-bind="saas.servicio" aria-label="Servicio">
+   <h3>Tu costo de infraestructura</h3>
+   <div class="bar" style="margin:0 0 10px"><div class="seg" role="group" aria-label="Infraestructura para calcular"><button data-esc="actual">Actual</button><button data-esc="mejorado">Mejorada</button></div><span class="note">Elige con cuál se calcula el cobro.</span></div>
+   <div class="tablewrap"><table class="mods"><thead><tr><th>Concepto</th><th class="num">Actual</th><th class="num">Mejorada</th></tr></thead><tbody>
+    <tr><td>VPS: API y base de datos (USD/mes)</td><td class="num">${nb("saas.infra.actual.vps",1,"VPS actual, USD por mes")}</td><td class="num">${nb("saas.infra.mejorado.vps",1,"VPS mejorado, USD por mes")}</td></tr>
+    <tr><td>Hosting compartido: página (USD/año)</td><td class="num">${nb("saas.infra.actual.hosting",1,"Hosting actual, USD por año")}</td><td class="num">${nb("saas.infra.mejorado.hosting",1,"Hosting mejorado, USD por año")}</td></tr>
+    <tr><td><b>Costo mensual en pesos</b><br><span class="note">incluye dominio y otros, dividido por clientes</span></td><td class="num"><b id="cActual"></b></td><td class="num"><b id="cMejorado"></b></td></tr>
+   </tbody></table></div>
+   <div class="fields" style="margin-top:12px">
+    <label>Dominio (CLP/año)<input type="number" min="0" step="1000" data-type="num" data-bind="saas.dominio"></label>
+    <label>Otros (USD/mes)<input type="number" min="0" step="1" data-type="num" data-bind="saas.otros"></label>
+    <label>Clientes en el mismo servidor<input type="number" min="1" step="1" data-type="num" data-bind="saas.compartido"></label>
+    <label>Margen sobre infraestructura %<input type="number" min="0" step="5" data-type="num" data-bind="saas.margen"></label></div>
+   <h3>Lo que cobras cada mes (sin IVA)</h3>
+   <div class="fields">
+    <label>Licencia de uso de la app<input type="number" min="0" step="1000" data-type="num" data-bind="saas.licencia"></label>
+    <label>Soporte y mantención<input type="number" min="0" step="1000" data-type="num" data-bind="saas.soporte"></label>
+    <label>Meses de soporte gratis<input type="number" min="0" step="1" data-type="num" data-bind="saas.soporteGratis"></label>
+    <label>Permanencia mínima (meses)<input type="number" min="1" step="1" data-type="num" data-bind="saas.permanencia"></label>
+    <label>Puesta en marcha (una vez)<input type="number" min="0" step="10000" data-type="num" data-bind="saas.setup"></label>
+    <label>IVA %<input type="number" min="0" step="0.01" data-type="num" data-bind="saas.ivaPct"></label></div>
+   <p class="note" id="infraHint"></p>
+   <h3>Adicional: análisis de datos</h3>
+   <p class="note" style="margin-top:0">Se cobra aparte del plan base: gráficos, estadísticas y avisos según probabilidad. Este módulo todavía hay que construirlo, por eso se cuentan tus horas de desarrollo como costo.</p>
+   <div class="fields">
+    <label style="align-content:end;grid-auto-flow:column;justify-content:start;gap:8px"><input type="checkbox" data-bind="saas.datos.on"> Incluir en la propuesta</label>
+    <label>Mensual (sin IVA)<input type="number" min="0" step="1000" data-type="num" data-bind="saas.datos.mensual"></label>
+    <label>Cobro único por desarrollo<input type="number" min="0" step="10000" data-type="num" data-bind="saas.datos.unico"></label>
+    <label>Se cobra desde el mes<input type="number" min="1" step="1" data-type="num" data-bind="saas.datos.desde"></label>
+    <label>Tus horas de desarrollo<input type="number" min="0" step="5" data-type="num" data-bind="saas.datos.horas"></label>
+    <label>Tu tarifa por hora<input type="number" min="0" step="1000" data-type="num" data-bind="saas.datos.tarifa"></label></div>
+   <label style="margin-top:12px">Qué incluye (una línea por punto, sale en el PDF)<textarea data-bind="saas.datos.detalle"></textarea></label>
+   <p class="note" id="datosHint"></p>
+   <h3>Mes a mes del contrato</h3>
+   <div class="tablewrap"><table><thead><tr><th>Período</th><th class="num">Licencia</th><th class="num">Infraestructura</th><th class="num">Soporte</th><th class="num">Neto / mes</th><th class="num">Con IVA / mes</th></tr></thead><tbody id="sRows"></tbody></table></div>
+   <h3>¿Conviene más que vender el proyecto?</h3><div id="sCmp"></div>
+   <h3>Otras condiciones (una por línea)</h3>
+   <textarea data-bind="saas.condiciones" aria-label="Condiciones del plan mensual"></textarea>
+  </section>${ticket("ts")}</div>`;
+  const upd=()=>{
+    const c=calcSaas(s), iva=num(s.ivaPct)?" + IVA":"", ivaTxt=num(s.ivaPct)?"con IVA":"";
+    v.querySelectorAll("[data-esc]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.esc===s.escenario)));
+    document.getElementById("cActual").textContent=$(infraCost(s,s.infra.actual));
+    document.getElementById("cMejorado").textContent=$(infraCost(s,s.infra.mejorado));
+    document.getElementById("infraHint").textContent=`Infraestructura cobrada: ${$(c.infra)} al mes = tu costo ${$(c.costoInfra)} + ${num(s.margen)}% para cubrir alzas del dólar, respaldos y caídas (redondeado a mil).`;
+    const per=(a,b)=>a===b?`Mes ${a}`:`Mes ${a}–${b}`, hasFree=c.g>0, hasPaid=c.n>c.g, main=hasPaid?c.m2:c.m1;
+    let rws="";
+    if(c.setup) rws+=`<tr><td>Puesta en marcha (una vez)</td><td></td><td></td><td></td><td class="num">${$(c.setup)}</td><td class="num">${$(c.setup*c.f)}</td></tr>`;
+    if(hasFree) rws+=`<tr><td>${per(1,c.g)} · soporte gratis</td><td class="num">${$(s.licencia)}</td><td class="num">${$(c.infra)}</td><td class="num">gratis</td><td class="num">${$(c.m1)}</td><td class="num">${$(c.m1*c.f)}</td></tr>`;
+    if(hasPaid) rws+=`<tr><td>${per(c.g+1,c.n)}</td><td class="num">${$(s.licencia)}</td><td class="num">${$(c.infra)}</td><td class="num">${$(s.soporte)}</td><td class="num">${$(c.m2)}</td><td class="num">${$(c.m2*c.f)}</td></tr>`;
+    if(c.dOn){
+      if(c.du) rws+=`<tr><td>Análisis de datos: desarrollo (una vez)</td><td></td><td></td><td></td><td class="num">${$(c.du)}</td><td class="num">${$(c.du*c.f)}</td></tr>`;
+      if(c.desde<=c.n) rws+=`<tr><td>Análisis de datos · ${per(c.desde,c.n)} (adicional)</td><td></td><td></td><td></td><td class="num">${$(c.dm)}</td><td class="num">${$(c.dm*c.f)}</td></tr>`;
+    }
+    rws+=`<tr><td><b>Total ${c.n} meses</b></td><td></td><td></td><td></td><td class="num"><b>${$(c.contrato)}</b></td><td class="num"><b>${$(c.contrato*c.f)}</b></td></tr>`;
+    document.getElementById("sRows").innerHTML=rws;
+    document.getElementById("datosHint").textContent=!c.dOn?"No incluido en la propuesta.":
+      `Construirlo te cuesta ${num(s.datos.horas)} h × ${$(s.datos.tarifa)} = ${$(c.dCosto)}. `+(c.dm?(c.dCosto>c.du?`Con ${$(c.dm)} al mes${c.du?` y ${$(c.du)} de cobro único`:""} lo recuperas en ${c.dRecupera} meses de cobro (desde el mes ${c.desde}).`:"El cobro único ya lo cubre."):"Sin cobro mensual no se recupera salvo con el cobro único.");
+    // compare with selling the project (tab Cotización): sale price + Plan Cuidado after the included months
+    const q=S.quote, qc=calc(q), venta=k=>qc.neto+num(q.cuidado)*Math.max(0,k-Math.round(num(q.cuidadoIncluidos)));
+    let cross=0; for(let k=1;k<=120;k++){ if(c.cum(k)>=venta(k)){cross=k;break;} }
+    const ks=[...new Set([c.n,24,36])].sort((a,b)=>a-b);
+    document.getElementById("sCmp").innerHTML=`<div class="tablewrap"><table><thead><tr><th>Si el cliente se queda</th><th class="num">Plan mensual</th><th class="num">Vender el proyecto</th><th class="num">Diferencia</th></tr></thead><tbody>
+     ${ks.map(k=>{const d=c.cum(k)-venta(k);return `<tr><td>${k} meses</td><td class="num">${$(c.cum(k))}</td><td class="num">${$(venta(k))}</td><td class="num"><span class="chip ${d>=0?"ok":"bad"}">${d>=0?"+":"−"}${$(Math.abs(d))}</span></td></tr>`;}).join("")}
+     </tbody></table></div>
+     <p class="note">Montos netos que recibes, sin IVA. "Vender el proyecto" usa la pestaña Cotización: ${$(qc.neto)} más el Plan Cuidado de ${$(q.cuidado)} al mes después de ${num(q.cuidadoIncluidos)} meses.
+     ${cross?`<b>Desde el mes ${cross}</b> el plan mensual te deja más plata que vender el proyecto; antes de eso, vender gana.`:"Con estos valores el plan mensual no alcanza a la venta en 10 años."}
+     Por eso importa la permanencia mínima: asegura ${$(c.contrato)} aunque el cliente se vaya al terminar.</p>`;
+    document.getElementById("saasSimple").innerHTML=`<p class="lead">A <b>${esc(s.cliente||"tu cliente")}</b> le cobras un arriendo mensual, sin pagar el proyecto de entrada:
+     <span class="money">${$(main*c.f)} al mes</span>${num(s.ivaPct)?`Eso es ${$(main)} + IVA. `:""}${hasFree&&hasPaid?`Los primeros ${c.g} meses pagan solo ${$(c.m1*c.f)}${num(s.ivaPct)?" con IVA":""}, porque el soporte va gratis.`:""}${c.dOn&&c.dm?` Si suma el análisis de datos, la mensualidad queda en ${$((main+c.dm)*c.f)}.`:""}</p>
+     <div class="opts">
+      ${hasFree?`<div class="opt"><span class="k">${per(1,c.g)} · soporte gratis</span><b>${$(c.m1*c.f)}</b><span>${$(c.m1)}${iva} al mes: licencia + infraestructura</span></div>`:""}
+      ${hasPaid?`<div class="opt"><span class="k">${hasFree?`Desde el mes ${c.g+1}`:"Cada mes"}</span><b>${$(c.m2*c.f)}</b><span>${$(c.m2)}${iva} al mes: licencia + infraestructura + soporte</span></div>`:""}
+      ${c.dOn?`<div class="opt"><span class="k">Adicional · análisis de datos</span><b>${$(c.dm*c.f)}</b><span>${$(c.dm)}${iva} al mes desde el mes ${c.desde}${c.du?`, más ${$(c.du)}${iva} una vez por el desarrollo`:""}: gráficos, estadísticas y avisos según probabilidad</span></div>`:""}
+      <div class="opt"><span class="k">Contrato mínimo · ${c.n} meses</span><b>${$(c.contrato*c.f)}</b><span>${$(c.contrato)}${iva} en total${c.setup?`, incluye la puesta en marcha de ${$(c.setup)}`:""}</span></div>
+      <div class="opt"><span class="k">Para ti · infraestructura ${s.escenario==="mejorado"?"mejorada":"actual"}</span><b>${$(c.ganancia)}</b><span>ganancia en el contrato: cobras ${$(c.contrato)} y tu costo es ${$(c.costoInfra)} al mes de infraestructura${c.dCosto?` más ${$(c.dCosto)} de desarrollar el análisis de datos`:""} (${$(c.costo)} en total)</span></div>
+     </div>
+     <p class="note" style="margin:0">Referencias: Boxmagic cobra desde $39.900 + IVA al mes (genérico, sin marca propia, mínimo 6 meses) y AgendaPro hasta $249.900 + IVA más 2,99% por cada pago online. El análisis founder sugirió $99.000 + IVA al mes como opción sin pago inicial, que es el punto de partida de esta pestaña. Tu ganancia no descuenta tu tiempo de soporte ni impuestos.</p>`;
+    const el=document.getElementById("ts");
+    el.innerHTML=`<div><div class="k">${hasPaid&&hasFree?`Desde el mes ${c.g+1}`:"Mensualidad"}${ivaTxt?` (${ivaTxt})`:""}</div><div class="big">${$(main*c.f)}</div>
+     <div class="row"><span>Neto</span><span>${$(main)}</span></div></div>
+     ${hasFree&&hasPaid?`<hr><div><div class="k">${per(1,c.g)} · soporte gratis</div><div class="row"><span>${ivaTxt||"Neto"}</span><b>${$(c.m1*c.f)}</b></div><div class="row"><span>Neto</span><span>${$(c.m1)}</span></div></div>`:""}
+     ${c.dOn?`<hr><div><div class="k">Análisis de datos (adicional)</div><div class="row"><span>Desde el mes ${c.desde}${ivaTxt?`, ${ivaTxt}`:""}</span><b>${$(c.dm*c.f)}</b></div>${c.du?`<div class="row"><span>Desarrollo, una vez</span><span>${$(c.du*c.f)}</span></div>`:""}</div>`:""}
+     <hr><div><div class="k">Contrato ${c.n} meses${c.dOn?" con análisis":""}</div><div class="big accent" style="font-size:32px">${$(c.contrato*c.f)}</div><div class="row"><span>Neto</span><span>${$(c.contrato)}</span></div></div>
+     <hr><div><div class="k">Solo para ti (no va en el PDF)</div>
+     <div class="row"><span>Costo infraestructura / mes</span><span>${$(c.costoInfra)}</span></div>
+     ${c.dCosto?`<div class="row"><span>Desarrollo análisis de datos</span><span>${$(c.dCosto)}</span></div>`:""}
+     <div class="row"><span>Costo en el contrato</span><span>${$(c.costo)}</span></div>
+     <div class="row"><span>Ganancia en el contrato</span><b>${$(c.ganancia)}</b></div></div>
+     <button class="primary" data-pdf>Descargar PDF del plan mensual</button>`;
+    el.querySelector("[data-pdf]").onclick=()=>saasPdf(s);
+  };
+  bind(v.querySelector(".sheet"),upd);
+  v.querySelectorAll("[data-esc]").forEach(b=>b.onclick=()=>{s.escenario=b.dataset.esc;touch();upd();});
+  upd();
+}
+
+// ---------- analysis ----------
+function vwChart(set,price){
+  const A=PANEL[set]; if(!A||!A.length) return `<p class="note">Sin respuestas para este panel.</p>`;
+  const W=640,H=300,L=46,R=16,T=14,B=40,max=5000000,n=A.length;
+  const X=p=>L+(p/max)*(W-L-R), Y=s=>T+(1-s)*(H-T-B);
+  const steps=[];for(let p=0;p<=max;p+=50000)steps.push(p);
+  const line=(fn,col,dash)=>`<polyline fill="none" stroke="${col}" stroke-width="2.2" ${dash?'stroke-dasharray="5 4"':""} points="${steps.map(p=>`${X(p).toFixed(1)},${Y(fn(p)).toFixed(1)}`).join(" ")}"/>`;
+  const sh=(i,cmp)=>p=>A.filter(a=>cmp(a[i],p)).length/n;
+  const vw=VW[set]||{};
+  const band=vw.pmc&&vw.pme?`<rect x="${X(vw.pmc)}" y="${T}" width="${X(vw.pme)-X(vw.pmc)}" height="${H-T-B}" fill="var(--lime)" opacity=".12"/>`:"";
+  let ticks="";for(let p=0;p<=max;p+=1000000)ticks+=`<line x1="${X(p)}" x2="${X(p)}" y1="${T}" y2="${H-B}" stroke="var(--line)"/><text x="${X(p)}" y="${H-B+18}" text-anchor="middle" font-size="12" fill="var(--muted)">$${p/1e6}M</text>`;
+  for(let s=0;s<=1;s+=.25)ticks+=`<line x1="${L}" x2="${W-R}" y1="${Y(s)}" y2="${Y(s)}" stroke="var(--line)" opacity=".6"/><text x="${L-8}" y="${Y(s)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${s*100}%</text>`;
+  const pin=Math.min(price,max);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Curvas de sensibilidad de precio">
+   ${band}${ticks}
+   ${line(sh(0,(v,p)=>v>=p),"var(--muted)",true)}${line(sh(1,(v,p)=>v>=p),"var(--lime)")}${line(sh(2,(v,p)=>v<=p),"var(--warn)")}${line(sh(3,(v,p)=>v<=p),"var(--accent)",true)}
+   <line x1="${X(pin)}" x2="${X(pin)}" y1="${T}" y2="${H-B}" stroke="var(--fg)" stroke-width="2"/>
+   <text x="${Math.min(X(pin)+6,W-R-110)}" y="${T+14}" font-size="12" font-weight="700" fill="var(--fg)">tu precio ${$(price)}</text>
+   <text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--muted)">precio neto del proyecto (CLP)</text></svg>
+   <div class="legend"><span><i style="background:var(--muted)"></i>Demasiado barato</span><span><i style="background:var(--lime)"></i>Ganga</span><span><i style="background:var(--warn)"></i>Caro, pero compraría</span><span><i style="background:var(--accent)"></i>Demasiado caro</span><span><i style="background:var(--lime);opacity:.4;height:10px"></i>Rango aceptable</span></div>`;
+}
+let vwSet="v1";
+function renderAnalysis(){
+  const v=document.getElementById("view"); const c=calc(S.quote);
+  const r=VW[vwSet]||{}; const inRange=r.pmc&&c.neto>=r.pmc&&c.neto<=r.pme;
+  v.innerHTML=`<div class="kpis">
+   <div class="kpi"><span>Precio neto actual de la cotización</span><b>${$(c.neto)}</b><span class="chip ${inRange?"ok":"bad"}">${inRange?"dentro del rango":"fuera del rango"} del panel</span></div>
+   <div class="kpi"><span>Rango aceptable (panel ${vwSet==="v1"?"1":"2"})</span><b style="font-size:24px">${r.pmc?`${$(r.pmc)} – ${$(r.pme)}`:"—"}</b><span>punto de indiferencia ${r.ipp?$(r.ipp):"—"}</span></div>
+   <div class="kpi"><span>Compran (simulados)</span><b>0/20 → 0/20</b><span>oferta 1 ($4,5M) → oferta 2 ($2,4M)</span></div>
+   <div class="kpi"><span>Directorio</span><b>3 × FUND IF</b><span>puntaje promedio 3,7/10</span></div>
+   <div class="kpi"><span>Margen CFO a $1,8M</span><b>48%</b><span>contribución $1.020.000 por gimnasio</span></div>
+  </div>
+  <section class="sec"><div class="bar" style="margin:0 0 10px;justify-content:space-between"><h2 style="margin:0">Curva de precio (Van Westendorp)</h2>
+   <div class="seg" role="group" aria-label="Panel"><button data-set="v1" aria-pressed="${vwSet==="v1"}">Oferta 1 · $4,5M</button><button data-set="v2" aria-pressed="${vwSet==="v2"}">Oferta 2 · $2,4M</button></div></div>
+   ${vwChart(vwSet,c.neto)}
+   <p class="note">La línea vertical sigue el precio neto de la pestaña Cotización: cámbialo allá y vuelve para ver dónde cae.</p></section>
+  ${ANALYSIS.map(s=>`<section class="sec"><div class="bar" style="margin:0 0 6px;justify-content:space-between"><h2 style="margin:0">${s.t}</h2><span class="edithint">Editable</span></div>
+   <div class="edit" contenteditable="true" data-k="${s.k}" aria-label="${s.t}, texto editable">${S.analysis[s.k]??s.h}</div></section>`).join("")}
+  <div class="bar"><button class="primary" id="pdfA">Descargar PDF del análisis</button></div>`;
+  v.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{vwSet=b.dataset.set;renderAnalysis();});
+  v.querySelectorAll(".edit").forEach(el=>el.addEventListener("input",()=>{S.analysis[el.dataset.k]=el.innerHTML;touch();}));
+  document.getElementById("pdfA").onclick=analysisPdf;
+}
+
+// ---------- PDF ----------
+async function getDownloads(){ try{ return window.claude?.use ? await window.claude.use("downloads") : null; }catch(e){ return null; } }
+async function save(doc,name){
+  const file=name.replace(/[^\wÀ-ÿ.-]+/g,"_")+".pdf";
+  const dl=await getDownloads();
+  if(!dl){ toast("La descarga no está disponible en esta vista. Abre el artifact en claude.ai."); return; }
+  try{ await dl.save({filename:file,data:doc.output("arraybuffer")}); toast(`PDF listo: ${file}`); }
+  catch(e){ toast(e&&e.code==="declined"?"Descarga cancelada.":"No se pudo descargar el PDF ("+(e&&e.code||"error")+")."); }
+}
+function pdfLib(){ const J=window.jspdf&&window.jspdf.jsPDF; if(!J){toast("No se cargó la librería de PDF. Revisa tu conexión y recarga.");return null;} return new J({unit:"pt",format:"a4"}); }
+const RED=[200,20,31], INK=[26,23,20], MUTED=[107,98,88];
+function downloadPdf(q,name){
+  const doc=pdfLib(); if(!doc) return; const c=calc(q); const W=doc.internal.pageSize.getWidth(), M=44;
+  doc.setFillColor(...INK); doc.rect(0,0,W,86,"F"); doc.setFillColor(...RED); doc.rect(0,86,W,4,"F");
+  doc.setTextColor(239,230,214); doc.setFont("helvetica","bold"); doc.setFontSize(22); doc.text("COTIZACIÓN",M,44);
+  doc.setFontSize(10); doc.setFont("helvetica","normal");
+  doc.text([q.numero?`N° ${q.numero}`:"",`Fecha: ${q.fecha||today}`,`Válida por ${num(q.validez)} días`].filter(Boolean),W-M,32,{align:"right"});
+  doc.setTextColor(...INK); let y=118;
+  const block=(x,title,lines)=>{doc.setFont("helvetica","bold");doc.setFontSize(8);doc.setTextColor(...MUTED);doc.text(title,x,y);doc.setTextColor(...INK);doc.setFontSize(11);doc.text(lines.filter(Boolean),x,y+15);doc.setFont("helvetica","normal");};
+  const pv=q.proveedor||{}, cl=q.cliente||{};
+  block(M,"DE",[pv.nombre,pv.rut&&`RUT ${pv.rut}`,pv.email,pv.fono]);
+  block(W/2,"PARA",[cl.nombre,cl.rut&&`RUT ${cl.rut}`,cl.contacto]);
+  y+=80; doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.text(doc.splitTextToSize(q.proyecto||"",W-2*M),M,y); y+=10;
+  const showQ=q.items.some(it=>num(it.q)!==1);
+  doc.autoTable({startY:y+6,margin:{left:M,right:M},head:[showQ?["Ítem","Cant.","Precio unit.","Total"]:["Ítem","Valor neto"]],
+    body:q.items.map(it=>showQ?[it.d,String(it.q),$(it.p),$(num(it.q)*num(it.p))]:[it.d,$(num(it.q)*num(it.p))]),
+    styles:{font:"helvetica",fontSize:10,cellPadding:6,textColor:INK},headStyles:{fillColor:INK,textColor:[239,230,214]},
+    columnStyles:showQ?{1:{halign:"right",cellWidth:44},2:{halign:"right",cellWidth:86},3:{halign:"right",cellWidth:86}}:{1:{halign:"right",cellWidth:110}},theme:"grid"});
+  y=doc.lastAutoTable.finalY+8;
+  const tot=[["Subtotal neto",$(c.sub)]]; if(c.desc)tot.push([`Descuento ${num(q.descPct)}%`,"-"+$(c.desc)],["Neto",$(c.neto)]);
+  if(c.fact)tot.push([`IVA ${num(q.ivaPct)}%`,$(c.iva)]); tot.push([c.fact?"TOTAL":"TOTAL BRUTO (boleta de honorarios)",$(c.total)]);
+  if(!c.fact)tot.push([`Retención ${num(q.retPct)}% (la paga el cliente si es empresa)`,$(c.ret)]);
+  doc.autoTable({startY:y,margin:{left:W/2-20,right:M},body:tot,theme:"plain",styles:{fontSize:10,cellPadding:4,textColor:INK},columnStyles:{1:{halign:"right"}},
+    didParseCell:(d)=>{if(String(d.row.raw[0]).startsWith("TOTAL")){d.cell.styles.fontStyle="bold";d.cell.styles.fontSize=12;d.cell.styles.textColor=RED;}}});
+  y=doc.lastAutoTable.finalY+18;
+  doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text("Formas de pago",M,y);
+  const pay=[["Contado",num(q.contadoDcto)?`${num(q.contadoDcto)}% de descuento`:"",$(c.contado)]];
+  if(c.n)pay.push([`${c.pie?`Pie ${num(q.piePct)}% + `:""}${c.n} cuotas`,`${num(q.interes)?`interés ${num(q.interes)}% mensual`:"sin interés"}${c.pie?` · pie ${$(c.pie)}`:""} · total ${$(c.totalCuotas)}`,`${$(c.cuota)} /mes`]);
+  if(num(q.cuidado))pay.push(["Plan Cuidado (opcional)",`${num(q.cuidadoIncluidos)} meses incluidos, luego mensual${c.fact?" IVA incl.":""}`,`${$(c.cuidadoMes)} /mes`]);
+  doc.autoTable({startY:y+8,margin:{left:M,right:M},body:pay,theme:"striped",styles:{fontSize:10,cellPadding:6,textColor:INK},columnStyles:{0:{fontStyle:"bold",cellWidth:150},2:{halign:"right",fontStyle:"bold",cellWidth:110}}});
+  y=doc.lastAutoTable.finalY+20;
+  const cond=String(q.condiciones||"").split("\n").map(s=>s.trim()).filter(Boolean);
+  if(cond.length){ if(y>doc.internal.pageSize.getHeight()-120){doc.addPage();y=60;}
+    doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text("Condiciones",M,y);y+=16;doc.setFont("helvetica","normal");doc.setFontSize(10);
+    cond.forEach(line=>{const ls=doc.splitTextToSize("• "+line,W-2*M);if(y+ls.length*13>doc.internal.pageSize.getHeight()-50){doc.addPage();y=60;}doc.text(ls,M,y);y+=ls.length*13+3;}); }
+  const pages=doc.getNumberOfPages();for(let i=1;i<=pages;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(...MUTED);doc.text(`${pv.nombre||""} · Página ${i} de ${pages}`,W/2,doc.internal.pageSize.getHeight()-24,{align:"center"});}
+  save(doc,name);
+}
+function analysisPdf(){
+  const doc=pdfLib(); if(!doc) return; const W=doc.internal.pageSize.getWidth(), H=doc.internal.pageSize.getHeight(), M=44; let y=60;
+  doc.setFont("helvetica","bold");doc.setFontSize(20);doc.setTextColor(...INK);doc.text("Blood & Sand: cómo cobrarlo",M,y);y+=8;doc.setFillColor(...RED);doc.rect(M,y,60,3,"F");y+=24;
+  const c=calc(S.quote);doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(...MUTED);
+  doc.text(`Precio neto en la cotización: ${$(c.neto)} · total ${$(c.total)} · ${c.n} cuotas de ${$(c.cuota)} · ${today}`,M,y);y+=22;
+  ANALYSIS.forEach(s=>{const tmp=document.createElement("div");tmp.innerHTML=S.analysis[s.k]??s.h;
+    tmp.querySelectorAll("tr").forEach(tr=>{tr.textContent=Array.from(tr.children).map(td=>td.textContent.trim()).join("  |  ")+"\n";});
+    tmp.querySelectorAll("li").forEach(li=>{li.textContent="• "+li.textContent.trim()+"\n";});
+    tmp.querySelectorAll("p,h4,blockquote,div").forEach(p=>{p.append("\n");});
+    const text=tmp.textContent.replace(/[ \t]+/g," ").replace(/\n\s*\n+/g,"\n").trim();
+    if(y>H-90){doc.addPage();y=60;}
+    doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(...INK);doc.text(s.t,M,y);y+=16;doc.setFont("helvetica","normal");doc.setFontSize(10);
+    text.split("\n").forEach(par=>{const ls=doc.splitTextToSize(par,W-2*M);ls.forEach(l=>{if(y>H-50){doc.addPage();y=60;}doc.text(l,M,y);y+=13;});y+=2;});y+=12;});
+  doc.setFontSize(8);doc.setTextColor(...MUTED);doc.text("Panel de compradores simulados y proyecciones: confirmar con dueños reales. No es asesoría tributaria ni legal.",M,H-24);
+  save(doc,"Analisis-precio-Blood-and-Sand");
+}
+function saasPdf(s){
+  const doc=pdfLib(); if(!doc) return; const c=calcSaas(s); const W=doc.internal.pageSize.getWidth(), H=doc.internal.pageSize.getHeight(), M=44;
+  const iva=num(s.ivaPct), pv=S.quote.proveedor||{};
+  doc.setFillColor(...INK); doc.rect(0,0,W,86,"F"); doc.setFillColor(...RED); doc.rect(0,86,W,4,"F");
+  doc.setTextColor(239,230,214); doc.setFont("helvetica","bold"); doc.setFontSize(22); doc.text("PLAN MENSUAL",M,44);
+  doc.setFontSize(10); doc.setFont("helvetica","normal"); doc.text([`Fecha: ${s.fecha||today}`,`Permanencia mínima: ${c.n} meses`],W-M,32,{align:"right"});
+  let y=118; doc.setTextColor(...INK);
+  const block=(x,title,lines)=>{doc.setFont("helvetica","bold");doc.setFontSize(8);doc.setTextColor(...MUTED);doc.text(title,x,y);doc.setTextColor(...INK);doc.setFontSize(11);doc.text(lines.filter(Boolean),x,y+15);doc.setFont("helvetica","normal");};
+  block(M,"DE",[pv.nombre,pv.rut&&`RUT ${pv.rut}`,pv.email,pv.fono]); block(W/2,"PARA",[s.cliente]);
+  y+=80; doc.setFont("helvetica","bold"); doc.setFontSize(13); const t=doc.splitTextToSize(s.servicio||"",W-2*M); doc.text(t,M,y); y+=t.length*16;
+  const cols=[]; if(c.g>0) cols.push({l:c.g===1?"Mes 1":`Mes 1–${c.g}`,sop:false}); if(c.n>c.g) cols.push({l:c.g?`Desde el mes ${c.g+1}`:"Cada mes",sop:true});
+  const tot=x=>x*c.f;
+  const body=[["Licencia de uso de la app",...cols.map(()=>$(s.licencia))],
+    ["Servidor, base de datos, dominio, SSL y respaldos",...cols.map(()=>$(c.infra))],
+    ["Soporte y mantención",...cols.map(k=>k.sop?$(s.soporte):"sin costo")],
+    ["Neto mensual",...cols.map(k=>$(k.sop?c.m2:c.m1))]];
+  if(iva) body.push([`IVA ${iva}%`,...cols.map(k=>$((k.sop?c.m2:c.m1)*iva/100))]);
+  body.push([iva?"TOTAL MENSUAL":"TOTAL MENSUAL (neto)",...cols.map(k=>$(tot(k.sop?c.m2:c.m1)))]);
+  doc.autoTable({startY:y,margin:{left:M,right:M},head:[["Concepto",...cols.map(k=>k.l)]],body,theme:"grid",
+    styles:{font:"helvetica",fontSize:10,cellPadding:6,textColor:INK},headStyles:{fillColor:INK,textColor:[239,230,214]},
+    columnStyles:Object.fromEntries(cols.map((_,i)=>[i+1,{halign:"right",cellWidth:110}])),
+    didParseCell:(d)=>{if(d.section==="body"&&String(d.row.raw[0]).startsWith("TOTAL")){d.cell.styles.fontStyle="bold";d.cell.styles.textColor=RED;}}});
+  y=doc.lastAutoTable.finalY+8;
+  if(c.dOn){
+    y+=10; doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(...INK);doc.text("Adicional: análisis de datos",M,y);
+    const db=[[`Mensual, desde el mes ${c.desde}`,$(c.dm),iva?$(tot(c.dm)):"—"]]; if(c.du) db.push(["Desarrollo (una vez)",$(c.du),iva?$(tot(c.du)):"—"]);
+    doc.autoTable({startY:y+8,margin:{left:M,right:M},head:[["Concepto","Neto",iva?`Con IVA ${iva}%`:""]],body:db,theme:"grid",
+      styles:{font:"helvetica",fontSize:10,cellPadding:6,textColor:INK},headStyles:{fillColor:INK,textColor:[239,230,214]},columnStyles:{1:{halign:"right",cellWidth:110},2:{halign:"right",cellWidth:110}}});
+    y=doc.lastAutoTable.finalY+14; doc.setFont("helvetica","normal");doc.setFontSize(10);
+    String(s.datos.detalle||"").split("\n").map(x=>x.trim()).filter(Boolean).forEach(line=>{const ls=doc.splitTextToSize("• "+line,W-2*M);if(y+ls.length*13>H-50){doc.addPage();y=60;}doc.text(ls,M,y);y+=ls.length*13+3;});
+    y+=6;
+  }
+  const sum=[]; if(c.setup) sum.push(["Puesta en marcha (una vez)",$(tot(c.setup))]);
+  sum.push([`TOTAL CONTRATO ${c.n} MESES${iva?" (IVA incl.)":""}`,$(tot(c.contrato))]);
+  doc.autoTable({startY:y,margin:{left:W/2-20,right:M},body:sum,theme:"plain",styles:{fontSize:10,cellPadding:4,textColor:INK},columnStyles:{1:{halign:"right"}},
+    didParseCell:(d)=>{if(String(d.row.raw[0]).startsWith("TOTAL")){d.cell.styles.fontStyle="bold";d.cell.styles.fontSize=12;d.cell.styles.textColor=RED;}}});
+  y=doc.lastAutoTable.finalY+20;
+  const cond=[`Permanencia mínima de ${c.n} meses desde la puesta en marcha.`];
+  if(c.g>0&&c.n>c.g) cond.push(`Soporte y mantención sin costo los primeros ${c.g} meses; desde el mes ${c.g+1} se cobran ${$(s.soporte)}${iva?" + IVA":""} al mes.`);
+  cond.push(`Después de la permanencia mínima el plan sigue mes a mes en ${$(tot(c.m2))}${iva?" IVA incluido":""}.`);
+  cond.push(...String(s.condiciones||"").split("\n").map(x=>x.trim()).filter(Boolean));
+  if(y>H-120){doc.addPage();y=60;}
+  doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text("Condiciones",M,y);y+=16;doc.setFont("helvetica","normal");doc.setFontSize(10);
+  cond.forEach(line=>{const ls=doc.splitTextToSize("• "+line,W-2*M);if(y+ls.length*13>H-50){doc.addPage();y=60;}doc.text(ls,M,y);y+=ls.length*13+3;});
+  const pages=doc.getNumberOfPages();for(let i=1;i<=pages;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(...MUTED);doc.text(`${pv.nombre||""} · Página ${i} de ${pages}`,W/2,H-24,{align:"center"});}
+  save(doc,`Plan-mensual-${s.cliente}`);
+}
+
+// ---------- save as new version (artifact capability) ----------
+const HEAD_HTML=`<title>Cotización Blood &amp; Sand</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap">
+`;
+const LIBS=`<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"><\/script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"><\/script>
+`;
+const RESET=":root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}";
+function buildDoc(){
+  const json=JSON.stringify(S).replace(/</g,"\\u003c");
+  return `<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>${RESET}</style></head><body>`+
+   HEAD_HTML+document.getElementById("css").outerHTML+`\n\n<div id="app"></div>\n<div id="toast" class="toast" role="status" hidden></div>\n\n<script type="application/json" id="saved">${json}<\/script>\n`+LIBS+document.getElementById("main").outerHTML+`</body></html>`;
+}
+let artifactNs=null, readOnly=false;
+async function setupSave(){
+  const b=document.getElementById("btnSave"); if(!b) return;
+  if(!artifactNs){ try{ artifactNs=window.claude?.use? await window.claude.use("artifact"):null; }catch(e){ artifactNs=null; } }
+  if(!artifactNs||readOnly){ return; }
+  b.hidden=false;
+  b.onclick=async()=>{ b.disabled=true; status("Guardando versión…");
+    try{ sessionStorage.setItem(LS,JSON.stringify(S)); }catch(e){}
+    try{ await artifactNs.publish(buildDoc()); status("Versión guardada. Todos los que abran el link verán estos valores."); }
+    catch(e){ const code=e&&e.code; if(code==="not_writer"||code==="not_granted"){readOnly=true;b.hidden=true;status("Esta vista es de solo lectura: tus cambios quedan en tu navegador.");}
+      else if(code==="conflict"){status("Otra persona guardó antes; se recarga la última versión.");}
+      else status("No se pudo guardar la versión ("+(code||"error")+")."); }
+    finally{ b.disabled=false; } };
+}
+
+shell();
+})();
+</script>

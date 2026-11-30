@@ -43,10 +43,10 @@ import { StaffApi } from '../staff/staff-api';
       } @else {
         @for (g of groups(); track g.date) {
           <h2 class="mt-8 mb-2 font-semibold" [class.text-lime]="g.date === today">{{ g.date === today ? 'Hoy · ' : '' }}{{ longDate(g.date) }}</h2>
-          <ul class="divide-y divide-steel border-y border-steel">
+          <ul class="panel divide-y divide-steel">
             @for (s of g.items; track s.id) {
               <li>
-                <a [routerLink]="['/coach/clase', s.id]" class="grid grid-cols-[5rem_1fr_auto] items-center gap-3 py-3 hover:bg-iron" [class.opacity-50]="s.status === 'cancelled' || past(s)">
+                <a [routerLink]="['/coach/clase', s.id]" class="grid grid-cols-[5rem_1fr_auto] items-center gap-3 py-3 hover:bg-iron-2" [class.opacity-50]="s.status === 'cancelled' || past(s)">
                   <span class="type-display pl-2 text-3xl">{{ s.start }}</span>
                   <span>
                     <span class="block font-punch text-xl font-extrabold italic">{{ s.discipline }}</span>

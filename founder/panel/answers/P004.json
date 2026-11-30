@@ -1,0 +1,13 @@
+{
+  "id": "P004",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Ya le pagué a un programador por una web que quedó a medias y desapareció. Que haya cuotas me ayuda, pero son más de cinco millones con IVA por 12 meses a alguien que no conozco, y la garantía es de solo 3 meses.",
+  "objection": "¿Qué pasa si se demoran más de 6 semanas o desaparecen a mitad de camino? Ya me pasó: pagué y me quedé con algo que no funcionaba y nadie a quien reclamarle.",
+  "would_change_my_mind": "Que las cuotas parten recién cuando la app esté funcionando en mi gimnasio, o pagar por avances entregados, y poder hablar con otro dueño de gimnasio en Santiago que ya la esté usando.",
+  "price_too_cheap": 600000,
+  "price_cheap": 1500000,
+  "price_expensive": 3000000,
+  "price_too_expensive": 4500000
+}

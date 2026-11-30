@@ -44,13 +44,13 @@ const PAGE = 50;
     </div>
 
     <p class="mt-4 text-sm text-ash">{{ total() }} {{ total() === 1 ? 'orden' : 'órdenes' }} · {{ money(pageTotal()) }} pagado en esta página</p>
-    <div class="mt-2 overflow-x-auto border-y border-steel">
+    <div class="mt-2 panel overflow-x-auto">
       <table class="w-full min-w-[720px] text-left text-sm">
-        <thead class="text-ash"><tr><th class="py-2 pl-2 font-normal">#</th><th class="font-normal">Detalle</th><th class="font-normal">Comprador</th><th class="font-normal">Medio</th><th class="text-right font-normal">Monto</th><th class="pr-2 pl-4 font-normal">Estado</th></tr></thead>
+        <thead class="text-ash"><tr><th class="py-2 pl-4 font-normal">#</th><th class="font-normal">Detalle</th><th class="font-normal">Comprador</th><th class="font-normal">Medio</th><th class="text-right font-normal">Monto</th><th class="pr-4 pl-4 font-normal">Estado</th></tr></thead>
         <tbody class="divide-y divide-steel">
           @for (o of items(); track o.id) {
-            <tr class="cursor-pointer hover:bg-iron" (click)="openDetail(o)">
-              <td class="py-2.5 pl-2 text-ash">{{ o.id }}</td>
+            <tr class="cursor-pointer hover:bg-iron-2" (click)="openDetail(o)">
+              <td class="py-2.5 pl-4 text-ash">{{ o.id }}</td>
               <td><span class="font-semibold">{{ o.description }}</span><br /><span class="text-ash">{{ when(o.createdAt) }}</span></td>
               <td>
                 @if (o.userId) { <a [routerLink]="['/admin/usuarios', o.userId]" class="hover:text-lime" (click)="$event.stopPropagation()">{{ o.buyerName }}</a> } @else { {{ o.buyerName }} }
@@ -58,10 +58,10 @@ const PAGE = 50;
               </td>
               <td>{{ provider[o.provider] ?? o.provider }}</td>
               <td class="text-right font-semibold">{{ money(o.amount) }}</td>
-              <td class="pr-2 pl-4"><bs-status [value]="o.status" /></td>
+              <td class="pr-4 pl-4"><bs-status [value]="o.status" /></td>
             </tr>
           } @empty {
-            <tr><td colspan="6" class="py-6 pl-2 text-bone/70">{{ loading() ? 'Cargando…' : 'No hay pagos con estos filtros.' }}</td></tr>
+            <tr><td colspan="6" class="py-6 pl-4 text-bone/70">{{ loading() ? 'Cargando…' : 'No hay pagos con estos filtros.' }}</td></tr>
           }
         </tbody>
       </table>

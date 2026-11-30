@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Son más de 5 millones con IVA por un software hecho a medida y no sé quiénes son ustedes; si el desarrollador desaparece me quedo con un código que nadie en el gimnasio sabe tocar. Antes de eso pido otras dos cotizaciones y miro las plataformas mensuales que ya existen.",
+  "objection": "¿Quién lo mantiene si el desarrollador se va? Que el código sea mío no me sirve de nada si no tengo a nadie que lo entienda, y la garantía de 3 meses es muy corta para algo por lo que pago un año en cuotas.",
+  "would_change_my_mind": "Ver dos o tres gimnasios en Santiago usándolo hace más de un año y hablar con sus dueños, más una garantía de 12 meses incluida dentro de las cuotas.",
+  "price_too_cheap": 800000,
+  "price_cheap": 1800000,
+  "price_expensive": 3000000,
+  "price_too_expensive": 4500000
+}

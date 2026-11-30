@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason": "Pago $2.400.000 para dejar de arrendar y resulta que igual sigo pagando $45.000 al mes, casi lo mismo que hoy; y con 300 alumnos no le confío mis cobros a una app que solo ha probado un gimnasio y a un proveedor que no sé si existe en dos años.",
+  "reason_code": "trust",
+  "objection": "¿Qué pasa si falla Webpay un viernes en la noche y el que me la vendió no contesta? Con Boxmagic por lo menos hay una empresa detrás; aquí dependo de una persona y de un código que yo no sé leer.",
+  "would_change_my_mind": "Ver dos o tres gimnasios de mi tamaño usándola más de seis meses sin caídas de pagos, y que me muestren con mis números cuánto me ahorro en comisiones versus Boxmagic.",
+  "price_too_cheap": 500000,
+  "price_cheap": 1200000,
+  "price_expensive": 2000000,
+  "price_too_expensive": 3500000
+}

@@ -73,7 +73,7 @@ import { ConfigService } from '../../core/config/app-config';
         @if (!auth.isStaff()) {
           <h2 class="mt-14 font-punch text-3xl font-extrabold italic">Planes y pagos</h2>
           @if (store.membershipHistory().length) {
-            <ul class="mt-4 divide-y divide-steel border-y border-steel text-sm">
+            <ul class="mt-4 panel divide-y divide-steel text-sm">
               @for (m of store.membershipHistory(); track m.id) {
                 <li class="flex flex-wrap items-center justify-between gap-2 py-3">
                   <span><span class="font-semibold">{{ m.planName }}</span> · {{ date(m.startsAt) }} al {{ date(m.endsAt) }}</span>
@@ -87,7 +87,7 @@ import { ConfigService } from '../../core/config/app-config';
           }
           @if (orders().length) {
             <h3 class="mt-8 mb-2 font-semibold text-bone/80">Pagos</h3>
-            <ul class="divide-y divide-steel border-y border-steel text-sm">
+            <ul class="panel divide-y divide-steel text-sm">
               @for (o of orders(); track o.id) {
                 <li class="flex flex-wrap items-center justify-between gap-2 py-3">
                   <span>{{ o.description }} · {{ date(o.createdAt) }}</span>

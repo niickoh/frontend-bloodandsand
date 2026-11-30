@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Pago unos $50.000 al mes por Boxmagic y me molesta, pero esto son casi $2.900.000 con IVA y encima $45.000 al mes de Plan Cuidado: termino pagando lo mismo mensual más dos millones y tanto. Con 120 alumnos no me da la cuenta para que el sistema sea 'mío'.",
+  "objection": "Que después de pagar todo eso igual quedo amarrado a una mensualidad, y que mis alumnos no van a instalar una app que no está en la App Store; si algo falla un sábado yo soy el que responde los WhatsApp.",
+  "would_change_my_mind": "Que el pago inicial baje a menos de un millón o que el Plan Cuidado quede incluido sin mensualidad, y ver que los alumnos de Blood & Sand de verdad la usan sin pedirle ayuda al dueño.",
+  "price_too_cheap": 300000,
+  "price_cheap": 700000,
+  "price_expensive": 1300000,
+  "price_too_expensive": 2000000
+}

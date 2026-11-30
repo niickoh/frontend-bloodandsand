@@ -1,34 +1,34 @@
-<!-- ============ Hero: the one bold moment (poster outline type over a B/W photo) ============ -->
-<section class="hero relative isolate overflow-hidden" aria-labelledby="hero-title">
-  <picture class="absolute inset-y-0 right-0 -z-10 w-full lg:w-[52%]">
+<!-- ============ Hero: Johan is the face of the gym; the slogan rises in on load ============ -->
+<section class="hero mx-auto flex max-w-7xl flex-col lg:grid lg:min-h-[720px] lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-12 lg:px-6 lg:pt-8" aria-labelledby="hero-title">
+  <div class="relative h-[min(118vw,560px)] overflow-hidden lg:order-2 lg:h-[660px] lg:rounded-[1.75rem]">
     <img
-      src="img/hero-800.webp"
-      srcset="img/hero-480.webp 480w, img/hero-800.webp 800w"
-      sizes="(min-width: 1024px) 52vw, 100vw"
-      alt=""
-      width="670"
-      height="830"
+      src="img/johan.jpeg"
+      alt="Johan, coach de Blood & Sand, con su medalla"
+      width="847"
+      height="1458"
       fetchpriority="high"
       decoding="async"
-      class="h-full w-full object-cover object-[50%_18%] opacity-50 lg:opacity-90"
+      class="parallax h-full w-full object-cover object-[50%_14%]"
     />
-  </picture>
-  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/50 to-ink/10 lg:bg-gradient-to-r lg:from-ink lg:via-ink/80 lg:to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-ink lg:hidden"></div>
+    <p class="absolute top-4 right-4 rounded-full bg-ink/60 px-3 py-1.5 text-sm font-semibold backdrop-blur-sm">Coach Johan</p>
+  </div>
 
-  <div class="mx-auto flex min-h-[calc(100svh-6.5rem)] max-w-7xl flex-col justify-end px-4 pt-20 pb-10 md:px-6 md:pb-16 lg:min-h-[min(780px,calc(100svh-6.5rem))] lg:justify-center">
-    <p class="mb-5 inline-flex items-center gap-2 self-start rounded-full bg-bone/10 px-3 py-1.5 text-sm font-semibold backdrop-blur-sm">
-      <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-blood opacity-60 motion-reduce:hidden"></span><span class="relative inline-flex size-2 rounded-full bg-blood"></span></span> Box, fuerza y funcional en Santiago
+  <div class="relative -mt-28 px-4 pb-10 md:px-6 lg:order-1 lg:mt-0 lg:p-0">
+    <p class="rise mb-5 inline-flex items-center gap-2.5 rounded-full border border-bone/10 bg-ink/70 px-3.5 py-1.5 text-sm font-medium">
+      <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-blood opacity-60 motion-reduce:hidden"></span><span class="relative inline-flex size-2 rounded-full bg-blood"></span></span>
+      Entrenamiento personalizado · Las Condes
     </p>
-    <h1 id="hero-title" class="text-[clamp(3.75rem,18vw,9.5rem)]">
-      <span class="hero-line type-outline block">Entrena</span>
-      <span class="hero-line type-display block text-bone [animation-delay:90ms]">a tu nivel</span>
+    <h1 id="hero-title" class="text-[clamp(3.75rem,18vw,8.75rem)]">
+      <span class="rise type-outline block [animation-delay:100ms]">Entrena</span>
+      <span class="rise type-display block text-bone [animation-delay:220ms]">a tu nivel</span>
     </h1>
-    <p class="mt-5 max-w-[40ch] text-lg text-bone/85 md:text-xl">
-      Clases en grupos chicos con un coach que corrige tu técnica. Tu primera clase es gratis y la reservas en 30 segundos.
+    <p class="rise mt-5 max-w-[40ch] text-lg text-bone/80 [animation-delay:340ms] md:text-xl">
+      1 a 1 o en grupos de máximo 3 personas, con evaluación física y antropométrica. Tu primera clase es gratis.
     </p>
-    <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+    <div class="rise mt-7 flex flex-col gap-3 [animation-delay:460ms] sm:flex-row">
       @if (cfg.reservas.activo) {
-        <a routerLink="/reservar" [queryParams]="{ d: 'evaluacion' }" class="tape tape-lg">Reservar clase gratis</a>
+        <a routerLink="/reservar" [queryParams]="{ d: 'personalizado' }" class="tape tape-lg">Reservar clase gratis</a>
       }
       @if (cfg.planes.activo) {
         <a routerLink="/planes" [class]="cfg.reservas.activo ? 'tape-ghost tape-lg' : 'tape tape-lg'">Ver planes y precios</a>
@@ -41,11 +41,11 @@
 
 <!-- ============ Guarantees: trust row right under the fold ============ -->
 @if (on.garantias) {
-<section class="border-y border-steel bg-iron" aria-label="Lo que incluye">
-  <ul class="scrollbar-none mx-auto flex max-w-7xl snap-x gap-6 overflow-x-auto px-4 py-4 text-sm md:justify-between md:px-6">
+<section class="mt-2 border-y border-bone/10" aria-label="Lo que incluye">
+  <ul class="scrollbar-none mx-auto flex max-w-7xl snap-x gap-5 overflow-x-auto px-4 py-3.5 text-[0.95rem] md:justify-between md:px-6">
     @for (g of guarantees; track g.text) {
-      <li class="flex shrink-0 snap-start items-center gap-2.5 font-semibold">
-        <span class="grid size-8 place-items-center rounded-full bg-iron-2 text-lime"><bs-icon [name]="g.icon" [size]="16" /></span>
+      <li class="flex shrink-0 snap-start items-center gap-2.5 font-medium">
+        <span class="grid size-8 place-items-center rounded-full bg-lime/12 text-lime"><bs-icon [name]="g.icon" [size]="16" /></span>
         {{ g.text }}
       </li>
     }
@@ -55,10 +55,10 @@
 
 <!-- ============ Next classes: book in one tap ============ -->
 @if (on.proximasClases) {
-<section class="py-14 md:py-20" aria-labelledby="next-title">
+<section class="reveal pt-16 pb-4 md:pt-24" aria-labelledby="next-title">
   <div class="mx-auto flex max-w-7xl items-end justify-between gap-4 px-4 md:px-6">
     <div id="next-title">
-      <bs-section-title solid="Próximas clases" lead="Cupos en tiempo real. Toca una para reservarla." />
+      <bs-section-title solid="Próximas clases" lead="Cupos en tiempo real. Se reservan con 24 h de anticipación." />
     </div>
     @if (cfg.horario) {
       <a routerLink="/horario" class="hidden shrink-0 items-center gap-1 text-sm font-semibold text-lime hover:underline sm:inline-flex">Horario completo <bs-icon name="chevron-right" [size]="16" /></a>
@@ -67,10 +67,10 @@
 
   <ul class="scrollbar-none mt-7 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 md:mx-auto md:max-w-7xl md:px-6">
     @if (!sessionsLoaded()) {
-      @for (i of [1, 2, 3, 4]; track i) { <li class="h-48 w-60 shrink-0 animate-pulse rounded-[var(--radius-card)] bg-iron"></li> }
+      @for (i of [1, 2, 3, 4]; track i) { <li class="h-48 w-[76%] max-w-64 shrink-0 animate-pulse rounded-[var(--radius-card)] bg-iron"></li> }
     }
     @for (s of upcoming(); track s.id) {
-      <li class="w-60 shrink-0 snap-start">
+      <li class="w-[76%] max-w-64 shrink-0 snap-start sm:w-60">
         <a [routerLink]="cfg.reservas.activo ? '/reservar' : '/horario'" [queryParams]="{ d: s.slug, fecha: s.date, s: s.id }"
           class="card group flex h-full flex-col p-4 transition-colors hover:border-lime/60 hover:bg-iron-2">
           <p class="flex items-center justify-between text-sm">
@@ -102,16 +102,16 @@
 
 <!-- ============ Disciplines as product cards ============ -->
 @if (on.disciplinas) {
-<section class="pb-14 md:pb-24" aria-labelledby="disc-title">
+<section class="reveal pt-16 pb-4 md:pt-24" aria-labelledby="disc-title">
   <div class="mx-auto max-w-7xl px-4 md:px-6">
     <div id="disc-title">
-      <bs-section-title solid="Elige tu disciplina" lead="Todas las clases tienen coach en sala, cargas ajustadas a tu nivel y equipo incluido." />
+      <bs-section-title solid="Elige cómo entrenas" lead="Coach en sala, cargas ajustadas a tu nivel y 15 minutos de recuperación en cada sesión." />
     </div>
-    <ul class="mt-8 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2 md:gap-4">
       @for (d of disciplines(); track d.id) {
         <li>
           <a [routerLink]="cfg.reservas.activo ? '/reservar' : '/horario'" [queryParams]="{ d: d.slug }" class="card group flex h-full flex-col overflow-hidden transition-colors hover:border-lime/60">
-            <div class="relative aspect-[4/5] overflow-hidden bg-iron-2 sm:aspect-[4/3] lg:aspect-[4/5]">
+            <div class="relative aspect-[16/10] overflow-hidden bg-iron-2">
               <img [src]="'img/' + imageFor(d.image) + '-480.webp'" alt="" loading="lazy" decoding="async" width="480" height="600"
                 class="h-full w-full object-cover opacity-80 transition-[opacity,transform] duration-500 group-hover:scale-[1.04] group-hover:opacity-100" />
               <span class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/90 to-transparent"></span>
@@ -120,9 +120,9 @@
               }
               <span class="absolute right-3 bottom-3 left-3 font-punch text-base leading-tight font-extrabold italic uppercase" [class]="accent(d.slug).text">{{ d.tagline }}</span>
             </div>
-            <div class="flex flex-1 flex-col p-3.5 md:p-4">
+            <div class="flex flex-1 flex-col p-5 md:p-6">
               <h3 class="flex items-center gap-2 text-lg font-bold md:text-xl"><span class="size-2.5 rounded-full" [class]="accent(d.slug).dot"></span>{{ d.name }}</h3>
-              <p class="mt-0.5 line-clamp-2 text-sm text-bone/70">{{ d.short }}</p>
+              <p class="mt-0.5 line-clamp-2 text-bone/70">{{ d.short }}</p>
               <p class="mt-auto flex items-baseline justify-between gap-2 pt-3 text-sm">
                 <span class="font-bold text-bone">{{ d.price ? money(d.price) : 'Gratis' }}</span>
                 <span class="text-ash">{{ d.durationMin }} min</span>
@@ -139,13 +139,13 @@
 <!-- ============ How it works: a real sequence, so numbered ============ -->
 @if (on.comoFunciona && cfg.reservas.activo) {
 @defer (on viewport) {
-  <section class="bg-sand py-14 text-char md:py-20" aria-labelledby="how-title">
+  <section class="reveal mt-16 bg-sand py-16 text-char md:mt-24 md:py-20" aria-labelledby="how-title">
     <div class="mx-auto max-w-7xl px-4 md:px-6">
       <h2 id="how-title" class="type-display text-[clamp(2rem,6.5vw,3.5rem)]">Así de simple</h2>
       <ol class="mt-8 grid gap-6 md:grid-cols-3">
         @for (step of steps; track step.title; let i = $index) {
           <li class="flex gap-4 md:flex-col">
-            <span class="type-display grid size-12 shrink-0 place-items-center rounded-full bg-blood-fill text-2xl text-sand">{{ i + 1 }}</span>
+            <span class="type-display grid size-12 shrink-0 place-items-center rounded-full bg-char text-2xl text-sand">{{ i + 1 }}</span>
             <div>
               <p class="text-lg font-bold">{{ step.title }}</p>
               <p class="mt-1 text-char/75">{{ step.body }}</p>
@@ -153,7 +153,7 @@
           </li>
         }
       </ol>
-      <a routerLink="/reservar" class="tape mt-10">Empezar ahora</a>
+      <a routerLink="/reservar" class="mt-10 inline-flex min-h-12 items-center justify-center rounded-full bg-char px-6 font-semibold text-sand transition-colors hover:bg-char/85">Empezar ahora</a>
     </div>
   </section>
 } @placeholder {
@@ -165,10 +165,10 @@
 <!-- ============ Plans ============ -->
 @if (on.planes && cfg.planes.activo) {
 @defer (on viewport) {
-  <section class="py-14 md:py-24" aria-labelledby="plans-title">
+  <section id="planes" class="reveal pt-16 pb-4 md:pt-28" aria-labelledby="plans-title">
     <div class="mx-auto max-w-7xl px-4 md:px-6">
       <div id="plans-title" class="mb-10">
-        <bs-section-title solid="Planes y precios" lead="Paga por clase o ahorra con un plan de 30 días. Sin letra chica." />
+        <bs-section-title solid="Planes y precios" lead="Planes de 30 días, sin letra chica. Compara el precio por clase de un vistazo." />
       </div>
       <bs-plan-list />
     </div>
@@ -182,7 +182,7 @@
 <!-- ============ Location + hours ============ -->
 @if (on.ubicacion) {
 @defer (on viewport) {
-  <section class="pb-14 md:pb-24" aria-labelledby="visit-title">
+  <section class="reveal pt-16 pb-4 md:pt-24" aria-labelledby="visit-title">
     <div class="mx-auto grid max-w-7xl gap-4 px-4 md:grid-cols-2 md:px-6">
       <div class="card p-6 md:p-8">
         <h2 id="visit-title" class="type-display text-[clamp(2rem,6.5vw,3rem)]">Ven a conocernos</h2>
@@ -214,10 +214,10 @@
 <!-- ============ FAQ ============ -->
 @if (on.preguntas) {
 @defer (on viewport) {
-  <section class="pb-14 md:pb-24" aria-labelledby="faq-title">
+  <section class="reveal pt-16 pb-4 md:pt-24" aria-labelledby="faq-title">
     <div class="mx-auto grid max-w-7xl gap-8 px-4 md:px-6 lg:grid-cols-[1fr_1.6fr]">
       <div id="faq-title"><bs-section-title solid="Preguntas frecuentes" lead="¿Te queda alguna duda? Escríbenos y te respondemos el mismo día." /></div>
-      <div class="divide-y divide-steel border-y border-steel">
+      <div class="divide-y divide-bone/10 border-y border-bone/10">
         @for (f of faq; track f.q) {
           <details class="group">
             <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold">
@@ -239,7 +239,7 @@
 <!-- ============ Campaign wall ============ -->
 @if (on.galeria) {
 @defer (on viewport) {
-  <section class="pb-14 md:pb-24" aria-labelledby="wall-title">
+  <section class="reveal pt-16 pb-4 md:pt-24" aria-labelledby="wall-title">
     <div class="mx-auto flex max-w-7xl items-end justify-between gap-6 px-4 md:px-6">
       <h2 id="wall-title" class="type-display text-[clamp(2rem,6.5vw,3.5rem)]">No + excusas</h2>
       <a [href]="gym.instagram" target="_blank" rel="noopener" class="shrink-0 pb-1 text-sm font-semibold text-lime hover:underline">Síguenos en Instagram</a>
@@ -260,13 +260,13 @@
 
 <!-- ============ Closing CTA ============ -->
 @if (on.bannerFinal && cfg.reservas.activo && !auth.isStaff()) {
-  <section class="px-4 pb-16 md:px-6 md:pb-24">
-    <div class="cta-band relative mx-auto flex max-w-7xl flex-col items-start gap-6 overflow-hidden rounded-[1.5rem] bg-blood-fill p-7 text-sand md:flex-row md:items-center md:justify-between md:p-12">
+  <section class="reveal px-4 pt-16 pb-16 md:px-6 md:pt-24 md:pb-24">
+    <div class="cta-band relative mx-auto flex max-w-7xl flex-col items-start gap-6 overflow-hidden rounded-[1.75rem] bg-lime p-7 text-ink md:flex-row md:items-center md:justify-between md:p-12">
       <div>
         <p class="type-display text-[clamp(2.25rem,7vw,4rem)]">Tu primera clase es gratis</p>
-        <p class="mt-2 max-w-[48ch] text-sand/85 md:text-lg">Elige una evaluación o la clase que más te llame. Sin tarjeta y sin crear cuenta.</p>
+        <p class="mt-2 max-w-[48ch] text-ink/80 md:text-lg">Elige 1 a 1 o semi personalizado. Reserva con 24 horas de anticipación, sin tarjeta y sin crear cuenta.</p>
       </div>
-      <a routerLink="/reservar" class="tape tape-lg relative shrink-0">Reservar ahora</a>
+      <a routerLink="/reservar" class="relative inline-flex min-h-14 w-full shrink-0 items-center justify-center rounded-full bg-ink px-8 text-lg font-semibold text-bone transition-colors hover:bg-iron-2 md:w-auto">Reservar ahora</a>
     </div>
   </section>
 }

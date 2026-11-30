@@ -42,7 +42,7 @@ import { Roster as RosterData, StaffApi, StudentHit } from './staff-api';
         </header>
 
         @if (active().length) {
-          <ul class="mt-6 divide-y divide-steel border-y border-steel">
+          <ul class="mt-6 panel divide-y divide-steel">
             @for (b of active(); track b.id) {
               <li class="grid gap-3 py-4 sm:grid-cols-[1fr_auto] sm:items-center">
                 <div class="min-w-0">
@@ -76,7 +76,7 @@ import { Roster as RosterData, StaffApi, StudentHit } from './staff-api';
             <summary class="flex cursor-pointer list-none items-center gap-2 font-semibold text-bone/70">
               <bs-icon name="chevron-right" class="transition-transform group-open:rotate-90" /> Canceladas ({{ cancelled().length }})
             </summary>
-            <ul class="mt-3 divide-y divide-steel border-y border-steel text-sm">
+            <ul class="mt-3 panel divide-y divide-steel text-sm">
               @for (b of cancelled(); track b.id) {
                 <li class="flex flex-wrap items-center justify-between gap-2 py-3">
                   <span class="text-ash">{{ b.name }} · {{ b.email }}</span>
@@ -111,7 +111,7 @@ import { Roster as RosterData, StaffApi, StudentHit } from './staff-api';
             <input class="field" name="q" autocomplete="off" [ngModel]="query()" (ngModelChange)="search($event)" placeholder="Ej: Camila" />
           </label>
           @if (picked(); as p) {
-            <p class="flex items-center justify-between border-2 border-lime p-3 text-sm">
+            <p class="flex items-center justify-between rounded-[var(--radius-field)] border-2 border-lime p-3 text-sm">
               <span><span class="font-semibold">{{ p.fullName }}</span> · {{ p.email }} @if (p.plan) { · <span class="text-lime">{{ p.plan }}</span> }</span>
               <button type="button" class="underline" (click)="picked.set(null)">Cambiar</button>
             </p>

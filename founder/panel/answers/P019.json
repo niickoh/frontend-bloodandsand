@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Cuatro millones y medio más IVA por adelantado a alguien que no conozco, por un software que todavía no existe, es justo el tipo de proyecto que me ha salido caro antes. Hoy pago una mensualidad por un sistema que ya funciona y si falla lo cambio; acá quedo amarrada.",
+  "objection": "¿Qué pasa si en seis semanas no está listo, o si a los cuatro meses se cae Webpay un lunes a las 7 de la mañana y la garantía ya terminó? Además, mis alumnos no van a instalar una app web que no está en la App Store; van a seguir escribiéndome por WhatsApp.",
+  "would_change_my_mind": "Ver la app funcionando en otro gimnasio de Santiago con varias sedes, hablar con ese dueño, y pagar contra entregas por etapas en vez de un monto grande al inicio.",
+  "price_too_cheap": 800000,
+  "price_cheap": 1800000,
+  "price_expensive": 3000000,
+  "price_too_expensive": 4500000
+}

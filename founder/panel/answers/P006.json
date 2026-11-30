@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Hoy pago unos $50.000 al mes en Boxmagic; con $4.500.000 me alcanza para casi 8 años de eso, y encima despues de la garantia tendria que pagar $90.000 al mes de mantencion, que es mas de lo que pago ahora. Me cargan las mensualidades, pero esto me sale mas caro por los dos lados.",
+  "objection": "Si Webpay falla un viernes en la noche y ya pasaron los 3 meses de garantia, ¿quien me responde? Con Boxmagic al menos hay un soporte detras; aqui el codigo es mio pero el problema tambien.",
+  "would_change_my_mind": "Que la mantencion y hosting con soporte real fin de semana quede bajo lo que pago hoy (unos $40.000) y el pago inicial baje a algo como $2.000.000, o que me muestren un gimnasio parecido usandolo hace un año sin caidas.",
+  "price_too_cheap": 800000,
+  "price_cheap": 1500000,
+  "price_expensive": 2500000,
+  "price_too_expensive": 3500000
+}

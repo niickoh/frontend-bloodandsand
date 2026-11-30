@@ -21,8 +21,10 @@ import { ConfigService } from '../core/config/app-config';
         @for (i of [1, 2, 3]; track i) { <div class="h-[26rem] animate-pulse rounded-[var(--radius-card)] bg-iron"></div> }
       </div>
     }
-    <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:items-stretch">
-      @for (p of plans(); track p.id) {
+    @for (g of groups(); track g.name) {
+    @if (g.name) { <h2 class="type-display mt-12 mb-5 text-[clamp(1.5rem,6.5vw,2rem)] first:mt-0">{{ g.name }}</h2> }
+    <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:items-stretch">
+      @for (p of g.plans; track p.id) {
         <li
           class="relative flex flex-col rounded-[var(--radius-card)] p-6"
           [class]="p.featured ? 'border-2 border-blood-fill bg-iron-2 shadow-[0_24px_60px_-24px_rgba(225,29,42,0.55)] md:col-span-2 lg:col-span-1 lg:-my-3 lg:py-9' : 'border border-steel bg-iron'"
@@ -65,11 +67,12 @@ import { ConfigService } from '../core/config/app-config';
         </li>
       }
     </ul>
+    }
 
     @if (catalog.loaded()) {
       <ul class="mt-8 grid gap-3 text-sm text-bone/75 sm:grid-cols-3">
         <li class="flex items-center gap-2.5"><bs-icon name="check" [size]="18" class="text-lime" /> Sin matrícula ni contrato de permanencia</li>
-        <li class="flex items-center gap-2.5"><bs-icon name="check" [size]="18" class="text-lime" /> Primera clase y evaluación gratis</li>
+        <li class="flex items-center gap-2.5"><bs-icon name="check" [size]="18" class="text-lime" /> Pago del mes entre el 30 y el 3 del mes siguiente</li>
         <li class="flex items-center gap-2.5"><bs-icon name="check" [size]="18" class="text-lime" /> Paga con Webpay o Mercado Pago</li>
       </ul>
     }
@@ -85,6 +88,17 @@ export class PlanList {
   protected readonly plans = computed(() =>
     [...this.catalog.plans()].sort((a, b) => Number(a.sellable) - Number(b.sellable) || a.sort - b.sort),
   );
+
+  /** One row per modality (Personalizado, Semi…), in plan order; plans valid for any class get no title. */
+  protected readonly groups = computed(() => {
+    const names = new Map(this.catalog.disciplines().map((d) => [d.id, d.name]));
+    const out = new Map<string, Plan[]>();
+    for (const p of this.plans()) {
+      const name = p.disciplineId === null ? '' : (names.get(p.disciplineId) ?? '');
+      out.set(name, [...(out.get(name) ?? []), p]);
+    }
+    return [...out].map(([name, plans]) => ({ name, plans }));
+  });
 
   protected period(p: Plan) {
     if (!p.sellable) return 'por clase';

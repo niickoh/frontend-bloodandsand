@@ -8,13 +8,13 @@ import { ConfigService } from '../core/config/app-config';
   selector: 'bs-footer',
   imports: [RouterLink, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block border-t border-steel bg-ink pb-24 md:pb-0' },
+  host: { class: 'block border-t border-bone/10 bg-ink pb-24 md:pb-0' },
   template: `
     <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 md:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
       <div>
         <img src="img/logo-on-dark.webp" alt="Blood & Sand" width="510" height="115" loading="lazy" class="logo-dark h-8 w-auto" />
         <img src="img/logo-on-light.webp" alt="Blood & Sand" width="510" height="115" loading="lazy" class="logo-light h-8 w-auto" />
-        <p class="mt-4 max-w-[34ch] text-sm text-bone/70">Box, fuerza y funcional en grupos chicos, con un coach en sala durante toda la clase.</p>
+        <p class="mt-4 max-w-[34ch] text-sm text-bone/70">Entrenamiento personalizado 1 a 1 y semi personalizado en grupos de máximo 3 personas.</p>
         <a [href]="gym.instagram" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-bone hover:text-lime">Instagram</a>
       </div>
       <div class="text-sm">
@@ -23,7 +23,7 @@ import { ConfigService } from '../core/config/app-config';
           @if (cfg.reservas.activo) { <li><a routerLink="/reservar" class="hover:text-lime">Reservar clase</a></li> }
           @if (cfg.horario) { <li><a routerLink="/horario" class="hover:text-lime">Horario semanal</a></li> }
           @if (cfg.planes.activo) { <li><a routerLink="/planes" class="hover:text-lime">Planes y precios</a></li> }
-          @if (cfg.reservas.activo) { <li><a routerLink="/reservar" [queryParams]="{ d: 'evaluacion' }" class="hover:text-lime">Evaluación gratis</a></li> }
+          @if (cfg.reservas.activo) { <li><a routerLink="/reservar" [queryParams]="{ d: 'personalizado' }" class="hover:text-lime">Entrenamiento 1 a 1</a></li> }
         </ul>
       </div>
       <div class="text-sm">

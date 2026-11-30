@@ -1,0 +1,13 @@
+{
+  "id": "P018",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Ya le pagué a un programador por una web que quedó a medias y desapareció; ahora me ofrecen algo más grande y más caro prometiendo 6 semanas. Las cuotas ayudan, pero 500 lucas al mes con IVA para un box chico como el mío es mucha plata para apostarla a alguien que no conozco.",
+  "objection": "Que me pase lo mismo de nuevo: pago cuotas, la app queda a medio camino o se cae después de los 3 meses de garantía y quedo amarrado pagando 12 meses por algo que no funciona.",
+  "would_change_my_mind": "Ver la app funcionando en otro box de Santiago que yo conozca y poder hablar con el dueño, y que las cuotas empiecen recién cuando la app esté entregada y andando.",
+  "price_too_cheap": 800000,
+  "price_cheap": 1500000,
+  "price_expensive": 2500000,
+  "price_too_expensive": 4000000
+}

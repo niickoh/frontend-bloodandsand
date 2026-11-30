@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Son más de 5 millones con IVA, casi dos meses de lo que gano, por algo que hoy resuelvo gratis con WhatsApp, Excel y transferencias. Con mis alumnos no me cambia la vida tanto como para endeudarme 12 meses con 420 mil más IVA.",
+  "objection": "¿Qué pasa si falla Webpay un viernes en la noche o se cae la app? Ustedes son un equipo que no conozco, después de los 3 meses de garantía quedo pagando 90 mil al mes igual, y mis alumnos ya están acostumbrados a reservar por el grupo de WhatsApp.",
+  "would_change_my_mind": "Un plan mensual chico, tipo 50-60 mil al mes sin pago inicial grande, con soporte por WhatsApp incluido, y ver funcionando la app en otro box parecido al mío.",
+  "price_too_cheap": 300000,
+  "price_cheap": 800000,
+  "price_expensive": 1800000,
+  "price_too_expensive": 3000000
+}

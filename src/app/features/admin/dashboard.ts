@@ -114,10 +114,10 @@ const PAD_B = 18;
       <!-- Today -->
       <h2 class="mt-12 mb-3 font-punch text-2xl font-extrabold italic">Clases de hoy</h2>
       @if (today().length) {
-        <ul class="divide-y divide-steel border-y border-steel">
+        <ul class="panel divide-y divide-steel">
           @for (s of today(); track s.id) {
             <li>
-              <a [routerLink]="['/admin/clases', s.id]" class="grid grid-cols-[4.5rem_1fr_auto] items-center gap-3 py-3 hover:bg-iron">
+              <a [routerLink]="['/admin/clases', s.id]" class="grid grid-cols-[4.5rem_1fr_auto] items-center gap-3 py-3 hover:bg-iron-2">
                 <span class="type-display pl-2 text-2xl">{{ s.start }}</span>
                 <span><span class="font-semibold">{{ s.discipline }}</span> <span class="text-sm text-ash">· {{ s.coachName ?? 'sin coach' }}</span></span>
                 @if (s.status === 'cancelled') { <bs-status value="cancelled" /> } @else { <bs-plate-meter [taken]="s.taken" [capacity]="s.capacity" /> }
@@ -132,7 +132,7 @@ const PAD_B = 18;
       <h2 class="mt-12 mb-3 flex items-baseline justify-between font-punch text-2xl font-extrabold italic">
         Últimos pagos <a routerLink="/admin/pagos" class="font-sans text-sm font-semibold text-lime not-italic">Ver todos</a>
       </h2>
-      <ul class="divide-y divide-steel border-y border-steel text-sm">
+      <ul class="panel divide-y divide-steel text-sm">
         @for (o of recent(); track o.id) {
           <li class="flex flex-wrap items-center justify-between gap-2 py-3">
             <span><span class="font-semibold">{{ o.buyerName }}</span> · {{ o.description }}</span>

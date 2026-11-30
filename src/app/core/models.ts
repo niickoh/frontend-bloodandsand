@@ -41,6 +41,8 @@ export interface Plan {
   sellable: boolean;
   active: boolean;
   sort: number;
+  disciplineId: number | null; // only books this modality; null = any class
+  recoverCredit: boolean; // false = a cancelled class is never given back
 }
 
 export interface Template {

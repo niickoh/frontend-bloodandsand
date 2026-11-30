@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Con WhatsApp, Excel y transferencia ya cobro sin pagar comisión y mi administrador lo maneja. Pagar 2,4 millones más IVA y además empezar a perder la comisión de Transbank para cambiar algo que funciona no me cierra este año.",
+  "objection": "Si Webpay se cae un viernes en la noche y los alumnos no pueden pagar ni reservar, el problema es mío, y depender de un soporte por WhatsApp de una empresa chica no me da tanta seguridad como la transferencia de siempre.",
+  "would_change_my_mind": "Hablar con el dueño de Blood & Sand y ver números reales: cuánto subió el cobro a tiempo y cuántas horas de administración se ahorró, más una prueba de un mes sin pagar en mi gimnasio.",
+  "price_too_cheap": 400000,
+  "price_cheap": 900000,
+  "price_expensive": 1600000,
+  "price_too_expensive": 2600000
+}

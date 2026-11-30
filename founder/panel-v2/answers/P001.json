@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Me ofrecen dejar de arrendar, pero igual termino pagando $45.000 al mes por el Plan Cuidado, lo mismo que pago hoy en Boxmagic, y encima $2.400.000. Las cuentas no me dan para cambiar algo que ya funciona en un gimnasio con 300 alumnos.",
+  "objection": "Si no pago el Plan Cuidado, ¿quién me arregla Webpay un sábado? El código y el manual no me sirven de nada si tengo que salir a buscar un desarrollador; al final dependo de una persona igual, y Boxmagic por lo menos es una empresa.",
+  "would_change_my_mind": "Que el Plan Cuidado baje a unos $15.000-20.000 al mes o que venga incluido el primer año completo, y hablar con el dueño de Blood & Sand para ver cuánto se ahorró de verdad en comisiones y si la migración de alumnos salió sin problemas.",
+  "price_too_cheap": 500000,
+  "price_cheap": 1000000,
+  "price_expensive": 1600000,
+  "price_too_expensive": 2400000
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Me gusta que no cobren por alumno, eso me sirve para abrir otra sede, pero $4.500.000 a alguien que no conozco, viéndolo por primera vez, no lo suelto esta semana. Primero quiero ver un gimnasio real usándolo y saber qué pasa si ustedes desaparecen.",
+  "objection": "¿Cuánto me cuesta de verdad cada mes después de la garantía? Los $90.000 'desde' no me dicen nada: quiero saber servidor, dominio, y si con dos sedes y 500 alumnos eso sube. Y si el código es mío pero nadie más lo sabe mantener, igual quedo amarrado a ustedes.",
+  "would_change_my_mind": "Ver la app funcionando en otro gimnasio de Santiago y hablar con el dueño, con un costo mensual fijo por escrito que incluya multi-sede.",
+  "price_too_cheap": 800000,
+  "price_cheap": 2000000,
+  "price_expensive": 4000000,
+  "price_too_expensive": 7000000
+}

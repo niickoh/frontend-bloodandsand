@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Las cuotas me ayudan, pero igual son más de cinco millones más IVA por un proyecto de software que no he visto funcionando en ningún gimnasio. Ya me han vendido cosas caras que después nadie mantiene, y no firmo eso sin comparar tres cotizaciones.",
+  "objection": "Que a los tres meses se acabe la garantía, la app empiece a fallar con 300 alumnos reservando y yo quede amarrado pagando cuotas más la mantención de $90.000 al mes por algo que no funciona.",
+  "would_change_my_mind": "Ver la app funcionando en un gimnasio parecido al mío y hablar con su dueño, y que las cuotas solo empiecen a correr cuando la app esté entregada y operando.",
+  "price_too_cheap": 800000,
+  "price_cheap": 1800000,
+  "price_expensive": 3000000,
+  "price_too_expensive": 4500000
+}

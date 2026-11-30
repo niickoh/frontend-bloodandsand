@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Me gusta no pagar por alumno y quedarme con el código, pero tengo dos sedes y quiero abrir una tercera, y en ninguna parte dice que maneje varias sedes en una sola app; Blood & Sand es un solo box. No firmo 2,4 millones sin saber eso.",
+  "objection": "¿Funciona con varias sedes, con horarios, coaches y reportes separados por sede? Y si Webpay se cae un viernes en la noche, ¿quién responde de verdad, una persona o un WhatsApp que contesta el lunes?",
+  "would_change_my_mind": "Ver una demo con multi-sede funcionando (o que me lo pongan por escrito en el contrato) y hablar con el dueño de Blood & Sand sobre cómo le han respondido cuando falló un pago.",
+  "price_too_cheap": 600000,
+  "price_cheap": 1500000,
+  "price_expensive": 3000000,
+  "price_too_expensive": 4500000
+}
