@@ -41,14 +41,16 @@ const PAGE = 50;
     <p class="mt-4 text-sm text-ash">{{ total() }} {{ total() === 1 ? 'usuario' : 'usuarios' }}</p>
     <ul class="mt-2 panel divide-y divide-steel">
       @for (u of items(); track u.id) {
-        <li>
-          <a [routerLink]="['/admin/usuarios', u.id]" class="grid grid-cols-[1fr_auto] items-center gap-3 px-2 py-3 hover:bg-iron-2 sm:grid-cols-[1fr_8rem_6rem]">
-            <span class="min-w-0">
+        <li class="!px-0">
+          <a [routerLink]="['/admin/usuarios', u.id]" class="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-iron-2">
+            <span class="grid size-10 shrink-0 place-items-center rounded-full bg-iron-2 text-sm font-bold text-lime">{{ initials(u.fullName) }}</span>
+            <span class="min-w-0 flex-1">
               <span class="block truncate font-semibold" [class.text-ash]="!u.active">{{ u.fullName }}</span>
               <span class="block truncate text-sm text-ash">{{ u.email }}{{ u.phone ? ' · ' + u.phone : '' }}</span>
             </span>
-            <span class="text-sm">{{ roleLabel[u.role] }}</span>
-            <span class="hidden sm:block"><bs-status [value]="u.active ? 'active' : 'inactive'" /></span>
+            <span class="shrink-0 rounded-full bg-bone/10 px-2.5 py-1 text-xs font-semibold">{{ roleLabel[u.role] }}</span>
+            @if (!u.active) { <bs-status value="inactive" /> }
+            <bs-icon name="chevron-right" [size]="18" class="shrink-0 text-ash" />
           </a>
         </li>
       } @empty {
@@ -93,6 +95,7 @@ export default class AdminUsers {
   private readonly toast = inject(ToastService);
   private readonly router = inject(Router);
   protected readonly roleLabel = ROLE_LABEL;
+  protected readonly initials = (name: string) => name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   protected readonly PAGE = PAGE;
   protected readonly roles: { id: Role | ''; label: string }[] = [
     { id: '', label: 'Todos' },

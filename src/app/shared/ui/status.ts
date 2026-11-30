@@ -2,33 +2,41 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 
 const LABELS: Record<string, [string, string]> = {
   // bookings
-  pending_payment: ['Esperando pago', 'border-bone/40 text-bone'],
-  confirmed: ['Confirmada', 'border-ok text-ok'],
-  attended: ['Asistió', 'border-bone text-bone'],
-  no_show: ['No vino', 'border-blood text-blood'],
-  cancelled: ['Cancelada', 'border-steel text-ash'],
+  pending_payment: ['Esperando pago', 'warn'],
+  confirmed: ['Confirmada', 'ok'],
+  attended: ['Asistió', 'info'],
+  no_show: ['No vino', 'bad'],
+  cancelled: ['Cancelada', 'off'],
   // orders
-  pending: ['Pendiente', 'border-bone/40 text-bone'],
-  paid: ['Pagada', 'border-ok text-ok'],
-  failed: ['Rechazada', 'border-blood text-blood'],
-  expired: ['Expirada', 'border-steel text-ash'],
-  refunded: ['Reembolsada', 'border-bone text-bone'],
+  pending: ['Pendiente', 'warn'],
+  paid: ['Pagada', 'ok'],
+  failed: ['Rechazada', 'bad'],
+  expired: ['Expirada', 'off'],
+  refunded: ['Reembolsada', 'info'],
   // sessions / users
-  scheduled: ['Programada', 'border-ok text-ok'],
-  active: ['Activa', 'border-ok text-ok'],
-  inactive: ['Inactiva', 'border-steel text-ash'],
+  scheduled: ['Programada', 'ok'],
+  active: ['Activa', 'ok'],
+  inactive: ['Inactiva', 'off'],
 };
 
 @Component({
   selector: 'bs-status',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'inline-block' },
-  template: `<span class="inline-block rounded-full border px-2 py-0.5 text-xs font-semibold whitespace-nowrap" [class]="cls()">{{ label() }}</span>`,
+  // Tinted pill + dot: readable at a glance, and the dot keeps it clear without color vision.
+  template: `<span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap" [class]="TONES[tone()]"><span class="size-1.5 rounded-full bg-current"></span>{{ label() }}</span>`,
 })
 export class Status {
   readonly value = input.required<string>();
   protected readonly label = computed(() => LABELS[this.value()]?.[0] ?? this.value());
-  protected readonly cls = computed(() => LABELS[this.value()]?.[1] ?? 'border-steel text-ash');
+  protected readonly tone = computed(() => LABELS[this.value()]?.[1] ?? 'off');
+  protected readonly TONES: Record<string, string> = {
+    ok: 'bg-ok/15 text-ok',
+    warn: 'bg-blood/10 text-bone',
+    info: 'bg-bone/10 text-bone',
+    bad: 'bg-blood/15 text-blood',
+    off: 'bg-bone/5 text-ash',
+  };
 }
 
 export const PAYMENT_LABEL: Record<string, string> = {

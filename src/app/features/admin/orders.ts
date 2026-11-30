@@ -44,27 +44,35 @@ const PAGE = 50;
     </div>
 
     <p class="mt-4 text-sm text-ash">{{ total() }} {{ total() === 1 ? 'orden' : 'órdenes' }} · {{ money(pageTotal()) }} pagado en esta página</p>
-    <div class="mt-2 panel overflow-x-auto">
-      <table class="w-full min-w-[720px] text-left text-sm">
-        <thead class="text-ash"><tr><th class="py-2 pl-4 font-normal">#</th><th class="font-normal">Detalle</th><th class="font-normal">Comprador</th><th class="font-normal">Medio</th><th class="text-right font-normal">Monto</th><th class="pr-4 pl-4 font-normal">Estado</th></tr></thead>
-        <tbody class="divide-y divide-steel">
-          @for (o of items(); track o.id) {
-            <tr class="cursor-pointer hover:bg-iron-2" (click)="openDetail(o)">
-              <td class="py-2.5 pl-4 text-ash">{{ o.id }}</td>
-              <td><span class="font-semibold">{{ o.description }}</span><br /><span class="text-ash">{{ when(o.createdAt) }}</span></td>
-              <td>
-                @if (o.userId) { <a [routerLink]="['/admin/usuarios', o.userId]" class="hover:text-lime" (click)="$event.stopPropagation()">{{ o.buyerName }}</a> } @else { {{ o.buyerName }} }
-                <br /><span class="text-ash">{{ o.buyerEmail }}</span>
-              </td>
-              <td>{{ provider[o.provider] ?? o.provider }}</td>
-              <td class="text-right font-semibold">{{ money(o.amount) }}</td>
-              <td class="pr-4 pl-4"><bs-status [value]="o.status" /></td>
-            </tr>
-          } @empty {
-            <tr><td colspan="6" class="py-6 pl-4 text-bone/70">{{ loading() ? 'Cargando…' : 'No hay pagos con estos filtros.' }}</td></tr>
-          }
-        </tbody>
-      </table>
+    <!-- Card per order on phones (tap to see detail); aligned columns from lg up -->
+    <div class="mt-2 panel">
+      <div class="hidden grid-cols-[1.5fr_1.3fr_7rem_7rem_8rem] gap-4 border-b border-steel bg-iron-2/60 px-4 py-2.5 text-xs font-semibold tracking-wide text-ash uppercase lg:grid">
+        <span>Detalle</span><span>Comprador</span><span>Medio</span><span class="text-right">Monto</span><span>Estado</span>
+      </div>
+      <ul class="divide-y divide-steel">
+        @for (o of items(); track o.id) {
+          <li>
+            <button type="button" class="grid w-full grid-cols-[1fr_auto] gap-x-4 gap-y-2 px-4 py-3.5 text-left transition-colors hover:bg-iron-2 lg:grid-cols-[1.5fr_1.3fr_7rem_7rem_8rem] lg:items-center" (click)="openDetail(o)">
+              <span class="min-w-0">
+                <span class="block font-semibold">{{ o.description }}</span>
+                <span class="block text-sm text-ash">#{{ o.id }} · {{ when(o.createdAt) }}</span>
+              </span>
+              <span class="text-right text-lg font-bold lg:hidden">{{ money(o.amount) }}</span>
+              <span class="col-span-2 min-w-0 lg:col-span-1">
+                <span class="block truncate">{{ o.buyerName }}</span>
+                <span class="block truncate text-sm text-ash">{{ o.buyerEmail }}</span>
+              </span>
+              <span class="flex items-center gap-2 text-sm text-ash lg:contents">
+                <span class="lg:text-bone">{{ provider[o.provider] ?? o.provider }}</span>
+                <span class="hidden text-right font-semibold text-bone lg:block">{{ money(o.amount) }}</span>
+                <span class="ml-auto lg:ml-0"><bs-status [value]="o.status" /></span>
+              </span>
+            </button>
+          </li>
+        } @empty {
+          <li class="px-4 py-8 text-center text-bone/70">{{ loading() ? 'Cargando…' : 'No hay pagos con estos filtros.' }}</li>
+        }
+      </ul>
     </div>
     @if (total() > PAGE) {
       <div class="mt-4 flex items-center gap-3">
@@ -81,7 +89,7 @@ const PAGE = 50;
           <dt class="text-ash">Monto</dt><dd class="font-semibold">{{ money(o.amount) }}</dd>
           <dt class="text-ash">Estado</dt><dd><bs-status [value]="o.status" /></dd>
           <dt class="text-ash">Medio</dt><dd>{{ provider[o.provider] ?? o.provider }}</dd>
-          <dt class="text-ash">Comprador</dt><dd>{{ o.buyerName }} · {{ o.buyerEmail }} · {{ o.buyerPhone }}</dd>
+          <dt class="text-ash">Comprador</dt><dd>@if (o.userId) { <a [routerLink]="['/admin/usuarios', o.userId]" class="font-semibold text-lime underline-offset-4 hover:underline">{{ o.buyerName }}</a> } @else { {{ o.buyerName }} } · {{ o.buyerEmail }} · {{ o.buyerPhone }}</dd>
           <dt class="text-ash">Creada</dt><dd>{{ when(o.createdAt) }}</dd>
           @if (o.paidAt) { <dt class="text-ash">Pagada</dt><dd>{{ when(o.paidAt) }}</dd> }
           @if (o.bookingCode) { <dt class="text-ash">Reserva</dt><dd class="font-semibold">{{ o.bookingCode }}</dd> }

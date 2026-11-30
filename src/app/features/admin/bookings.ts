@@ -42,38 +42,41 @@ const PAGE = 50;
     </div>
 
     <p class="mt-4 text-sm text-ash">{{ total() }} {{ total() === 1 ? 'reserva' : 'reservas' }}</p>
-    <div class="mt-2 panel overflow-x-auto">
-      <table class="w-full min-w-[760px] text-left text-sm">
-        <thead class="text-ash">
-          <tr><th class="py-2 pl-4 font-normal">Clase</th><th class="font-normal">Persona</th><th class="font-normal">Pago</th><th class="font-normal">Código</th><th class="pr-4 font-normal">Estado</th></tr>
-        </thead>
-        <tbody class="divide-y divide-steel">
-          @for (b of items(); track b.id) {
-            <tr class="hover:bg-iron-2">
-              <td class="py-2.5 pl-4">
-                <a [routerLink]="['/admin/clases', b.sessionId]" class="hover:text-lime"><span class="font-semibold">{{ b.discipline }} {{ b.start }}</span><br /><span class="text-ash">{{ longDate(b.date) }}</span></a>
-              </td>
-              <td>
-                @if (b.userId) { <a [routerLink]="['/admin/usuarios', b.userId]" class="font-semibold hover:text-lime">{{ b.name }}</a> } @else { <span class="font-semibold">{{ b.name }}</span> <span class="text-xs text-ash">invitado</span> }
-                <br /><span class="text-ash">{{ b.email }}</span>
-              </td>
-              <td>{{ payLabel(b) }}</td>
-              <td class="font-punch text-base font-bold italic">{{ b.code }}</td>
-              <td class="pr-4">
-                <select class="rounded-full border border-steel bg-iron px-3 py-1 text-sm" [ngModel]="b.status" (ngModelChange)="setStatus(b, $event)" [attr.aria-label]="'Estado de la reserva ' + b.code" [disabled]="b.status === 'pending_payment'">
-                  @if (b.status === 'pending_payment') { <option value="pending_payment">Esperando pago</option> }
-                  <option value="confirmed">Confirmada</option>
-                  <option value="attended">Asistió</option>
-                  <option value="no_show">No vino</option>
-                  <option value="cancelled">Cancelada</option>
-                </select>
-              </td>
-            </tr>
-          } @empty {
-            <tr><td colspan="5" class="py-6 pl-4 text-bone/70">{{ loading() ? 'Cargando…' : 'No hay reservas con estos filtros.' }}</td></tr>
-          }
-        </tbody>
-      </table>
+    <!-- Card per booking on phones; aligned columns from lg up (header row only there) -->
+    <div class="mt-2 panel">
+      <div class="hidden grid-cols-[1.2fr_1.4fr_8rem_7rem_10rem] gap-4 border-b border-steel bg-iron-2/60 px-4 py-2.5 text-xs font-semibold tracking-wide text-ash uppercase lg:grid">
+        <span>Clase</span><span>Persona</span><span>Pago</span><span>Código</span><span>Estado</span>
+      </div>
+      <ul class="divide-y divide-steel">
+        @for (b of items(); track b.id) {
+          <li class="grid gap-x-4 gap-y-2 px-4 py-3.5 transition-colors hover:bg-iron-2 lg:grid-cols-[1.2fr_1.4fr_8rem_7rem_10rem] lg:items-center">
+            <a [routerLink]="['/admin/clases', b.sessionId]" class="min-w-0 hover:text-lime">
+              <span class="block font-semibold">{{ b.discipline }} · {{ b.start }}</span>
+              <span class="block text-sm text-ash capitalize">{{ longDate(b.date) }}</span>
+            </a>
+            <div class="min-w-0">
+              @if (b.userId) { <a [routerLink]="['/admin/usuarios', b.userId]" class="font-semibold hover:text-lime">{{ b.name }}</a> } @else { <span class="font-semibold">{{ b.name }}</span> <span class="rounded-full bg-bone/10 px-2 py-0.5 text-xs text-ash">invitado</span> }
+              <span class="block truncate text-sm text-ash">{{ b.email }}</span>
+            </div>
+            <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm lg:contents">
+              <span><span class="text-ash lg:hidden">Pago: </span>{{ payLabel(b) }}</span>
+              <span class="font-mono text-sm font-semibold tracking-wide"><span class="font-sans font-normal text-ash lg:hidden">Código: </span>{{ b.code }}</span>
+            </p>
+            <label class="flex items-center gap-2">
+              <span class="text-sm text-ash lg:hidden">Estado</span>
+              <select class="min-h-10 flex-1 rounded-full border-0 px-3.5 text-sm font-semibold lg:flex-none [&>option]:bg-iron [&>option]:text-bone" [class]="statusTone[b.status]" [ngModel]="b.status" (ngModelChange)="setStatus(b, $event)" [attr.aria-label]="'Estado de la reserva ' + b.code" [disabled]="b.status === 'pending_payment'">
+                @if (b.status === 'pending_payment') { <option value="pending_payment">Esperando pago</option> }
+                <option value="confirmed">Confirmada</option>
+                <option value="attended">Asistió</option>
+                <option value="no_show">No vino</option>
+                <option value="cancelled">Cancelada</option>
+              </select>
+            </label>
+          </li>
+        } @empty {
+          <li class="px-4 py-8 text-center text-bone/70">{{ loading() ? 'Cargando…' : 'No hay reservas con estos filtros.' }}</li>
+        }
+      </ul>
     </div>
     @if (total() > PAGE) {
       <div class="mt-4 flex items-center gap-3">
@@ -90,6 +93,14 @@ export default class AdminBookings {
   private readonly toast = inject(ToastService);
   protected readonly PAGE = PAGE;
   protected readonly longDate = longDate;
+  /** Status select tinted like the status chips, so the column reads at a glance. */
+  protected readonly statusTone: Record<string, string> = {
+    pending_payment: 'bg-blood/10 text-bone',
+    confirmed: 'bg-ok/15 text-ok',
+    attended: 'bg-bone/10 text-bone',
+    no_show: 'bg-blood/15 text-blood',
+    cancelled: 'bg-bone/5 text-ash',
+  };
 
   protected readonly q = signal('');
   protected readonly debounced = signal('');

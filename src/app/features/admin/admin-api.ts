@@ -59,7 +59,7 @@ export class AdminApi {
   // catalog
   disciplines = () => this.api.get<Discipline[]>('/admin/disciplines');
   saveDiscipline = (d: Partial<Discipline>) => (d.id ? this.api.put<Discipline>(`/admin/disciplines/${d.id}`, d) : this.api.post<Discipline>('/admin/disciplines', d));
-  deleteDiscipline = (id: number) => this.api.delete<void>(`/admin/disciplines/${id}`);
+  deleteDiscipline = (id: number) => this.api.delete<{ archived: boolean }>(`/admin/disciplines/${id}`);
   plans = () => this.api.get<Plan[]>('/admin/plans');
   savePlan = (p: Partial<Plan>) => (p.id ? this.api.put<Plan>(`/admin/plans/${p.id}`, p) : this.api.post<Plan>('/admin/plans', p));
   deletePlan = (id: number) => this.api.delete<void>(`/admin/plans/${id}`);
@@ -70,7 +70,7 @@ export class AdminApi {
   updateTemplate = (id: number, t: TemplateInput) => this.api.put<{ template: Template; keptWithBookings: number }>(`/admin/templates/${id}`, t);
   deleteTemplate = (id: number) => this.api.delete<{ keptWithBookings: number }>(`/admin/templates/${id}`);
   generate = () => this.api.post<{ created: number }>('/admin/sessions/generate');
-  sessions = (from: string, to: string, coach?: number) => this.api.get<Session[]>('/admin/sessions', { from, to, coach });
+  sessions = (from: string, to: string, coach?: number, discipline?: string) => this.api.get<Session[]>('/admin/sessions', { from, to, coach, discipline });
   createSession = (s: { disciplineId: number; coachId: number | null; date: string; start: string; capacity: number; note: string }) =>
     this.api.post<Session>('/admin/sessions', s);
   updateSession = (id: number, p: { coachId?: number; date?: string; start?: string; capacity?: number; note?: string }) =>
