@@ -34,7 +34,7 @@ jobs:
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASS }}
           protocol: ftps
-          por1
+          port: 21
           local-dir: dist/blood-and-sand/browser/
           server-dir: /bloodandsand.sportspherecenter.com/
           dangerous-clean-slate: false
