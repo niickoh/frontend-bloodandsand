@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { ToastService } from '../core/services/toast.service';
 import { AuthService } from '../core/auth/auth.service';
 import { BookingStore } from '../core/services/booking.store';
 import { ThemeService } from '../core/services/theme.service';
@@ -68,7 +69,13 @@ import { Icon } from '../shared/ui/icon';
           </a>
         }
         @if (!auth.isStaff() && cfg.reservas.activo) {
-          <a routerLink="/reservar" class="tape tape-sm">Reservar clase</a>
+          <a routerLink="/reservar" class="tape tape-sm" (click)="store.restartFlow.update((n) => n + 1)">Reservar<span class="hidden sm:inline">&nbsp;clase</span></a>
+        }
+        @if (auth.loggedIn()) {
+          <!-- Same pill as "Reservar clase"; outlined when both show, so booking stays the main action -->
+          <button type="button" [class]="auth.isStaff() ? 'tape tape-sm' : 'tape-ghost tape-sm'" (click)="logout()">
+            <bs-icon name="logout" [size]="18" /> Salir
+          </button>
         }
       </div>
     </div>
@@ -81,6 +88,14 @@ export class Header {
   protected readonly store = inject(BookingStore);
   protected readonly theme = inject(ThemeService);
   protected readonly cfg = inject(ConfigService).value;
+  private readonly router = inject(Router);
+  private readonly toast = inject(ToastService);
+
+  protected async logout() {
+    await this.auth.logout();
+    this.toast.info('Sesión cerrada');
+    await this.router.navigate(['/']);
+  }
 
   protected readonly initials = computed(() =>
     (this.auth.user()?.fullName ?? '')

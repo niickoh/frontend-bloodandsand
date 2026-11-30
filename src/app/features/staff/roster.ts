@@ -135,7 +135,6 @@ import { Roster as RosterData, StaffApi, StudentHit } from './staff-api';
           <select class="field" name="payment" [(ngModel)]="addPayment">
             <option value="staff">Pagó en recepción / cortesía</option>
             @if (addMode() === 'student') { <option value="plan">Descontar de su plan</option> }
-            <option value="free">Clase gratis</option>
           </select>
           <bs-field-error [error]="addForm.error('payment')" />
         </label>

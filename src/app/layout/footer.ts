@@ -39,10 +39,6 @@ import { ConfigService } from '../core/config/app-config';
         <ul class="space-y-2 text-bone/70">
           <li class="flex gap-2"><bs-icon name="pin" [size]="16" class="mt-1" /> {{ gym.address }}</li>
           <li><a class="hover:text-lime" [href]="'tel:' + gym.phone.replaceAll(' ', '')">{{ gym.phone }}</a></li>
-          <li><a class="hover:text-lime" [href]="'mailto:' + gym.email">{{ gym.email }}</a></li>
-          @for (h of gym.hours; track h.days) {
-            <li>{{ h.days }}: {{ h.time }}</li>
-          }
         </ul>
       </div>
     </div>

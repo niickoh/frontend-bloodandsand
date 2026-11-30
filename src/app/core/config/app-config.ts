@@ -49,7 +49,7 @@ export const DEFAULT_CONFIG: AppConfig = {
   api: { url: '' },
   mantenimiento: { activo: false, mensaje: 'Estamos haciendo mejoras en la página. Vuelve en unos minutos.' },
   tema: { modoClaro: true, porDefecto: 'sistema' },
-  barraOferta: { activo: true, texto: 'Tu primera clase es gratis. Reserva en 30 segundos, sin crear cuenta.' },
+  barraOferta: { activo: true, texto: 'Entrenamiento 1 a 1 o en grupos de máximo 3. Reserva con 24 horas de anticipación.' },
   cuentas: { registro: true, reservaSinCuenta: true },
   reservas: { activo: true, cancelar: true, agregarCalendario: true },
   horario: true,

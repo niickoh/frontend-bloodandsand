@@ -119,7 +119,7 @@
     content: ' ';
   }
 
-  /* Primary action: pill, like the "Primera clase gratis" badge on the posters */
+  /* Primary action: pill, like the badges on the posters */
   .tape {
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-lime px-6 text-base font-semibold text-ink normal-case not-italic transition-[background-color,transform] duration-150 select-none;
   }

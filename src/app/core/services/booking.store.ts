@@ -6,6 +6,8 @@ import { addDays, toIso } from '../utils/date';
 import { persistedSignal } from './storage';
 
 export const BOOKING_WINDOW_DAYS = 14;
+/** Business rule (backend BOOKING_MIN_LEAD): classes are booked at least 24 h ahead. */
+export const BOOKING_MIN_LEAD_MS = 24 * 3600_000;
 
 /** Sessions with availability, the member's bookings and plan. Backed by the Go API. */
 @Injectable({ providedIn: 'root' })
@@ -20,6 +22,8 @@ export class BookingStore {
   readonly membershipHistory = signal<Membership[]>([]);
   /** Last contact used by a guest, so the form is prefilled next time. */
   readonly guestContact = persistedSignal<Contact>('contact', { name: '', email: '', phone: '' });
+  /** Bumped by the "Reservar" buttons: tapping them while already booking starts over at step 1. */
+  readonly restartFlow = signal(0);
 
   readonly days = computed(() => {
     const today = new Date();
@@ -78,8 +82,9 @@ export class BookingStore {
     return this.sessions().filter((s) => s.date === isoDate && (slug === 'todas' || s.slug === slug));
   }
 
+  /** Seats people can still book that day: counts only classes outside the 24 h lead. */
   availability(isoDate: string, slug: string): 'libre' | 'pocos' | 'nada' {
-    const now = Date.now();
+    const now = Date.now() + BOOKING_MIN_LEAD_MS;
     const open = this.sessionsFor(isoDate, slug).filter((s) => new Date(s.startsAt).getTime() > now && s.taken < s.capacity);
     if (!open.length) return 'nada';
     const left = open.reduce((n, s) => n + (s.capacity - s.taken), 0);

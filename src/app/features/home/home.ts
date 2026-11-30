@@ -32,18 +32,16 @@ export default class Home {
   protected readonly sessionsLoaded = this.store.sessionsLoaded;
 
   protected readonly guarantees: { icon: IconName; text: string }[] = [
-    { icon: 'bolt', text: 'Primera clase gratis' },
+    { icon: 'bolt', text: 'Evaluación física y antropométrica' },
     { icon: 'tag', text: 'Sin matrícula ni permanencia' },
     { icon: 'users', text: '1 a 1 o máximo 3 por clase' },
     { icon: 'clock', text: 'Cancela hasta 3 h antes' },
   ];
 
   protected readonly posters = [
-    { src: 'img/p-nivel.webp', alt: 'Afiche: Entrena a tu nivel. Agenda tu evaluación gratis.' },
     { src: 'img/p-box.webp', alt: 'Afiche: Clases de box. Despierta tu guerrero.' },
     { src: 'img/p-fuerte.webp', alt: 'Afiche: Más fuerte que ayer.' },
     { src: 'img/p-disciplina.webp', alt: 'Afiche: Disciplina o nada. No más excusas.' },
-    { src: 'img/p-version.webp', alt: 'Afiche: Empieza tu mejor versión. Primera clase gratis.' },
     { src: 'img/p-imparable.webp', alt: 'Afiche: Elige ser imparable.' },
   ];
 
@@ -55,7 +53,7 @@ export default class Home {
 
   protected readonly steps = [
     { title: 'Elige clase y hora', body: 'Elige 1 a 1 o semi personalizado. Las clases se reservan con al menos 24 horas de anticipación.' },
-    { title: 'Deja tus datos', body: 'Nombre, correo y teléfono. Sin crear cuenta para tu primera clase.' },
+    { title: 'Deja tus datos', body: 'Nombre, correo y teléfono. Pagas con Webpay o Mercado Pago, o usas las clases de tu plan.' },
     { title: 'Llega y entrena', body: 'Te avisamos 2 horas antes. Si no puedes, cancelas desde la app.' },
   ];
 

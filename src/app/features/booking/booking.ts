@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, linkedSignal, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, linkedSignal, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { toApiError } from '../../core/api/api-error';
-import { BookingStore } from '../../core/services/booking.store';
+import { BOOKING_MIN_LEAD_MS, BookingStore } from '../../core/services/booking.store';
 import { CatalogStore } from '../../core/services/catalog.store';
 import { NotificationService } from '../../core/services/notification.service';
 import { PaymentService } from '../../core/services/payment.service';
@@ -65,7 +65,7 @@ export default class BookingPage {
   protected readonly selected = computed(() => this.store.sessions().find((x) => x.id === this.selectedId()) ?? null);
   protected readonly isPast = (startsAt: string) => new Date(startsAt).getTime() < Date.now();
   /** Business rule (backend BOOKING_MIN_LEAD): classes are booked at least 24 h ahead. */
-  protected readonly tooSoon = (startsAt: string) => new Date(startsAt).getTime() < Date.now() + 24 * 3600_000;
+  protected readonly tooSoon = (startsAt: string) => new Date(startsAt).getTime() < Date.now() + BOOKING_MIN_LEAD_MS;
 
   protected readonly step = signal<Step>(1);
   protected readonly busy = signal(false);
@@ -91,6 +91,15 @@ export default class BookingPage {
       this.name.set(c.name);
       this.email.set(c.email);
       this.phone.set(c.phone);
+    });
+    // Only taps made while this page is open restart the flow (not the count from earlier visits).
+    let seen = this.store.restartFlow();
+    effect(() => {
+      const n = this.store.restartFlow();
+      if (n !== seen) {
+        seen = n;
+        untracked(() => this.restart());
+      }
     });
   }
 

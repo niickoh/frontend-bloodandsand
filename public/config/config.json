@@ -1,7 +1,7 @@
 {
   "version": "1",
   "api": {
-    "url": "http://localhost:8088/api/"
+    "url": "https://api-bloodandsand.sportspherecenter.com/api/"
   },
   "mantenimiento": {
     "activo": false,
@@ -13,7 +13,7 @@
   },
   "barraOferta": {
     "activo": true,
-    "texto": "Tu primera clase es gratis. Reserva en 30 segundos, sin crear cuenta."
+    "texto": "Entrenamiento 1 a 1 o en grupos de máximo 3. Reserva con 24 horas de anticipación."
   },
   "cuentas": {
     "registro": true,
@@ -52,7 +52,7 @@
     "resumen": true,
     "clases": true,
     "reservas": true,
-    "horario": true,
+    "horario": false,
     "usuarios": true,
     "pagos": true,
     "catalogo": true,

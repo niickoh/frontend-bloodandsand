@@ -24,11 +24,11 @@
       <span class="rise type-display block text-bone [animation-delay:220ms]">a tu nivel</span>
     </h1>
     <p class="rise mt-5 max-w-[40ch] text-lg text-bone/80 [animation-delay:340ms] md:text-xl">
-      1 a 1 o en grupos de máximo 3 personas, con evaluación física y antropométrica. Tu primera clase es gratis.
+      1 a 1 o en grupos de máximo 3 personas, con evaluación física y antropométrica para tu objetivo.
     </p>
     <div class="rise mt-7 flex flex-col gap-3 [animation-delay:460ms] sm:flex-row">
       @if (cfg.reservas.activo) {
-        <a routerLink="/reservar" [queryParams]="{ d: 'personalizado' }" class="tape tape-lg">Reservar clase gratis</a>
+        <a routerLink="/reservar" [queryParams]="{ d: 'personalizado' }" class="tape tape-lg">Reservar clase</a>
       }
       @if (cfg.planes.activo) {
         <a routerLink="/planes" [class]="cfg.reservas.activo ? 'tape-ghost tape-lg' : 'tape tape-lg'">Ver planes y precios</a>
@@ -115,9 +115,6 @@
               <img [src]="'img/' + imageFor(d.image) + '-480.webp'" alt="" loading="lazy" decoding="async" width="480" height="600"
                 class="h-full w-full object-cover opacity-80 transition-[opacity,transform] duration-500 group-hover:scale-[1.04] group-hover:opacity-100" />
               <span class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/90 to-transparent"></span>
-              @if (!d.price) {
-                <span class="absolute top-3 left-3 rounded-full bg-lime px-2.5 py-1 text-xs font-bold text-ink">Gratis</span>
-              }
               <span class="absolute right-3 bottom-3 left-3 font-punch text-base leading-tight font-extrabold italic uppercase" [class]="accent(d.slug).text">{{ d.tagline }}</span>
             </div>
             <div class="flex flex-1 flex-col p-5 md:p-6">
@@ -179,34 +176,25 @@
 
 }
 
-<!-- ============ Location + hours ============ -->
+<!-- ============ Location ============ -->
 @if (on.ubicacion) {
 @defer (on viewport) {
   <section class="reveal pt-16 pb-4 md:pt-24" aria-labelledby="visit-title">
-    <div class="mx-auto grid max-w-7xl gap-4 px-4 md:grid-cols-2 md:px-6">
-      <div class="card p-6 md:p-8">
+    <div class="mx-auto max-w-7xl px-4 md:px-6">
+      <div class="card p-6 md:flex md:items-end md:justify-between md:gap-8 md:p-8">
+        <div>
         <h2 id="visit-title" class="type-display text-[clamp(2rem,6.5vw,3rem)]">Ven a conocernos</h2>
         <p class="mt-3 flex items-start gap-2.5 text-lg"><bs-icon name="pin" class="mt-1 text-lime" /> {{ gym.address }}</p>
-        <div class="mt-6 flex flex-wrap gap-3">
+        </div>
+        <div class="mt-6 flex shrink-0 flex-wrap gap-3 md:mt-0">
           <a [href]="gym.mapsUrl" target="_blank" rel="noopener" class="tape">Cómo llegar</a>
           <a [href]="'tel:' + gym.phone.replaceAll(' ', '')" class="tape-ghost">Llamar</a>
         </div>
       </div>
-      <div class="card p-6 md:p-8">
-        <h3 class="text-xl font-bold">Horario de atención</h3>
-        <dl class="mt-4 divide-y divide-steel">
-          @for (h of gym.hours; track h.days) {
-            <div class="flex items-baseline justify-between gap-4 py-3">
-              <dt class="text-bone/80">{{ h.days }}</dt>
-              <dd class="font-semibold" [class.text-ash]="h.time === 'Cerrado'">{{ h.time }}</dd>
-            </div>
-          }
-        </dl>
-      </div>
     </div>
   </section>
 } @placeholder {
-  <div class="h-[420px]"></div>
+  <div class="h-[260px]"></div>
 }
 
 }
@@ -263,8 +251,8 @@
   <section class="reveal px-4 pt-16 pb-16 md:px-6 md:pt-24 md:pb-24">
     <div class="cta-band relative mx-auto flex max-w-7xl flex-col items-start gap-6 overflow-hidden rounded-[1.75rem] bg-lime p-7 text-ink md:flex-row md:items-center md:justify-between md:p-12">
       <div>
-        <p class="type-display text-[clamp(2.25rem,7vw,4rem)]">Tu primera clase es gratis</p>
-        <p class="mt-2 max-w-[48ch] text-ink/80 md:text-lg">Elige 1 a 1 o semi personalizado. Reserva con 24 horas de anticipación, sin tarjeta y sin crear cuenta.</p>
+        <p class="type-display text-[clamp(2.25rem,7vw,4rem)]">Entrena a tu nivel</p>
+        <p class="mt-2 max-w-[48ch] text-ink/80 md:text-lg">Elige 1 a 1 o semi personalizado y reserva con 24 horas de anticipación. Pagas con Webpay o Mercado Pago, o usas tu plan.</p>
       </div>
       <a routerLink="/reservar" class="relative inline-flex min-h-14 w-full shrink-0 items-center justify-center rounded-full bg-ink px-8 text-lg font-semibold text-bone transition-colors hover:bg-iron-2 md:w-auto">Reservar ahora</a>
     </div>

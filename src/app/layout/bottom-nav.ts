@@ -31,6 +31,7 @@ interface Tab {
           class="relative flex min-h-16 flex-col items-center justify-center gap-1 text-[0.7rem] font-semibold"
           [class]="rla.isActive ? 'text-lime' : 'text-bone/60'"
           [attr.aria-current]="rla.isActive ? 'page' : null"
+          (click)="t.to === '/reservar' && store.restartFlow.update((n) => n + 1)"
         >
           @if (t.primary) {
             <span class="-mt-6 grid size-14 place-items-center rounded-full bg-lime text-ink shadow-[0_0_0_4px_var(--color-ink)]">
@@ -51,7 +52,7 @@ interface Tab {
   `,
 })
 export class BottomNav {
-  private readonly store = inject(BookingStore);
+  protected readonly store = inject(BookingStore);
   private readonly auth = inject(AuthService);
   private readonly cfg = inject(ConfigService).value;
   protected readonly count = computed(() => this.store.upcoming().length);

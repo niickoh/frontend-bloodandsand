@@ -20,7 +20,7 @@ const AUDIENCE = { all: 'Todos', students: 'Alumnos e invitados', coaches: 'Coac
         <label><span class="field-label">Título</span><input class="field" name="title" maxlength="60" [(ngModel)]="draft.title" placeholder="Nueva clase de Box Kids" /><bs-field-error [error]="form.error('title')" /></label>
         <label>
           <span class="field-label">Mensaje</span>
-          <textarea class="field min-h-24" name="body" maxlength="200" [(ngModel)]="draft.body" placeholder="Desde el lunes, sábados 10:00. Primera clase gratis."></textarea>
+          <textarea class="field min-h-24" name="body" maxlength="200" [(ngModel)]="draft.body" placeholder="Desde el lunes, nuevo horario los sábados a las 10:00."></textarea>
           <span class="mt-1 block text-right text-xs text-ash">{{ draft.body.length }}/200</span>
           <bs-field-error [error]="form.error('body')" />
         </label>

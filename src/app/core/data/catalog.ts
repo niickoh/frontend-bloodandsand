@@ -4,15 +4,9 @@ export const GYM = {
   name: 'Blood & Sand',
   address: 'El Bosque Central 115, Las Condes, Región Metropolitana, Chile',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=El+Bosque+Central+115,+Las+Condes,+Chile',
-  email: 'hola@bloodandsand.cl',
-  phone: '+56 9 1234 5678',
+  phone: '+56 9 8760 6829',
   instagram: 'https://www.instagram.com/',
   timezone: 'America/Santiago',
-  hours: [
-    { days: 'Lunes a viernes', time: '06:30 – 22:00' },
-    { days: 'Sábado', time: '09:00 – 14:00' },
-    { days: 'Domingo y festivos', time: 'Cerrado' },
-  ],
 };
 
 /** Photos available in public/img; disciplines reference them by `image`. */
