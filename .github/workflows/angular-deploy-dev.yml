@@ -1,4 +1,4 @@
-name: Angular Deploy (with retries)
+name: Angular Deploy BloodAndSand (with retries)
 
 on:
   push:
