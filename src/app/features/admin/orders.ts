@@ -1,3 +1,4 @@
+import { confirmDialog } from '../../shared/ui/confirm';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, linkedSignal, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -177,7 +178,7 @@ export default class AdminOrders {
   }
 
   protected async refund(o: Order) {
-    if (!confirm(`¿Reembolsar ${money(o.amount)} a ${o.buyerName}?`)) return;
+    if (!(await confirmDialog(`¿Reembolsar ${money(o.amount)} a ${o.buyerName}?`))) return;
     const r = await this.refundForm.run(() => this.admin.refund(o.id, this.note));
     if (r) {
       this.detail.set(null);

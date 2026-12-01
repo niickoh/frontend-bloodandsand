@@ -1,3 +1,4 @@
+import { confirmDialog } from '../../shared/ui/confirm';
 import { ChangeDetectionStrategy, Component, inject, input, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -242,7 +243,7 @@ export default class AdminUserDetail implements OnInit {
 
   protected async remove() {
     const u = this.user()!;
-    if (!confirm(`¿Eliminar a ${u.fullName}? Sus reservas y pagos quedan en el historial sin cuenta asociada. Si solo quieres bloquear el acceso, desactívala.`)) return;
+    if (!(await confirmDialog(`¿Eliminar a ${u.fullName}? Sus reservas y pagos quedan en el historial sin cuenta asociada. Si solo quieres bloquear el acceso, desactívala.`))) return;
     try {
       await this.admin.deleteUser(u.id);
       this.toast.ok('Usuario eliminado');
@@ -290,7 +291,7 @@ export default class AdminUserDetail implements OnInit {
 
   protected async cancelMembership() {
     const m = this.adjusting()!;
-    if (!confirm(`¿Cancelar el plan ${m.planName}? No genera reembolso; para devolver el dinero usa Pagos.`)) return;
+    if (!(await confirmDialog(`¿Cancelar el plan ${m.planName}? No genera reembolso; para devolver el dinero usa Pagos.`))) return;
     const r = await this.mForm.run(() => this.admin.adjustMembership(m.id, { status: 'cancelled' }));
     if (r) {
       this.modal.set(null);

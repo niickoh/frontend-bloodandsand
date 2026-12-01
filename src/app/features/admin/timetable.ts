@@ -1,3 +1,4 @@
+import { confirmDialog } from '../../shared/ui/confirm';
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { toApiError } from '../../core/api/api-error';
@@ -144,7 +145,7 @@ export default class AdminTimetable implements OnInit {
 
   protected async remove() {
     const t = this.editing();
-    if (!t || !confirm(`¿Eliminar ${t.discipline} de los ${DAYS[t.weekday - 1].toLowerCase()} a las ${t.startTime}?`)) return;
+    if (!t || !(await confirmDialog(`¿Eliminar ${t.discipline} de los ${DAYS[t.weekday - 1].toLowerCase()} a las ${t.startTime}?`))) return;
     try {
       const r = await this.admin.deleteTemplate(t.id);
       this.open.set(false);

@@ -1,3 +1,4 @@
+import { confirmDialog } from '../../shared/ui/confirm';
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -210,7 +211,7 @@ export default class AdminCatalog implements OnInit {
   }
 
   protected async deleteDiscipline(ask = true) {
-    if (ask && !confirm(`¿Eliminar ${this.dDraft.name}? Se borra su horario semanal; el historial de clases y reservas se conserva.`)) return;
+    if (ask && !(await confirmDialog(`¿Eliminar ${this.dDraft.name}? Se borra su horario semanal; el historial de clases y reservas se conserva.`))) return;
     try {
       const r = await this.admin.deleteDiscipline(this.dDraft.id!);
       this.blocking.set([]);
@@ -231,7 +232,7 @@ export default class AdminCatalog implements OnInit {
   }
 
   protected async cancelBlocking(s: Session) {
-    if (!confirm(`¿Cancelar la clase del ${longDate(s.date)} a las ${s.start}? Se avisa a ${s.taken} ${s.taken === 1 ? 'alumno' : 'alumnos'}.`)) return;
+    if (!(await confirmDialog(`¿Cancelar la clase del ${longDate(s.date)} a las ${s.start}? Se avisa a ${s.taken} ${s.taken === 1 ? 'alumno' : 'alumnos'}.`))) return;
     await this.form.run(() => this.admin.cancelSession(s.id, 'La disciplina dejó de dictarse.'));
     await this.loadBlocking();
     if (!this.blocking().length) this.form.message.set('Listo, ya no quedan clases con alumnos. Ahora puedes eliminarla.');
@@ -239,7 +240,7 @@ export default class AdminCatalog implements OnInit {
 
   protected async cancelAllAndDelete() {
     const n = this.blocking().length;
-    if (!confirm(`¿Cancelar ${n} ${n === 1 ? 'clase' : 'clases'} y eliminar ${this.dDraft.name}? Se avisa a los alumnos.`)) return;
+    if (!(await confirmDialog(`¿Cancelar ${n} ${n === 1 ? 'clase' : 'clases'} y eliminar ${this.dDraft.name}? Se avisa a los alumnos.`))) return;
     const ok = await this.form.run(async () => {
       for (const s of this.blocking()) await this.admin.cancelSession(s.id, 'La disciplina dejó de dictarse.');
       return true;
@@ -248,7 +249,7 @@ export default class AdminCatalog implements OnInit {
   }
 
   protected async deletePlan() {
-    if (!confirm(`¿Eliminar ${this.pDraft.name}? Los planes ya vendidos se mantienen.`)) return;
+    if (!(await confirmDialog(`¿Eliminar ${this.pDraft.name}? Los planes ya vendidos se mantienen.`))) return;
     try {
       await this.admin.deletePlan(this.pDraft.id!);
       await this.done('Plan eliminado');

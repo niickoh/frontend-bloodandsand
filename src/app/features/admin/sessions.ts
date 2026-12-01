@@ -26,22 +26,34 @@ import { AdminApi } from './admin-api';
     <p class="mt-2 max-w-[60ch] text-sm text-bone/70">Las clases se generan solas desde el horario semanal. Aquí editas una clase concreta (coach, hora, cupos) o la cancelas avisando a los inscritos.</p>
 
     <div class="mt-6 flex flex-wrap items-center gap-3">
-      <button type="button" class="grid size-11 place-items-center rounded-full border border-steel hover:border-ash" (click)="shift(-1)" aria-label="Día anterior"><bs-icon name="chevron-left" /></button>
-      <input type="date" class="field !w-auto" [value]="date()" (change)="date.set($any($event.target).value)" aria-label="Fecha" />
-      <button type="button" class="grid size-11 place-items-center rounded-full border border-steel hover:border-ash" (click)="shift(1)" aria-label="Día siguiente"><bs-icon name="chevron-right" /></button>
-      <button type="button" class="text-sm text-lime underline underline-offset-4" (click)="date.set(today)">Hoy</button>
+      <div class="flex rounded-full border border-steel p-1" role="radiogroup" aria-label="Rango de fechas">
+        @for (m of modes; track m.id) {
+          <button type="button" role="radio" [attr.aria-checked]="mode() === m.id" class="rounded-full px-4 py-1.5 text-sm font-semibold" [class]="mode() === m.id ? 'bg-lime text-ink' : 'text-bone/70 hover:text-bone'" (click)="mode.set(m.id)">{{ m.label }}</button>
+        }
+      </div>
+      @if (mode() !== 'all') {
+        <div class="flex items-center gap-2">
+          <button type="button" class="grid size-11 place-items-center rounded-full border border-steel hover:border-ash" (click)="shift(-1)" [attr.aria-label]="mode() === 'day' ? 'Día anterior' : 'Semana anterior'"><bs-icon name="chevron-left" /></button>
+          <input type="date" class="field !w-auto" [value]="date()" (change)="pickDate($any($event.target).value)" aria-label="Fecha" />
+          <button type="button" class="grid size-11 place-items-center rounded-full border border-steel hover:border-ash" (click)="shift(1)" [attr.aria-label]="mode() === 'day' ? 'Día siguiente' : 'Semana siguiente'"><bs-icon name="chevron-right" /></button>
+          @if (date() !== today) { <button type="button" class="text-sm text-lime underline underline-offset-4" (click)="date.set(today)">Hoy</button> }
+        </div>
+      }
       <select class="field !w-auto" [ngModel]="coach()" (ngModelChange)="coach.set(+$event)" aria-label="Filtrar por coach">
         <option [ngValue]="0">Todos los coaches</option>
         @for (c of coaches(); track c.id) { <option [ngValue]="c.id">{{ c.fullName }}</option> }
       </select>
+      @if (filtered()) { <button type="button" class="text-sm text-lime underline underline-offset-4" (click)="showAll()">Ver todas</button> }
     </div>
-    <h2 class="mt-6 mb-2 font-semibold">{{ longDate(date()) }}</h2>
+    <p class="mt-4 text-sm text-ash">{{ rangeLabel() }} · {{ sessions().length }} {{ sessions().length === 1 ? 'clase' : 'clases' }}</p>
 
     @if (loading()) {
-      <div class="h-48 animate-pulse rounded-[var(--radius-card)] bg-iron"></div>
+      <div class="mt-2 h-48 animate-pulse rounded-[var(--radius-card)] bg-iron"></div>
     } @else {
+      @for (g of groups(); track g.date) {
+      <h2 class="mt-6 mb-2 font-semibold" [class.text-ash]="g.date < today">{{ g.date === today ? 'Hoy · ' : '' }}{{ longDate(g.date) }}</h2>
       <ul class="panel divide-y divide-steel">
-        @for (s of sessions(); track s.id) {
+        @for (s of g.items; track s.id) {
           <li class="grid grid-cols-[4.5rem_1fr] items-center gap-3 py-3 sm:grid-cols-[4.5rem_1fr_auto_auto]" [class.opacity-55]="s.status === 'cancelled'">
             <span class="type-display pl-2 text-3xl">{{ s.start }}</span>
             <a [routerLink]="['/admin/clases', s.id]" class="min-w-0 hover:text-lime">
@@ -59,10 +71,14 @@ import { AdminApi } from './admin-api';
               }
             </span>
           </li>
-        } @empty {
-          <li class="py-6 text-bone/70">No hay clases este día.</li>
         }
       </ul>
+      } @empty {
+        <p class="panel mt-4 p-6 text-bone/70">
+          No hay clases con estos filtros.
+          @if (filtered()) { <button type="button" class="ml-2 text-lime underline underline-offset-4" (click)="showAll()">Ver todas</button> }
+        </p>
+      }
     }
 
     <bs-modal [title]="editing() ? 'Editar clase' : 'Nueva clase puntual'" [open]="modal() === 'form'" (closed)="modal.set(null)">
@@ -112,6 +128,12 @@ export default class AdminSessions implements OnInit {
   protected readonly longDate = longDate;
   protected readonly today = toIso(new Date());
 
+  protected readonly modes = [
+    { id: 'day', label: 'Día' },
+    { id: 'week', label: 'Semana' },
+    { id: 'all', label: 'Todas' },
+  ] as const;
+  protected readonly mode = signal<'day' | 'week' | 'all'>('day');
   protected readonly date = signal(this.today);
   protected readonly coach = signal(0);
   protected readonly coaches = signal<User[]>([]);
@@ -123,7 +145,34 @@ export default class AdminSessions implements OnInit {
   protected draft = { disciplineId: 0, coachId: 0, date: '', start: '18:00', capacity: 12, note: '' };
   protected reason = '';
 
-  private readonly query = computed(() => ({ date: this.date(), coach: this.coach() }));
+  private readonly query = computed(() => {
+    const coach = this.coach();
+    if (this.mode() === 'day') return { from: this.date(), to: this.date(), coach };
+    if (this.mode() === 'week') {
+      const d = fromIso(this.date());
+      const monday = addDays(d, -((d.getDay() + 6) % 7));
+      return { from: toIso(monday), to: toIso(addDays(monday, 6)), coach };
+    }
+    // shortcut: "Todas" asks for a wide fixed range; add paging if the history gets heavy.
+    return { from: '2000-01-01', to: toIso(addDays(new Date(), 366)), coach };
+  });
+
+  protected readonly filtered = computed(() => this.mode() !== 'all' || this.coach() !== 0);
+
+  protected readonly rangeLabel = computed(() => {
+    const q = this.query();
+    if (this.mode() === 'all') return 'Todas las fechas';
+    return q.from === q.to ? longDate(q.from) : `${longDate(q.from)} – ${longDate(q.to)}`;
+  });
+
+  /** One block per day: upcoming days first (soonest on top), then past days (latest on top). */
+  protected readonly groups = computed(() => {
+    const byDate = new Map<string, Session[]>();
+    for (const s of this.sessions()) byDate.set(s.date, [...(byDate.get(s.date) ?? []), s]);
+    const dates = [...byDate.keys()].sort();
+    const ordered = [...dates.filter((d) => d >= this.today), ...dates.filter((d) => d < this.today).reverse()];
+    return ordered.map((date) => ({ date, items: byDate.get(date)!.sort((a, b) => a.start.localeCompare(b.start)) }));
+  });
 
   constructor() {
     effect(() => void this.load(this.query()));
@@ -133,10 +182,10 @@ export default class AdminSessions implements OnInit {
     void this.admin.coaches().then((c) => this.coaches.set(c));
   }
 
-  private async load(q: { date: string; coach: number }) {
+  private async load(q: { from: string; to: string; coach: number }) {
     this.loading.set(true);
     try {
-      this.sessions.set(await this.admin.sessions(q.date, q.date, q.coach || undefined));
+      this.sessions.set(await this.admin.sessions(q.from, q.to, q.coach || undefined));
     } catch (e) {
       this.toast.error('No se pudieron cargar las clases', toApiError(e).message);
     } finally {
@@ -145,7 +194,16 @@ export default class AdminSessions implements OnInit {
   }
 
   protected shift(n: number) {
-    this.date.update((d) => toIso(addDays(fromIso(d), n)));
+    this.date.update((d) => toIso(addDays(fromIso(d), this.mode() === 'week' ? n * 7 : n)));
+  }
+
+  protected pickDate(v: string) {
+    if (v) this.date.set(v);
+  }
+
+  protected showAll() {
+    this.mode.set('all');
+    this.coach.set(0);
   }
 
   protected openCreate() {
@@ -173,7 +231,7 @@ export default class AdminSessions implements OnInit {
     if (ok) {
       this.modal.set(null);
       this.toast.ok(s ? 'Clase actualizada' : 'Clase creada');
-      if (!s) this.date.set(d.date);
+      if (!s && this.mode() !== 'all') this.date.set(d.date);
       void this.load(this.query());
     }
   }

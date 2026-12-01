@@ -1,3 +1,4 @@
+import { confirmDialog } from '../../shared/ui/confirm';
 import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -331,7 +332,7 @@ export default class Roster implements OnInit {
   }
 
   protected async remove(b: Booking) {
-    if (!confirm(`¿Eliminar la reserva de ${b.name}? Esta acción no se puede deshacer.`)) return;
+    if (!(await confirmDialog(`¿Eliminar la reserva de ${b.name}? Esta acción no se puede deshacer.`))) return;
     try {
       await this.staff.deleteBooking(b.id);
       this.modal.set(null);
